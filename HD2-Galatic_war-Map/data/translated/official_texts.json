@@ -2,10 +2,10 @@
  "source": "arrowhead_official",
  "language": "zh-Hans",
  "war_id": 801,
- "retrieved_at": "2026-11-29T00:10:23Z",
- "war_time_seconds": 87970350,
+ "retrieved_at": "2026-11-29T07:17:53Z",
+ "war_time_seconds": 87996000,
  "source_urls": {
-  "news": "https://api.live.prod.thehelldiversgame.com/api/NewsFeed/801?fromTimestamp=86760750&maxEntries=100",
+  "news": "https://api.live.prod.thehelldiversgame.com/api/NewsFeed/801?fromTimestamp=86786400&maxEntries=100",
   "events": "https://api.live.prod.thehelldiversgame.com/api/WarSeason/801/Status",
   "assignments": "https://api.live.prod.thehelldiversgame.com/api/v2/Assignment/War/801"
  },
@@ -162,10 +162,10 @@
    ],
    "progress": [
     0,
-    0,
+    1,
     0
    ],
-   "expires_in": 143381
+   "expires_in": 117731
   }
  ],
  "global_events": [
@@ -258,10 +258,10 @@
  "source_status": {
   "source": "arrowhead_official",
   "language": "zh-Hans",
-  "source_version": "2026-11-29T00:10:23Z",
+  "source_version": "2026-11-29T07:17:53Z",
   "war_id": 801,
-  "war_time_seconds": 87970350,
-  "last_success_at": "2026-11-29T00:10:23Z",
+  "war_time_seconds": 87996000,
+  "last_success_at": "2026-11-29T07:17:53Z",
   "stale": false
  }
 }
