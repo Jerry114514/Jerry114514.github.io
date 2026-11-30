@@ -1,30 +1,15 @@
 # HD2 API 内容变更
 
-- 检测时间（UTC）：2026-11-30T12:26:34Z
-- 检测时间（UTC+8，北京时间）：2026-11-30 20:26:34
+- 检测时间（UTC）：2026-11-30T16:01:43Z
+- 检测时间（UTC+8，北京时间）：2026-12-01 00:01:43
 - 当前银河效果定义：315 条
 
-## 变更：瓦尔莫克斯
+## 全局事件 📣
 
-### 新增的星球效果 ✅
+### `1501124` · FAILURE
 
-- `1377` — 无脑群氓
-- `1378` — 无脑群氓
+- 剩余 47 小时 59 分钟 · flag 3
 
-## 变更：伊罗
-
-### 新增的星球效果 ✅
-
-- `1377` — 无脑群氓
-- `1378` — 无脑群氓
-
-## 变更：格拉夫米尔
-
-### 新增的星球效果 ✅
-
-- `1377` — 无脑群氓
-- `1378` — 无脑群氓
-
-### 移除的星球效果 ❌
-
-- `1327` — 增加星图标记
+> Helldivers fought with undisputed valor, but the Illuminate dedication to undermining the mental wellness of SEAF personnel exceeded strategic expectations. As Helldivers fought on multiple fronts, Illuminate forces took advantage of the chaos and undermined key locations. Recovery time has been deferred until evacuated SEAF have been accounted for. 
+> 
+> SEAF losses will impact the total forces available for the final push on ALAMAK VII and ALAIRT III.
