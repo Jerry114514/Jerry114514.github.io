@@ -1,15 +1,18 @@
 # HD2 API 内容变更
 
-- 检测时间（UTC）：2026-11-30T16:01:43Z
-- 检测时间（UTC+8，北京时间）：2026-12-01 00:01:43
+- 检测时间（UTC）：2026-11-30T16:31:44Z
+- 检测时间（UTC+8，北京时间）：2026-12-01 00:31:44
 - 当前银河效果定义：315 条
 
 ## 全局事件 📣
 
-### `1501124` · FAILURE
+### `1501126` · 未命名事件
 
-- 剩余 47 小时 59 分钟 · flag 3
+- 剩余 35 小时 58 分钟
 
-> Helldivers fought with undisputed valor, but the Illuminate dedication to undermining the mental wellness of SEAF personnel exceeded strategic expectations. As Helldivers fought on multiple fronts, Illuminate forces took advantage of the chaos and undermined key locations. Recovery time has been deferred until evacuated SEAF have been accounted for. 
-> 
-> SEAF losses will impact the total forces available for the final push on ALAMAK VII and ALAIRT III.
+**关联效果**
+
+- `1400` — 超级地球武装部队驻守
+- `1401` — 超级地球武装部队驻守
+
+**涉及星球**：艾列尔特III
