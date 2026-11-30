@@ -7,7 +7,7 @@
   "text_source": "official_untranslated",
   "engine": "arrowhead-official",
   "mt": false,
-  "translated_at": "2026-11-30T03:51:50Z"
+  "translated_at": "2026-11-30T14:44:26Z"
  },
  "items": [
   {
@@ -148,7 +148,7 @@
   "dispatch_id": 3971,
   "planet_en": null,
   "published": null,
-  "computed_at": "2026-11-30T03:51:50Z",
+  "computed_at": "2026-11-30T14:44:26Z",
   "planet_index": null
  },
  "text_source": "arrowhead_official",
@@ -165,22 +165,34 @@
    "expires_at_war_seconds": 88113731,
    "text_source": "official_zh",
    "mt": false
+  },
+  {
+   "event_id": 1501123,
+   "id32": 1125295210,
+   "title": "",
+   "message": "",
+   "plain_text": "",
+   "message_id32": 0,
+   "assignment_id32": 0,
+   "expires_at_war_seconds": 88610542,
+   "text_source": "official_untranslated",
+   "mt": false
   }
  ],
  "source_status": {
   "source": "arrowhead_official",
   "language": "zh-Hans",
-  "source_version": "2026-11-30T03:51:49Z",
+  "source_version": "2026-11-30T14:44:26Z",
   "war_id": 801,
-  "war_time_seconds": 88070020,
-  "last_success_at": "2026-11-30T03:51:49Z",
+  "war_time_seconds": 88109170,
+  "last_success_at": "2026-11-30T14:44:26Z",
   "stale": false
  },
  "tasks": {
   "id32": 2730230368,
   "source": "arrowhead_official",
-  "source_version": "2026-11-30T03:51:49Z",
-  "retrieved_at": "2026-11-30T03:51:49Z",
+  "source_version": "2026-11-30T14:44:26Z",
+  "retrieved_at": "2026-11-30T14:44:26Z",
   "progress_semantics": "progress[i] 为该任务当前计数（2026-10-24 官方接口实测核对）",
   "items": [
    {
