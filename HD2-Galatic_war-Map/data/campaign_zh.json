@@ -4,7 +4,7 @@
     "source": "https://api.live.prod.thehelldiversgame.com/api/Episode/801/",
     "terminology": "HD2_Wiki/data/wiki/zh/terms.json",
     "note": "新增战役时按 <episode id32> / <phase id32> 追加条目即可；术语沿用站内既有译法（Cyborg→生化人、Automaton→机器人、Helldivers→绝地潜兵、Super Earth→超级地球、Ministry of Truth→真理部、Stratagem→战略配备、季度选举）。；**2026-09-23 新增兜底**：上游新战役刚上线时 `episodes[].id32` 可能暂时缺失（§18.5 实测过线上 `id` 为空），此时按 id32 索引必然落空 → 中文化层可改用键 `title:<英文标题大写>`（如 `title:ARMORED EAGLE`）兜底，`fetch_site_data.py` 的 `_zh_by_id_or_title()` 会先查 id32、再查标题；`data.json` 同时写 `id_missing` 便于发现上游异常。术语沿用 `terms.json`（本次用到：TD-110 Maelstrom → TD-110 “风暴漩涡”坦克、MARFARK → 玛尔法克、PHACT BAY → 丈人一湾、FRV → 快速侦察载具、Cyborg → 生化人）。；**机翻标记**：`episodes.<键>.mt: true` = 整场由机器新建；`phases.<键>.mt: true` = 该阶段名/简报为机器翻译，**人工校对后请删除该标记**。本流水线（私密仓 `Translate Campaign`）**官中可覆盖 `mt:true` 机器字段，绝不覆盖人工字段；机翻仍只补空字段**。；文本主源为 Arrowhead 官方 zh-Hans Episode API；仅官中缺失字段才调用 DeepSeek。",
-    "updated_at": "2026-11-26",
+    "updated_at": "2026-12-01",
     "source_language": "zh-Hans",
     "official_zh": true
   },
@@ -329,6 +329,10 @@
         "3407156884": {
           "title": "战斗集结",
           "briefing": "绝地潜兵回收了大批材料，导致神经植入物的生产超过了需求。\n\n首批SEAF人员已前往新建成的CMC报到，进行强制的健康休假，还要接受神经植入手术。该植入物的作用是，在激活期间，阻碍宿主形成事件记忆的能力。SEAF不再需要因非自愿目睹阴险的光能者宣传而感到困扰，让超级地球的第一道防线摆脱不可靠的记忆，还能消除由此产生的非法欲望：质疑真理。\n\n在SEAF接受医疗程序，以及度过法定强制的最短恢复期时，绝地潜兵必须守住泽亚鲁戈西亚和CMC。绝地潜兵奉命解放赫尔松次星和角宿二湾，集结兵力，为SEAF即将对天大将军一VII和艾列尔特III发动的行星突击做好准备。"
+        },
+        "3570371038": {
+          "title": "行星登陆",
+          "briefing": "由于光能者发起的破坏，SEAF遭受了损失，因此主导此次突击的部队规模有所减损。\n\n最终，SEAF在天大将军一VII和艾列尔特III发起了行星突击，当地的无票者数量急剧膨胀，所以绝地潜兵与SEAF不得不发动联合战术行动。首批配备神经植入物的SEAF队伍加入战斗之后，前线报告称，他们表现出了独特的战斗热情，弥补了其协调能力上的轻微障碍。然而，早期报告指出，无票者正在迅速涌向SEAF的关键战术据点。\n\n绝地潜兵奉命立即加入战斗，支援SEAF，解放天大将军一VII和艾列尔特III，让上述星球摆脱无票者的骇人掌控。"
         }
       }
     }
