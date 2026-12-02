@@ -59,6 +59,26 @@ try {
   await R.load(); await R.load();
   check("reloading replaces region frames instead of duplicating them", () => assert.equal(R._state.regions["228:0"].length, 1));
   check("load exposes raw assignment frames", () => assert.deepEqual(R.assignmentFrames(), [frame]));
+  const actual = Date.now();
+  const stamp = hours => new Date(actual - hours * 3600000).toISOString();
+  const row = (hours, health) => ({ timestampUtc: stamp(hours), health, maxHealth: 1000, owner: 2,
+    planetRegions: [{ planetIndex: 7, regionIndex: 1, health, maxHealth: 1000, owner: 2 }] });
+  for (const [label, history, expected] of [
+    ["yesterday", [row(25, 900), row(24, 800)], null],
+    ["future", [row(-1, 900), row(-2, 800)], null],
+    ["current", [row(1, 900), row(0, 800), row(-1, 10)], 10],
+  ]) {
+    globalThis.fetch = async url => ({ ok: true, json: async () => url.endsWith("index.json")
+      ? { generatedAt: stamp(0), planets: [7], windowHours: 1 } : { data: history } });
+    await R.load();
+    check(label + " planet and region frames use their own timestamp", () => {
+      assert.equal(R.planet({ index: 7, maxHealth: 1000 })?.net ?? null, expected);
+      assert.equal(R.region(7, { regionIndex: 1, maxHealth: 1000 })?.net ?? null, expected);
+    });
+  }
+  globalThis.fetch = async () => ({ ok: true, json: async () => ({ generatedAt: stamp(-2), planets: [] }) });
+  const future = await R.load();
+  check("future manifest rejected", () => assert.equal(future, false));
   globalThis.fetch = async () => ({ ok: true, json: async () => ({ generatedAt: new Date(Date.now() - 4 * 3600000).toISOString(), planets: [] }) });
   const loadedStale = await R.load();
   check("three-hour upstream freshness guard is preserved", () => { assert.equal(loadedStale, false); assert.equal(R._state.index, null); assert.deepEqual(R.assignmentFrames(), []); });

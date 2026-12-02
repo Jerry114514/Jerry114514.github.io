@@ -671,7 +671,7 @@ def fetch_companion():
             # episodesStatus 给出每个战役当前推进到哪一阶段（2026-09-20 新增）
             "episodes": obj.get("episodes") or [],
             "episodesStatus": obj.get("episodesStatus") or [],
-            "_clientTimeMs": obj.get("clientTime") or (int(time.time()) * 1000),
+            "_clientTimeMs": obj.get("clientTime"),
             "_currentWarTime": (obj.get("warStatus") or {}).get("time") or 0}
 
 
@@ -1363,6 +1363,24 @@ def main():
     companion = try_fetch("companion", fetch_companion)
     print("=== 抓取 helldivers2.dev ===")
     hd2dev = try_fetch("helldivers2.dev", fetch_hd2dev)
+    # Companion's clientTime is its observation in Unix milliseconds. Missing clocks
+    # in older responses retain the existing fetch-time fallback.
+    companion_ms = (companion or {}).get("_clientTimeMs")
+    companion_stamp = None
+    if isinstance(companion_ms, (int, float)) and companion_ms > 0:
+        companion_stamp = norm_time(companion_ms)
+        now = time.time()
+        observed = companion_ms / 1000
+        try:
+            prior = datetime.fromisoformat(previous["fetchedAt"].replace("Z", "+00:00")).timestamp()
+        except (KeyError, ValueError, TypeError, AttributeError, OSError, OverflowError):
+            prior = None
+        replay = not official and prior is not None and observed < prior <= now + 300
+        if not now - 3600 <= observed <= now + 300 or replay:
+            print("  [WARN] companion 快照过期、未来或早于已发布的战况，跳过")
+            companion = None
+            if not official and not hd2dev and isinstance(previous.get("planets"), list):
+                return
     print("=== 抓取玩家分布 ===")
     hist_path = os.path.join(os.path.dirname(out_path), "data", "history", "player_distribution.json")
     player_history = {"history": []}
@@ -1515,9 +1533,21 @@ def main():
         base["war"]["statistics"]["playerCount"] = total_players
 
     # 重要指令：companion（社区源）优先 -> 官方 -> hd2dev -> 快照兜底（用户指定社区源）
-    if companion and companion.get("assignments"):
-        base["assignments"] = companion["assignments"]
-        base["assignments_all"] = companion.get("assignments_all") or [companion["assignments"]]
+    community_order = (companion or {}).get("assignments")
+    official_order = (official or {}).get("assignments") or {}
+    community_tick = (companion or {}).get("_currentWarTime")
+    official_tick = ((official or {}).get("war") or {}).get("time")
+    new_start = official_order.get("startTime")
+    # Arrowhead startTime and both warStatus.time values use the same war clock.
+    # If the community observation predates this new order, it cannot describe it.
+    if (community_order and official_order.get("id") is not None
+            and str(community_order.get("id")) != str(official_order["id"])
+            and all(isinstance(v, (int, float)) for v in (community_tick, new_start, official_tick))
+            and 0 < community_tick < new_start <= official_tick):
+        community_order = None
+    if community_order:
+        base["assignments"] = community_order
+        base["assignments_all"] = companion.get("assignments_all") or [community_order]
     elif official and official.get("assignments"):
         base["assignments"] = official["assignments"]
         base["assignments_all"] = official.get("assignments_all") or [official["assignments"]]
@@ -1646,7 +1676,7 @@ def main():
                 "failRate": round(lost / total * 100, 4) if (total and lost is not None) else None,
             }
 
-    result = {"fetchedAt": now_cn(),
+    result = {"fetchedAt": companion_stamp if base is companion and companion_stamp else now_cn(),
               "source": "official" if official else ("companion" if companion else "helldivers2.dev"),
               "player_distribution": player_dist,
               "recon_stats": recon_stats,
@@ -1684,9 +1714,21 @@ def main():
         if os.path.exists(out_path):
             with open(out_path, encoding="utf-8") as f:
                 old = json.load(f)
-            for k in ("news", "major_order", "strategic"):
+            for k in ("news", "strategic"):
                 if k in old:
                     result[k] = old[k]
+            assignment = result.get("assignments") or {}
+            major = old.get("major_order") if isinstance(old.get("major_order"), dict) else {}
+            # 翻译和战况独立轮转。旧格式无 ID 时只接受原文完全匹配的简报。
+            order_id, translated_id = assignment.get("id"), major.get("id32")
+            same_id = order_id is not None and translated_id is not None and str(order_id) == str(translated_id)
+            same_brief = translated_id is None and assignment.get("briefing") and assignment["briefing"] == major.get("brief")
+            if same_id or same_brief:
+                result["major_order"] = major.copy()
+                tasks = major.get("tasks")
+                if (isinstance(tasks, dict) and tasks.get("id32") is not None and order_id is not None
+                        and str(tasks["id32"]) != str(order_id)):
+                    result["major_order"].pop("tasks")
             # 战役：本次没拿到就沿用旧值；拿到了以新值（上面已写入 result）为准
             if "active_campaign" not in result and "active_campaign" in old:
                 result["active_campaign"] = old["active_campaign"]
