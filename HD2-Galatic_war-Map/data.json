@@ -1,38 +1,38 @@
 {
- "fetchedAt": "2026-12-02T14:01:14+08:00",
+ "fetchedAt": "2026-12-02T14:05:49+08:00",
  "source": "official",
  "player_distribution": {
-  "total": 23317,
-  "humans": 394,
-  "terminids": 8193,
-  "automatons": 3193,
-  "illuminate": 11537,
-  "updatedAt": "2026-12-02T05:46:07.4506109Z"
+  "total": 22413,
+  "humans": 341,
+  "terminids": 7907,
+  "automatons": 3102,
+  "illuminate": 11063,
+  "updatedAt": "2026-12-02T06:00:25.6944085Z"
  },
  "recon_stats": {},
- "impactMultiplier": 0.047680534,
+ "impactMultiplier": 0.049029563,
  "war_stats": {
   "galaxy_stats": {
-   "missionsWon": 1107652625,
-   "missionsLost": 106722007,
-   "missionTime": 3656739182069,
-   "bugKills": 240398220273,
-   "automatonKills": 123939364772,
-   "illuminateKills": 81440832135,
-   "bulletsFired": 2134461529140,
-   "bulletsHit": 2347401355251,
-   "timePlayed": 3656739182069,
-   "deaths": 9385725912,
+   "missionsWon": 1107653942,
+   "missionsLost": 106722106,
+   "missionTime": 3656743756334,
+   "bugKills": 240398481461,
+   "automatonKills": 123939428414,
+   "illuminateKills": 81441252110,
+   "bulletsFired": 2134464814244,
+   "bulletsHit": 2347404894249,
+   "timePlayed": 3656743756334,
+   "deaths": 9385734098,
    "revives": 2,
-   "friendlies": 1097583915,
-   "missionSuccessRate": 91.21177236515263,
+   "friendlies": 1097585238,
+   "missionSuccessRate": 91.21177446016293,
    "accurracy": 100,
-   "accuracy": 109.97627847604244
+   "accuracy": 109.97627501676202
   },
   "planets_stats": [
    {
     "planetIndex": 0,
-    "missionsWon": 16678324,
+    "missionsWon": 16678327,
     "missionsLost": 2352706,
     "missionTime": 51861697133,
     "bugKills": 83011,
@@ -44,7 +44,7 @@
     "deaths": 120606221,
     "revives": 0,
     "friendlies": 17284794,
-    "missionSuccessRate": 87.63752671295248,
+    "missionSuccessRate": 87.63752866173895,
     "accurracy": 100,
     "accuracy": 106.0358656109605
    },
@@ -158,21 +158,21 @@
    },
    {
     "planetIndex": 7,
-    "missionsWon": 4339841,
-    "missionsLost": 567318,
-    "missionTime": 16803102722,
+    "missionsWon": 4339846,
+    "missionsLost": 567319,
+    "missionTime": 16803118969,
     "bugKills": 131976,
     "automatonKills": 2371,
-    "illuminateKills": 2218796585,
-    "bulletsFired": 13005569577,
-    "bulletsHit": 13506077838,
-    "timePlayed": 16803102722,
-    "deaths": 38586808,
+    "illuminateKills": 2218800460,
+    "bulletsFired": 13005581055,
+    "bulletsHit": 13506090936,
+    "timePlayed": 16803118969,
+    "deaths": 38586840,
     "revives": 0,
-    "friendlies": 5044257,
-    "missionSuccessRate": 88.43897252972647,
+    "friendlies": 5044262,
+    "missionSuccessRate": 88.43896628705168,
     "accurracy": 100,
-    "accuracy": 103.84841477366078
+    "accuracy": 103.84842383345556
    },
    {
     "planetIndex": 8,
@@ -428,21 +428,21 @@
    },
    {
     "planetIndex": 22,
-    "missionsWon": 206189,
+    "missionsWon": 206199,
     "missionsLost": 1166,
-    "missionTime": 142405235,
-    "bugKills": 13892990,
+    "missionTime": 142413514,
+    "bugKills": 13893632,
     "automatonKills": 9358,
     "illuminateKills": 3511,
-    "bulletsFired": 101774132,
-    "bulletsHit": 109513858,
-    "timePlayed": 142405235,
-    "deaths": 231249,
+    "bulletsFired": 101778433,
+    "bulletsHit": 109518110,
+    "timePlayed": 142413514,
+    "deaths": 231266,
     "revives": 0,
-    "friendlies": 33496,
-    "missionSuccessRate": 99.43767934219093,
+    "friendlies": 33500,
+    "missionSuccessRate": 99.43770645962434,
     "accurracy": 100,
-    "accuracy": 107.60480669095757
+    "accuracy": 107.60443717973138
    },
    {
     "planetIndex": 23,
@@ -518,21 +518,21 @@
    },
    {
     "planetIndex": 27,
-    "missionsWon": 2221158,
+    "missionsWon": 2221159,
     "missionsLost": 116365,
-    "missionTime": 8100213792,
-    "bugKills": 1320354123,
+    "missionTime": 8100215593,
+    "bugKills": 1320354455,
     "automatonKills": 0,
     "illuminateKills": 31112042,
-    "bulletsFired": 4328537498,
-    "bulletsHit": 5248917598,
-    "timePlayed": 8100213792,
-    "deaths": 15778525,
+    "bulletsFired": 4328538526,
+    "bulletsHit": 5248918894,
+    "timePlayed": 8100215593,
+    "deaths": 15778532,
     "revives": 0,
     "friendlies": 2756435,
-    "missionSuccessRate": 95.02186716451561,
+    "missionSuccessRate": 95.02186929417623,
     "accurracy": 100,
-    "accuracy": 121.263073276488
+    "accuracy": 121.26307441811134
    },
    {
     "planetIndex": 28,
@@ -1294,13 +1294,13 @@
     "planetIndex": 70,
     "missionsWon": 2065208,
     "missionsLost": 244964,
-    "missionTime": 7398877164,
+    "missionTime": 7398877558,
     "bugKills": 4618,
     "automatonKills": 515140250,
     "illuminateKills": 195,
     "bulletsFired": 2609918768,
     "bulletsHit": 2845406012,
-    "timePlayed": 7398877164,
+    "timePlayed": 7398877558,
     "deaths": 16269238,
     "revives": 0,
     "friendlies": 1528416,
@@ -1328,21 +1328,21 @@
    },
    {
     "planetIndex": 72,
-    "missionsWon": 4539669,
+    "missionsWon": 4539670,
     "missionsLost": 310643,
-    "missionTime": 16486049992,
+    "missionTime": 16486050860,
     "bugKills": 4922,
-    "automatonKills": 11050863365,
+    "automatonKills": 11050863453,
     "illuminateKills": 277320405,
-    "bulletsFired": 19959965587,
-    "bulletsHit": 7946072516,
-    "timePlayed": 16486049992,
-    "deaths": 34774496,
+    "bulletsFired": 19959966191,
+    "bulletsHit": 7946073016,
+    "timePlayed": 16486050860,
+    "deaths": 34774499,
     "revives": 0,
     "friendlies": 3810931,
-    "missionSuccessRate": 93.59540169787016,
+    "missionSuccessRate": 93.59540301832068,
     "accurracy": 39,
-    "accuracy": 39.81005118152762
+    "accuracy": 39.810052481866954
    },
    {
     "planetIndex": 73,
@@ -1400,21 +1400,21 @@
    },
    {
     "planetIndex": 76,
-    "missionsWon": 15751758,
-    "missionsLost": 955922,
-    "missionTime": 54607429558,
-    "bugKills": 8018939045,
+    "missionsWon": 15751970,
+    "missionsLost": 955926,
+    "missionTime": 54608116553,
+    "bugKills": 8019033430,
     "automatonKills": 27225,
     "illuminateKills": 34353,
-    "bulletsFired": 35604392340,
-    "bulletsHit": 40463457282,
-    "timePlayed": 54607429558,
-    "deaths": 103765749,
+    "bulletsFired": 35604792177,
+    "bulletsHit": 40463925820,
+    "timePlayed": 54608116553,
+    "deaths": 103766752,
     "revives": 0,
-    "friendlies": 17587331,
-    "missionSuccessRate": 94.27854735067945,
+    "friendlies": 17587489,
+    "missionSuccessRate": 94.27859737695279,
     "accurracy": 100,
-    "accuracy": 113.64737500811395
+    "accuracy": 113.64741470430182
    },
    {
     "planetIndex": 77,
@@ -1454,21 +1454,21 @@
    },
    {
     "planetIndex": 79,
-    "missionsWon": 14276817,
+    "missionsWon": 14276818,
     "missionsLost": 987763,
-    "missionTime": 45809997019,
-    "bugKills": 6406861720,
+    "missionTime": 45809998876,
+    "bugKills": 6406862000,
     "automatonKills": 15610,
     "illuminateKills": 11907,
-    "bulletsFired": 31408243413,
-    "bulletsHit": 35382116144,
-    "timePlayed": 45809997019,
-    "deaths": 92720234,
+    "bulletsFired": 31408244694,
+    "bulletsHit": 35382117604,
+    "timePlayed": 45809998876,
+    "deaths": 92720238,
     "revives": 2,
-    "friendlies": 16259538,
-    "missionSuccessRate": 93.52905222416862,
+    "friendlies": 16259542,
+    "missionSuccessRate": 93.52905264808776,
     "accurracy": 100,
-    "accuracy": 112.65232403718318
+    "accuracy": 112.65232409106625
    },
    {
     "planetIndex": 80,
@@ -1652,21 +1652,21 @@
    },
    {
     "planetIndex": 90,
-    "missionsWon": 3383995,
+    "missionsWon": 3383998,
     "missionsLost": 370188,
-    "missionTime": 10591754669,
+    "missionTime": 10591756517,
     "bugKills": 4132,
     "automatonKills": 2899,
-    "illuminateKills": 1300122848,
-    "bulletsFired": 11889042663,
-    "bulletsHit": 10507471886,
-    "timePlayed": 10591754669,
-    "deaths": 23716470,
+    "illuminateKills": 1300123154,
+    "bulletsFired": 11889044390,
+    "bulletsHit": 10507473348,
+    "timePlayed": 10591756517,
+    "deaths": 23716476,
     "revives": 0,
     "friendlies": 2920630,
-    "missionSuccessRate": 90.13931926067535,
+    "missionSuccessRate": 90.13932714042406,
     "accurracy": 88,
-    "accuracy": 88.37946152468946
+    "accuracy": 88.37946098374354
    },
    {
     "planetIndex": 91,
@@ -1688,39 +1688,39 @@
    },
    {
     "planetIndex": 92,
-    "missionsWon": 2561413,
-    "missionsLost": 320715,
-    "missionTime": 7278624920,
+    "missionsWon": 2561418,
+    "missionsLost": 320716,
+    "missionTime": 7278634140,
     "bugKills": 10733,
     "automatonKills": 1514,
-    "illuminateKills": 838218330,
-    "bulletsFired": 4946394529,
-    "bulletsHit": 5099621102,
-    "timePlayed": 7278624920,
-    "deaths": 18113803,
+    "illuminateKills": 838220443,
+    "bulletsFired": 4946401293,
+    "bulletsHit": 5099629818,
+    "timePlayed": 7278634140,
+    "deaths": 18113829,
     "revives": 0,
-    "friendlies": 2005576,
-    "missionSuccessRate": 88.87228464523436,
+    "friendlies": 2005577,
+    "missionSuccessRate": 88.87227311429656,
     "accurracy": 100,
-    "accuracy": 103.09774265076624
+    "accuracy": 103.09777787776426
    },
    {
     "planetIndex": 93,
-    "missionsWon": 3079844,
+    "missionsWon": 3079855,
     "missionsLost": 366421,
-    "missionTime": 10915540576,
+    "missionTime": 10915579454,
     "bugKills": 52895,
     "automatonKills": 6100,
-    "illuminateKills": 1656692551,
-    "bulletsFired": 11210086710,
-    "bulletsHit": 10795717258,
-    "timePlayed": 10915540576,
-    "deaths": 23741400,
+    "illuminateKills": 1656701585,
+    "bulletsFired": 11210137267,
+    "bulletsHit": 10795761862,
+    "timePlayed": 10915579454,
+    "deaths": 23741463,
     "revives": 0,
-    "friendlies": 3477319,
-    "missionSuccessRate": 89.36759071052283,
+    "friendlies": 3477329,
+    "missionSuccessRate": 89.36762464759062,
     "accurracy": 96,
-    "accuracy": 96.30360172298792
+    "accuracy": 96.3035652897862
    },
    {
     "planetIndex": 94,
@@ -1742,21 +1742,21 @@
    },
    {
     "planetIndex": 95,
-    "missionsWon": 2653641,
-    "missionsLost": 433646,
-    "missionTime": 8958684183,
+    "missionsWon": 2653647,
+    "missionsLost": 433647,
+    "missionTime": 8958693530,
     "bugKills": 67780,
     "automatonKills": 3502,
-    "illuminateKills": 1092808939,
-    "bulletsFired": 6531204112,
-    "bulletsHit": 6616728176,
-    "timePlayed": 8958684183,
-    "deaths": 21667757,
+    "illuminateKills": 1092810583,
+    "bulletsFired": 6531212374,
+    "bulletsHit": 6616736404,
+    "timePlayed": 8958693530,
+    "deaths": 21667786,
     "revives": 0,
-    "friendlies": 2715226,
-    "missionSuccessRate": 85.95381640903486,
+    "friendlies": 2715227,
+    "missionSuccessRate": 85.95381586593308,
     "accurracy": 100,
-    "accuracy": 101.30946855332333
+    "accuracy": 101.30946637626516
    },
    {
     "planetIndex": 96,
@@ -1814,39 +1814,39 @@
    },
    {
     "planetIndex": 99,
-    "missionsWon": 372747,
+    "missionsWon": 372748,
     "missionsLost": 44252,
-    "missionTime": 1259619520,
+    "missionTime": 1259622899,
     "bugKills": 79445,
     "automatonKills": 8500,
-    "illuminateKills": 162942807,
-    "bulletsFired": 850450843,
-    "bulletsHit": 835373432,
-    "timePlayed": 1259619520,
-    "deaths": 2573614,
+    "illuminateKills": 162943278,
+    "bulletsFired": 850451633,
+    "bulletsHit": 835374334,
+    "timePlayed": 1259622899,
+    "deaths": 2573616,
     "revives": 0,
     "friendlies": 387782,
-    "missionSuccessRate": 89.38798414384686,
+    "missionSuccessRate": 89.38800959232613,
     "accurracy": 98,
-    "accuracy": 98.22712727912482
+    "accuracy": 98.22714209545177
    },
    {
     "planetIndex": 100,
-    "missionsWon": 6974518,
-    "missionsLost": 383275,
-    "missionTime": 23524056894,
-    "bugKills": 3530342872,
+    "missionsWon": 6974528,
+    "missionsLost": 383276,
+    "missionTime": 23524087097,
+    "bugKills": 3530347748,
     "automatonKills": 4660,
     "illuminateKills": 1718,
-    "bulletsFired": 12650864581,
-    "bulletsHit": 15080652896,
-    "timePlayed": 23524056894,
-    "deaths": 44384686,
+    "bulletsFired": 12650886921,
+    "bulletsHit": 15080678718,
+    "timePlayed": 23524087097,
+    "deaths": 44384737,
     "revives": 0,
-    "friendlies": 7222643,
-    "missionSuccessRate": 94.79089721605378,
+    "friendlies": 7222645,
+    "missionSuccessRate": 94.79089141270956,
     "accurracy": 100,
-    "accuracy": 119.20650007311939
+    "accuracy": 119.20649368042832
    },
    {
     "planetIndex": 101,
@@ -2084,21 +2084,21 @@
    },
    {
     "planetIndex": 114,
-    "missionsWon": 6337816,
+    "missionsWon": 6337817,
     "missionsLost": 1001083,
-    "missionTime": 23153326531,
+    "missionTime": 23153327229,
     "bugKills": 8321,
-    "automatonKills": 1546720548,
+    "automatonKills": 1546720579,
     "illuminateKills": 24071,
-    "bulletsFired": 8527662762,
-    "bulletsHit": 9342377108,
-    "timePlayed": 23153326531,
-    "deaths": 57717088,
+    "bulletsFired": 8527662859,
+    "bulletsHit": 9342377212,
+    "timePlayed": 23153327229,
+    "deaths": 57717089,
     "revives": 0,
     "friendlies": 4713094,
-    "missionSuccessRate": 86.35922091310971,
+    "missionSuccessRate": 86.35922277180505,
     "accurracy": 100,
-    "accuracy": 109.55378242242924
+    "accuracy": 109.55378239584319
    },
    {
     "planetIndex": 115,
@@ -2264,21 +2264,21 @@
    },
    {
     "planetIndex": 124,
-    "missionsWon": 17114754,
-    "missionsLost": 1814722,
-    "missionTime": 57674774967,
-    "bugKills": 7595524049,
+    "missionsWon": 17114769,
+    "missionsLost": 1814723,
+    "missionTime": 57674812282,
+    "bugKills": 7595529915,
     "automatonKills": 27086,
     "illuminateKills": 6219,
-    "bulletsFired": 36287698583,
-    "bulletsHit": 41357595248,
-    "timePlayed": 57674774967,
-    "deaths": 142225930,
+    "bulletsFired": 36287724172,
+    "bulletsHit": 41357620724,
+    "timePlayed": 57674812282,
+    "deaths": 142225983,
     "revives": 0,
-    "friendlies": 19676917,
-    "missionSuccessRate": 90.41324757219904,
+    "friendlies": 19676927,
+    "missionSuccessRate": 90.41325039256203,
     "accurracy": 100,
-    "accuracy": 113.97139213280154
+    "accuracy": 113.97138196920045
    },
    {
     "planetIndex": 125,
@@ -2372,21 +2372,21 @@
    },
    {
     "planetIndex": 130,
-    "missionsWon": 7043077,
+    "missionsWon": 7043080,
     "missionsLost": 446269,
-    "missionTime": 25095516110,
-    "bugKills": 3282271620,
+    "missionTime": 25095525994,
+    "bugKills": 3282273212,
     "automatonKills": 2483,
     "illuminateKills": 344923847,
-    "bulletsFired": 14678465801,
-    "bulletsHit": 17601058538,
-    "timePlayed": 25095516110,
-    "deaths": 49333822,
+    "bulletsFired": 14678470811,
+    "bulletsHit": 17601064198,
+    "timePlayed": 25095525994,
+    "deaths": 49333853,
     "revives": 0,
-    "friendlies": 7993862,
-    "missionSuccessRate": 94.04128210927897,
+    "friendlies": 7993866,
+    "missionSuccessRate": 94.04128449615581,
     "accurracy": 100,
-    "accuracy": 119.91075073255197
+    "accuracy": 119.91074836494424
    },
    {
     "planetIndex": 131,
@@ -2444,7 +2444,7 @@
    },
    {
     "planetIndex": 134,
-    "missionsWon": 465871,
+    "missionsWon": 465872,
     "missionsLost": 57098,
     "missionTime": 1787010696,
     "bugKills": 14339,
@@ -2456,7 +2456,7 @@
     "deaths": 3390604,
     "revives": 0,
     "friendlies": 613008,
-    "missionSuccessRate": 89.08195323240957,
+    "missionSuccessRate": 89.08197410941354,
     "accurracy": 98,
     "accuracy": 98.64149070394599
    },
@@ -2516,57 +2516,57 @@
    },
    {
     "planetIndex": 138,
-    "missionsWon": 3589577,
-    "missionsLost": 488752,
-    "missionTime": 13075520765,
+    "missionsWon": 3590048,
+    "missionsLost": 488788,
+    "missionTime": 13077546198,
     "bugKills": 4105,
     "automatonKills": 283,
-    "illuminateKills": 2102511865,
-    "bulletsFired": 9454099530,
-    "bulletsHit": 9971812646,
-    "timePlayed": 13075520765,
-    "deaths": 32806857,
+    "illuminateKills": 2102904056,
+    "bulletsFired": 9455921010,
+    "bulletsHit": 9973676344,
+    "timePlayed": 13077546198,
+    "deaths": 32810174,
     "revives": 0,
-    "friendlies": 4573482,
-    "missionSuccessRate": 88.01587611004409,
+    "friendlies": 4574146,
+    "missionSuccessRate": 88.0164831339137,
     "accurracy": 100,
-    "accuracy": 105.47607008321818
+    "accuracy": 105.47546170756348
    },
    {
     "planetIndex": 139,
-    "missionsWon": 4969084,
+    "missionsWon": 4969085,
     "missionsLost": 622432,
-    "missionTime": 18141814088,
+    "missionTime": 18141816453,
     "bugKills": 792,
     "automatonKills": 6372,
-    "illuminateKills": 2859306950,
-    "bulletsFired": 14631887151,
-    "bulletsHit": 14576509406,
-    "timePlayed": 18141814088,
-    "deaths": 43221256,
+    "illuminateKills": 2859307414,
+    "bulletsFired": 14631888045,
+    "bulletsHit": 14576510336,
+    "timePlayed": 18141816453,
+    "deaths": 43221266,
     "revives": 0,
-    "friendlies": 5951672,
-    "missionSuccessRate": 88.86827829876549,
+    "friendlies": 5951673,
+    "missionSuccessRate": 88.86828028958867,
     "accurracy": 99,
-    "accuracy": 99.62152698125331
+    "accuracy": 99.62152725041575
    },
    {
     "planetIndex": 140,
-    "missionsWon": 4509582,
+    "missionsWon": 4509588,
     "missionsLost": 538214,
-    "missionTime": 16666769380,
+    "missionTime": 16666784785,
     "bugKills": 2393,
     "automatonKills": 2789,
-    "illuminateKills": 2207253200,
-    "bulletsFired": 13889609330,
-    "bulletsHit": 14014458122,
-    "timePlayed": 16666769380,
-    "deaths": 33679033,
+    "illuminateKills": 2207254393,
+    "bulletsFired": 13889618155,
+    "bulletsHit": 14014467228,
+    "timePlayed": 16666784785,
+    "deaths": 33679047,
     "revives": 0,
-    "friendlies": 5306354,
-    "missionSuccessRate": 89.33764359732446,
+    "friendlies": 5306357,
+    "missionSuccessRate": 89.33765627098686,
     "accurracy": 100,
-    "accuracy": 100.8988646767072
+    "accuracy": 100.89886612869236
    },
    {
     "planetIndex": 141,
@@ -2607,20 +2607,20 @@
    {
     "planetIndex": 143,
     "missionsWon": 617150,
-    "missionsLost": 106277,
-    "missionTime": 2311915364,
+    "missionsLost": 106278,
+    "missionTime": 2311915910,
     "bugKills": 758,
     "automatonKills": 120492,
-    "illuminateKills": 313453486,
-    "bulletsFired": 1713838683,
-    "bulletsHit": 1660208354,
-    "timePlayed": 2311915364,
-    "deaths": 5155832,
+    "illuminateKills": 313453503,
+    "bulletsFired": 1713839038,
+    "bulletsHit": 1660208640,
+    "timePlayed": 2311915910,
+    "deaths": 5155838,
     "revives": 0,
     "friendlies": 795878,
-    "missionSuccessRate": 85.30922954216528,
+    "missionSuccessRate": 85.30911161857158,
     "accurracy": 96,
-    "accuracy": 96.87074813213327
+    "accuracy": 96.87074475426904
    },
    {
     "planetIndex": 144,
@@ -2840,75 +2840,75 @@
    },
    {
     "planetIndex": 156,
-    "missionsWon": 7785065,
-    "missionsLost": 889814,
-    "missionTime": 27552880005,
+    "missionsWon": 7785140,
+    "missionsLost": 889832,
+    "missionTime": 27553183024,
     "bugKills": 12838,
-    "automatonKills": 2115235845,
+    "automatonKills": 2115270066,
     "illuminateKills": 659,
-    "bulletsFired": 11001270138,
-    "bulletsHit": 12188966958,
-    "timePlayed": 27552880005,
-    "deaths": 69255642,
+    "bulletsFired": 11001423393,
+    "bulletsHit": 12189132566,
+    "timePlayed": 27553183024,
+    "deaths": 69256472,
     "revives": 0,
-    "friendlies": 5752533,
-    "missionSuccessRate": 89.74263502695543,
+    "friendlies": 5752619,
+    "missionSuccessRate": 89.74253749752738,
     "accurracy": 100,
-    "accuracy": 110.79599723578755
+    "accuracy": 110.79595912794082
    },
    {
     "planetIndex": 157,
-    "missionsWon": 9015673,
+    "missionsWon": 9015689,
     "missionsLost": 850368,
-    "missionTime": 29470658060,
+    "missionTime": 29470719763,
     "bugKills": 916,
-    "automatonKills": 2435457916,
+    "automatonKills": 2435463076,
     "illuminateKills": 3933,
-    "bulletsFired": 12404402358,
-    "bulletsHit": 13450838722,
-    "timePlayed": 29470658060,
-    "deaths": 57949918,
+    "bulletsFired": 12404433638,
+    "bulletsHit": 13450877176,
+    "timePlayed": 29470719763,
+    "deaths": 57950054,
     "revives": 0,
-    "friendlies": 6026265,
-    "missionSuccessRate": 91.38085884702892,
+    "friendlies": 6026277,
+    "missionSuccessRate": 91.38087282487827,
     "accurracy": 100,
-    "accuracy": 108.43600790912042
+    "accuracy": 108.43604447037633
    },
    {
     "planetIndex": 158,
-    "missionsWon": 17491912,
+    "missionsWon": 17491924,
     "missionsLost": 1258793,
-    "missionTime": 58583711999,
+    "missionTime": 58583750602,
     "bugKills": 12354,
-    "automatonKills": 4849772599,
+    "automatonKills": 4849776233,
     "illuminateKills": 2645,
-    "bulletsFired": 25005012706,
-    "bulletsHit": 27054309832,
-    "timePlayed": 58583711999,
-    "deaths": 122816608,
+    "bulletsFired": 25005026247,
+    "bulletsHit": 27054325846,
+    "timePlayed": 58583750602,
+    "deaths": 122816695,
     "revives": 0,
-    "friendlies": 12085223,
-    "missionSuccessRate": 93.28668975379858,
+    "friendlies": 12085226,
+    "missionSuccessRate": 93.28669405015285,
     "accurracy": 100,
-    "accuracy": 108.19554522965016
+    "accuracy": 108.19555068151894
    },
    {
     "planetIndex": 159,
-    "missionsWon": 6176566,
-    "missionsLost": 785212,
-    "missionTime": 21427543177,
+    "missionsWon": 6176573,
+    "missionsLost": 785214,
+    "missionTime": 21427564375,
     "bugKills": 2717,
-    "automatonKills": 1511133660,
+    "automatonKills": 1511134990,
     "illuminateKills": 2019,
-    "bulletsFired": 7516664051,
-    "bulletsHit": 8225794402,
-    "timePlayed": 21427543177,
-    "deaths": 45488584,
+    "bulletsFired": 7516674969,
+    "bulletsHit": 8225805230,
+    "timePlayed": 21427564375,
+    "deaths": 45488613,
     "revives": 0,
-    "friendlies": 4845527,
-    "missionSuccessRate": 88.72109969608339,
+    "friendlies": 4845528,
+    "missionSuccessRate": 88.72108554886842,
     "accurracy": 100,
-    "accuracy": 109.43410994809139
+    "accuracy": 109.4340950476716
    },
    {
     "planetIndex": 160,
@@ -3290,39 +3290,39 @@
    },
    {
     "planetIndex": 181,
-    "missionsWon": 2866804,
+    "missionsWon": 2866806,
     "missionsLost": 273161,
-    "missionTime": 10680006873,
+    "missionTime": 10680010675,
     "bugKills": 9477,
     "automatonKills": 50110,
-    "illuminateKills": 1358917512,
-    "bulletsFired": 8189059445,
-    "bulletsHit": 8744554474,
-    "timePlayed": 10680006873,
-    "deaths": 21471674,
+    "illuminateKills": 1358918285,
+    "bulletsFired": 8189062553,
+    "bulletsHit": 8744558278,
+    "timePlayed": 10680010675,
+    "deaths": 21471676,
     "revives": 0,
     "friendlies": 3211316,
-    "missionSuccessRate": 91.30050812668294,
+    "missionSuccessRate": 91.3005136678188,
     "accurracy": 100,
-    "accuracy": 106.78338010281716
+    "accuracy": 106.78338602745802
    },
    {
     "planetIndex": 182,
-    "missionsWon": 3553027,
-    "missionsLost": 313367,
-    "missionTime": 12272474601,
+    "missionsWon": 3553046,
+    "missionsLost": 313371,
+    "missionTime": 12272542477,
     "bugKills": 5758,
     "automatonKills": 48203,
-    "illuminateKills": 1487450705,
-    "bulletsFired": 9017830372,
-    "bulletsHit": 9532678512,
-    "timePlayed": 12272474601,
-    "deaths": 24445027,
+    "illuminateKills": 1487457687,
+    "bulletsFired": 9017869815,
+    "bulletsHit": 9532716476,
+    "timePlayed": 12272542477,
+    "deaths": 24445196,
     "revives": 0,
-    "friendlies": 3487014,
-    "missionSuccessRate": 91.89510949996301,
+    "friendlies": 3487030,
+    "missionSuccessRate": 91.89505425824478,
     "accurracy": 100,
-    "accuracy": 105.70922404571483
+    "accuracy": 105.70918267353586
    },
    {
     "planetIndex": 183,
@@ -3380,21 +3380,21 @@
    },
    {
     "planetIndex": 186,
-    "missionsWon": 2282801,
-    "missionsLost": 236019,
-    "missionTime": 8805812942,
+    "missionsWon": 2282802,
+    "missionsLost": 236020,
+    "missionTime": 8805814828,
     "bugKills": 10626,
     "automatonKills": 32773,
-    "illuminateKills": 1095990255,
-    "bulletsFired": 6398484709,
-    "bulletsHit": 6931466438,
-    "timePlayed": 8805812942,
-    "deaths": 17004348,
+    "illuminateKills": 1095990382,
+    "bulletsFired": 6398486188,
+    "bulletsHit": 6931467750,
+    "timePlayed": 8805814828,
+    "deaths": 17004360,
     "revives": 0,
     "friendlies": 2636181,
-    "missionSuccessRate": 90.62977902351102,
+    "missionSuccessRate": 90.62974676257394,
     "accurracy": 100,
-    "accuracy": 108.3298117169885
+    "accuracy": 108.3298071815733
    },
    {
     "planetIndex": 187,
@@ -3614,57 +3614,57 @@
    },
    {
     "planetIndex": 199,
-    "missionsWon": 12961225,
-    "missionsLost": 1152689,
-    "missionTime": 45728064852,
+    "missionsWon": 12961257,
+    "missionsLost": 1152693,
+    "missionTime": 45728178649,
     "bugKills": 7554,
-    "automatonKills": 5960434614,
+    "automatonKills": 5960444270,
     "illuminateKills": 3315,
-    "bulletsFired": 21044363348,
-    "bulletsHit": 24537312046,
-    "timePlayed": 45728064852,
-    "deaths": 101893295,
+    "bulletsFired": 21044411819,
+    "bulletsHit": 24537361394,
+    "timePlayed": 45728178649,
+    "deaths": 101893524,
     "revives": 0,
-    "friendlies": 10082673,
-    "missionSuccessRate": 91.83296001378498,
+    "friendlies": 10082702,
+    "missionSuccessRate": 91.8329525044371,
     "accurracy": 100,
-    "accuracy": 116.59802503995427
+    "accuracy": 116.5979909775686
    },
    {
     "planetIndex": 200,
-    "missionsWon": 14596368,
+    "missionsWon": 14596370,
     "missionsLost": 1164537,
-    "missionTime": 52285231905,
+    "missionTime": 52285234350,
     "bugKills": 8985,
-    "automatonKills": 4374619936,
+    "automatonKills": 4374620224,
     "illuminateKills": 4867,
-    "bulletsFired": 21985442600,
-    "bulletsHit": 24451092082,
-    "timePlayed": 52285231905,
-    "deaths": 105955388,
+    "bulletsFired": 21985443980,
+    "bulletsHit": 24451093516,
+    "timePlayed": 52285234350,
+    "deaths": 105955392,
     "revives": 0,
     "friendlies": 11594374,
-    "missionSuccessRate": 92.61123012923433,
+    "missionSuccessRate": 92.61123106684153,
     "accurracy": 100,
-    "accuracy": 111.21491855706375
+    "accuracy": 111.2149180987338
    },
    {
     "planetIndex": 201,
-    "missionsWon": 5314752,
-    "missionsLost": 675490,
-    "missionTime": 20774530455,
+    "missionsWon": 5314755,
+    "missionsLost": 675491,
+    "missionTime": 20774545405,
     "bugKills": 2827,
-    "automatonKills": 1595564811,
+    "automatonKills": 1595566212,
     "illuminateKills": 154,
-    "bulletsFired": 8493665313,
-    "bulletsHit": 9336106198,
-    "timePlayed": 20774530455,
-    "deaths": 50777190,
+    "bulletsFired": 8493671570,
+    "bulletsHit": 9336114248,
+    "timePlayed": 20774545405,
+    "deaths": 50777228,
     "revives": 0,
-    "friendlies": 5118922,
-    "missionSuccessRate": 88.72349397570248,
+    "friendlies": 5118925,
+    "missionSuccessRate": 88.72348481180906,
     "accurracy": 100,
-    "accuracy": 109.91846104073116
+    "accuracy": 109.9184748439714
    },
    {
     "planetIndex": 202,
@@ -3686,21 +3686,21 @@
    },
    {
     "planetIndex": 203,
-    "missionsWon": 13312390,
+    "missionsWon": 13312406,
     "missionsLost": 1869283,
-    "missionTime": 46314755957,
+    "missionTime": 46314799907,
     "bugKills": 4432,
-    "automatonKills": 3224849859,
+    "automatonKills": 3224853300,
     "illuminateKills": 9120,
-    "bulletsFired": 19814610216,
-    "bulletsHit": 20541117980,
-    "timePlayed": 46314755957,
-    "deaths": 125352099,
+    "bulletsFired": 19814626566,
+    "bulletsHit": 20541134686,
+    "timePlayed": 46314799907,
+    "deaths": 125352181,
     "revives": 0,
-    "friendlies": 11298326,
-    "missionSuccessRate": 87.68723973965187,
+    "friendlies": 11298331,
+    "missionSuccessRate": 87.68725271608449,
     "accurracy": 100,
-    "accuracy": 103.66652563981984
+    "accuracy": 103.66652441104603
    },
    {
     "planetIndex": 204,
@@ -3722,21 +3722,21 @@
    },
    {
     "planetIndex": 205,
-    "missionsWon": 1631472,
+    "missionsWon": 1631480,
     "missionsLost": 267005,
-    "missionTime": 5396202067,
+    "missionTime": 5396215515,
     "bugKills": 41751,
-    "automatonKills": 338690532,
+    "automatonKills": 338691448,
     "illuminateKills": 1858,
-    "bulletsFired": 2004955366,
-    "bulletsHit": 2198490428,
-    "timePlayed": 5396202067,
-    "deaths": 11428232,
+    "bulletsFired": 2004959982,
+    "bulletsHit": 2198495422,
+    "timePlayed": 5396215515,
+    "deaths": 11428256,
     "revives": 0,
     "friendlies": 1368509,
-    "missionSuccessRate": 85.93583172195397,
+    "missionSuccessRate": 85.9358909867605,
     "accurracy": 100,
-    "accuracy": 109.65283643127246
+    "accuracy": 109.65283306088452
    },
    {
     "planetIndex": 206,
@@ -3758,21 +3758,21 @@
    },
    {
     "planetIndex": 207,
-    "missionsWon": 7011448,
-    "missionsLost": 630473,
-    "missionTime": 24736777482,
+    "missionsWon": 7011453,
+    "missionsLost": 630474,
+    "missionTime": 24736798543,
     "bugKills": 8702,
-    "automatonKills": 2185393593,
+    "automatonKills": 2185395213,
     "illuminateKills": 5386,
-    "bulletsFired": 9980052270,
-    "bulletsHit": 11012998496,
-    "timePlayed": 24736777482,
-    "deaths": 52479033,
+    "bulletsFired": 9980062949,
+    "bulletsHit": 11013010598,
+    "timePlayed": 24736798543,
+    "deaths": 52479073,
     "revives": 0,
-    "friendlies": 5606023,
-    "missionSuccessRate": 91.74981002813298,
+    "friendlies": 5606028,
+    "missionSuccessRate": 91.74980342000126,
     "accurracy": 100,
-    "accuracy": 110.350108376737
+    "accuracy": 110.35011156020316
    },
    {
     "planetIndex": 208,
@@ -3830,21 +3830,21 @@
    },
    {
     "planetIndex": 211,
-    "missionsWon": 13735439,
-    "missionsLost": 1172730,
-    "missionTime": 40898297031,
-    "bugKills": 5564327443,
+    "missionsWon": 13735461,
+    "missionsLost": 1172731,
+    "missionTime": 40898345862,
+    "bugKills": 5564335765,
     "automatonKills": 10197,
     "illuminateKills": 3702,
-    "bulletsFired": 27207244970,
-    "bulletsHit": 30625058572,
-    "timePlayed": 40898297031,
-    "deaths": 95958533,
+    "bulletsFired": 27207273823,
+    "bulletsHit": 30625093638,
+    "timePlayed": 40898345862,
+    "deaths": 95958627,
     "revives": 0,
-    "friendlies": 14155443,
-    "missionSuccessRate": 92.13364162963272,
+    "friendlies": 14155460,
+    "missionSuccessRate": 92.1336470579397,
     "accurracy": 100,
-    "accuracy": 112.56214514100434
+    "accuracy": 112.56215465479936
    },
    {
     "planetIndex": 212,
@@ -3866,21 +3866,21 @@
    },
    {
     "planetIndex": 213,
-    "missionsWon": 218567,
+    "missionsWon": 218600,
     "missionsLost": 10162,
-    "missionTime": 698079090,
-    "bugKills": 116731173,
+    "missionTime": 698175365,
+    "bugKills": 116747536,
     "automatonKills": 49,
     "illuminateKills": 8,
-    "bulletsFired": 428185450,
-    "bulletsHit": 530293054,
-    "timePlayed": 698079090,
-    "deaths": 1088398,
+    "bulletsFired": 428235857,
+    "bulletsHit": 530354566,
+    "timePlayed": 698175365,
+    "deaths": 1088536,
     "revives": 0,
-    "friendlies": 211705,
-    "missionSuccessRate": 95.55718776368542,
+    "friendlies": 211730,
+    "missionSuccessRate": 95.55782866035443,
     "accurracy": 100,
-    "accuracy": 123.84658423120169
+    "accuracy": 123.84637048270342
    },
    {
     "planetIndex": 214,
@@ -3920,21 +3920,21 @@
    },
    {
     "planetIndex": 216,
-    "missionsWon": 943410,
-    "missionsLost": 80658,
-    "missionTime": 3294741220,
-    "bugKills": 453498219,
+    "missionsWon": 943429,
+    "missionsLost": 80660,
+    "missionTime": 3294820756,
+    "bugKills": 453513742,
     "automatonKills": 0,
     "illuminateKills": 0,
-    "bulletsFired": 1736881472,
-    "bulletsHit": 2086115398,
-    "timePlayed": 3294741220,
-    "deaths": 7901642,
+    "bulletsFired": 1736946602,
+    "bulletsHit": 2086191830,
+    "timePlayed": 3294820756,
+    "deaths": 7901822,
     "revives": 0,
-    "friendlies": 1244058,
-    "missionSuccessRate": 92.12376521871595,
+    "friendlies": 1244084,
+    "missionSuccessRate": 92.12373143349846,
     "accurracy": 100,
-    "accuracy": 120.10695212252227
+    "accuracy": 120.10684885752177
    },
    {
     "planetIndex": 217,
@@ -4064,39 +4064,39 @@
    },
    {
     "planetIndex": 224,
-    "missionsWon": 1499719,
+    "missionsWon": 1499720,
     "missionsLost": 174836,
-    "missionTime": 5029821854,
+    "missionTime": 5029827022,
     "bugKills": 14589,
     "automatonKills": 7303,
-    "illuminateKills": 656336247,
-    "bulletsFired": 3599824652,
-    "bulletsHit": 3544085800,
-    "timePlayed": 5029821854,
-    "deaths": 10458849,
+    "illuminateKills": 656336709,
+    "bulletsFired": 3599828716,
+    "bulletsHit": 3544090102,
+    "timePlayed": 5029827022,
+    "deaths": 10458856,
     "revives": 0,
     "friendlies": 1461427,
-    "missionSuccessRate": 89.5592560411572,
+    "missionSuccessRate": 89.5592622760899,
     "accurracy": 98,
-    "accuracy": 98.45162313755942
+    "accuracy": 98.45163149701371
    },
    {
     "planetIndex": 225,
     "missionsWon": 173851,
     "missionsLost": 31379,
-    "missionTime": 599445153,
+    "missionTime": 599445751,
     "bugKills": 2251,
     "automatonKills": 1403,
-    "illuminateKills": 84186673,
-    "bulletsFired": 418105997,
-    "bulletsHit": 417137696,
-    "timePlayed": 599445153,
+    "illuminateKills": 84186692,
+    "bulletsFired": 418106108,
+    "bulletsHit": 417137842,
+    "timePlayed": 599445751,
     "deaths": 1492318,
     "revives": 0,
     "friendlies": 198155,
     "missionSuccessRate": 84.71032500121815,
     "accurracy": 99,
-    "accuracy": 99.76840777053002
+    "accuracy": 99.76841620309455
    },
    {
     "planetIndex": 226,
@@ -4136,21 +4136,21 @@
    },
    {
     "planetIndex": 228,
-    "missionsWon": 2977889,
-    "missionsLost": 291629,
-    "missionTime": 10584177449,
+    "missionsWon": 2977891,
+    "missionsLost": 291630,
+    "missionTime": 10584178700,
     "bugKills": 12411,
     "automatonKills": 18218,
-    "illuminateKills": 1397526476,
-    "bulletsFired": 9018340994,
-    "bulletsHit": 9192615376,
-    "timePlayed": 10584177449,
-    "deaths": 21061825,
+    "illuminateKills": 1397526573,
+    "bulletsFired": 9018341997,
+    "bulletsHit": 9192616376,
+    "timePlayed": 10584178700,
+    "deaths": 21061831,
     "revives": 0,
     "friendlies": 3256089,
-    "missionSuccessRate": 91.08036719785608,
+    "missionSuccessRate": 91.08034479668429,
     "accurracy": 100,
-    "accuracy": 101.9324439175226
+    "accuracy": 101.93244366933494
    },
    {
     "planetIndex": 229,
@@ -4190,21 +4190,21 @@
    },
    {
     "planetIndex": 231,
-    "missionsWon": 1911958,
-    "missionsLost": 278146,
-    "missionTime": 7413953629,
+    "missionsWon": 1911960,
+    "missionsLost": 278147,
+    "missionTime": 7413955633,
     "bugKills": 5355,
     "automatonKills": 5961,
-    "illuminateKills": 1350453301,
-    "bulletsFired": 6596662257,
-    "bulletsHit": 6539299266,
-    "timePlayed": 7413953629,
-    "deaths": 15656847,
+    "illuminateKills": 1350453508,
+    "bulletsFired": 6596664155,
+    "bulletsHit": 6539300692,
+    "timePlayed": 7413955633,
+    "deaths": 15656868,
     "revives": 0,
     "friendlies": 2666802,
-    "missionSuccessRate": 87.2998725174695,
+    "missionSuccessRate": 87.29984425418485,
     "accurracy": 99,
-    "accuracy": 99.13042401194437
+    "accuracy": 99.13041710700823
    },
    {
     "planetIndex": 232,
@@ -4388,21 +4388,21 @@
    },
    {
     "planetIndex": 242,
-    "missionsWon": 4850249,
-    "missionsLost": 604462,
-    "missionTime": 9225874129,
+    "missionsWon": 4850255,
+    "missionsLost": 604463,
+    "missionTime": 9225895488,
     "bugKills": 21056,
-    "automatonKills": 788466766,
+    "automatonKills": 788468214,
     "illuminateKills": 120,
-    "bulletsFired": 4135011564,
-    "bulletsHit": 4359738294,
-    "timePlayed": 9225874129,
-    "deaths": 28095963,
+    "bulletsFired": 4135019634,
+    "bulletsHit": 4359746940,
+    "timePlayed": 9225895488,
+    "deaths": 28096014,
     "revives": 0,
-    "friendlies": 2856263,
-    "missionSuccessRate": 88.91853298919045,
+    "friendlies": 2856276,
+    "missionSuccessRate": 88.91852887720319,
     "accurracy": 100,
-    "accuracy": 105.43473038761253
+    "accuracy": 105.4347337108678
    },
    {
     "planetIndex": 243,
@@ -4694,21 +4694,21 @@
    },
    {
     "planetIndex": 259,
-    "missionsWon": 10788290,
-    "missionsLost": 1572430,
-    "missionTime": 45818721067,
-    "bugKills": 5335257971,
+    "missionsWon": 10788307,
+    "missionsLost": 1572435,
+    "missionTime": 45818819806,
+    "bugKills": 5335273018,
     "automatonKills": 49517,
     "illuminateKills": 74390,
-    "bulletsFired": 31178717584,
-    "bulletsHit": 36533944878,
-    "timePlayed": 45818721067,
-    "deaths": 111879529,
+    "bulletsFired": 31178782034,
+    "bulletsHit": 36534031256,
+    "timePlayed": 45818819806,
+    "deaths": 111879787,
     "revives": 0,
-    "friendlies": 12666463,
-    "missionSuccessRate": 87.27881547353229,
+    "friendlies": 12666492,
+    "missionSuccessRate": 87.27879766441205,
     "accurracy": 100,
-    "accuracy": 117.17590622376382
+    "accuracy": 117.17594104914097
    },
    {
     "planetIndex": 260,
@@ -4748,21 +4748,21 @@
    },
    {
     "planetIndex": 262,
-    "missionsWon": 4245899,
-    "missionsLost": 708628,
-    "missionTime": 16734841989,
+    "missionsWon": 4245901,
+    "missionsLost": 708629,
+    "missionTime": 16734846447,
     "bugKills": 105742,
-    "automatonKills": 1437376102,
+    "automatonKills": 1437376510,
     "illuminateKills": 195327,
-    "bulletsFired": 9956628561,
-    "bulletsHit": 10405326800,
-    "timePlayed": 16734841989,
-    "deaths": 41401078,
+    "bulletsFired": 9956630519,
+    "bulletsHit": 10405329072,
+    "timePlayed": 16734846447,
+    "deaths": 41401085,
     "revives": 0,
     "friendlies": 4337773,
-    "missionSuccessRate": 85.69736323971996,
+    "missionSuccessRate": 85.69735171650994,
     "accurracy": 100,
-    "accuracy": 104.50652784977383
+    "accuracy": 104.5065301172295
    },
    {
     "planetIndex": 263,
@@ -4856,39 +4856,39 @@
    },
    {
     "planetIndex": 268,
-    "missionsWon": 12540567,
-    "missionsLost": 667322,
-    "missionTime": 43091734816,
-    "bugKills": 6052187282,
+    "missionsWon": 12540732,
+    "missionsLost": 667325,
+    "missionTime": 43092084693,
+    "bugKills": 6052244015,
     "automatonKills": 20060,
     "illuminateKills": 122983,
-    "bulletsFired": 26199130717,
-    "bulletsHit": 30886062946,
-    "timePlayed": 43091734816,
-    "deaths": 80540726,
+    "bulletsFired": 26199333570,
+    "bulletsHit": 30886299948,
+    "timePlayed": 43092084693,
+    "deaths": 80541281,
     "revives": 0,
-    "friendlies": 12563960,
-    "missionSuccessRate": 94.94754990748332,
+    "friendlies": 12564079,
+    "missionSuccessRate": 94.94759145875885,
     "accurracy": 100,
-    "accuracy": 117.88964786514371
+    "accuracy": 117.88963969437334
    },
    {
     "planetIndex": 269,
-    "missionsWon": 11851609,
-    "missionsLost": 797134,
-    "missionTime": 41945277426,
-    "bugKills": 5490487776,
+    "missionsWon": 11851692,
+    "missionsLost": 797141,
+    "missionTime": 41945534895,
+    "bugKills": 5490529003,
     "automatonKills": 9514,
     "illuminateKills": 74105,
-    "bulletsFired": 26499397322,
-    "bulletsHit": 31144054810,
-    "timePlayed": 41945277426,
-    "deaths": 82142693,
+    "bulletsFired": 26499541633,
+    "bulletsHit": 31144228870,
+    "timePlayed": 41945534895,
+    "deaths": 82143205,
     "revives": 0,
-    "friendlies": 12693527,
-    "missionSuccessRate": 93.69791923197428,
+    "friendlies": 12693594,
+    "missionSuccessRate": 93.69790873197552,
     "accurracy": 100,
-    "accuracy": 117.5274080069133
+    "accuracy": 117.52742481860874
    },
    {
     "planetIndex": 270,
@@ -5420,7 +5420,7 @@
    "planetIndex": 156,
    "eventType": 1,
    "race": 3,
-   "health": 1588896,
+   "health": 1588474,
    "maxHealth": 1750000,
    "startTime": 88089740,
    "expireTime": 88262540,
@@ -5694,9 +5694,9 @@
   }
  ],
  "war": {
-  "time": 88250550,
+  "time": 88250850,
   "statistics": {
-   "playerCount": 21526,
+   "playerCount": 22406,
    "missionsWon": 0,
    "missionsLost": 0
   },
@@ -5711,7 +5711,7 @@
    "currentOwner": "Humans",
    "health": 1000000,
    "maxHealth": 1000000,
-   "players": 85,
+   "players": 101,
    "attacking": false,
    "resistance": 1.5,
    "activeEffects": [],
@@ -5724,7 +5724,7 @@
   {
    "index": 1,
    "name": "KLEN DAHTH II",
-   "sector": "Barnard",
+   "sector": "Altus",
    "currentOwner": "Humans",
    "health": 1000000,
    "maxHealth": 1000000,
@@ -5741,11 +5741,11 @@
   {
    "index": 2,
    "name": "PATHFINDER V",
-   "sector": "Barnard",
+   "sector": "Altus",
    "currentOwner": "Humans",
    "health": 1000000,
    "maxHealth": 1000000,
-   "players": 3,
+   "players": 4,
    "attacking": false,
    "resistance": 1.5,
    "activeEffects": [],
@@ -5758,7 +5758,7 @@
   {
    "index": 3,
    "name": "WIDOW'S HARBOR",
-   "sector": "Barnard",
+   "sector": "Altus",
    "currentOwner": "Humans",
    "health": 1000000,
    "maxHealth": 1000000,
@@ -5775,7 +5775,7 @@
   {
    "index": 4,
    "name": "NEW HAVEN",
-   "sector": "Barnard",
+   "sector": "Altus",
    "currentOwner": "Humans",
    "health": 1000000,
    "maxHealth": 1000000,
@@ -5792,7 +5792,7 @@
   {
    "index": 5,
    "name": "PILEN V",
-   "sector": "Barnard",
+   "sector": "Altus",
    "currentOwner": "Humans",
    "health": 1000000,
    "maxHealth": 1000000,
@@ -5809,7 +5809,7 @@
   {
    "index": 6,
    "name": "HYDROFALL PRIME",
-   "sector": "Tau Ceti",
+   "sector": "Barnard",
    "currentOwner": "Humans",
    "health": 1000000,
    "maxHealth": 1000000,
@@ -5826,11 +5826,11 @@
   {
    "index": 7,
    "name": "ZEA RUGOSIA",
-   "sector": "Tau Ceti",
+   "sector": "Ferris",
    "currentOwner": "Illuminate",
-   "health": 663073,
+   "health": 662256,
    "maxHealth": 1700000,
-   "players": 105,
+   "players": 119,
    "attacking": false,
    "resistance": -0.59,
    "activeEffects": [
@@ -5849,7 +5849,7 @@
      "regionIndex": 0,
      "owner": "Illuminate",
      "health": 200000,
-     "players": 0,
+     "players": 2,
      "isAvailable": false,
      "availabilityFactor": 0.25478,
      "maxHealth": 200000,
@@ -5861,7 +5861,7 @@
      "regionIndex": 1,
      "owner": "Humans",
      "health": 100000,
-     "players": 7,
+     "players": 5,
      "isAvailable": false,
      "availabilityFactor": 1,
      "maxHealth": 100000,
@@ -5873,7 +5873,7 @@
      "regionIndex": 2,
      "owner": "Illuminate",
      "health": 400000,
-     "players": 19,
+     "players": 15,
      "isAvailable": true,
      "availabilityFactor": 0.62203,
      "maxHealth": 400000,
@@ -5887,7 +5887,7 @@
   {
    "index": 8,
    "name": "DARROWSPORT",
-   "sector": "Tau Ceti",
+   "sector": "Barnard",
    "currentOwner": "Humans",
    "health": 1000000,
    "maxHealth": 1000000,
@@ -5904,7 +5904,7 @@
   {
    "index": 9,
    "name": "FORNSKOGUR II",
-   "sector": "Tau Ceti",
+   "sector": "Barnard",
    "currentOwner": "Humans",
    "health": 1000000,
    "maxHealth": 1000000,
@@ -5921,7 +5921,7 @@
   {
    "index": 10,
    "name": "MIDASBURG",
-   "sector": "Tau Ceti",
+   "sector": "Barnard",
    "currentOwner": "Humans",
    "health": 1000000,
    "maxHealth": 1000000,
@@ -5938,7 +5938,7 @@
   {
    "index": 11,
    "name": "CERBERUS IIIc",
-   "sector": "Pictor",
+   "sector": "Cancri",
    "currentOwner": "Humans",
    "health": 1000000,
    "maxHealth": 1000000,
@@ -5955,7 +5955,7 @@
   {
    "index": 12,
    "name": "PROSPERITY FALLS",
-   "sector": "Pictor",
+   "sector": "Cancri",
    "currentOwner": "Humans",
    "health": 1000000,
    "maxHealth": 1000000,
@@ -5972,7 +5972,7 @@
   {
    "index": 13,
    "name": "OKUL VI",
-   "sector": "Titania",
+   "sector": "Gothmar",
    "currentOwner": "Humans",
    "health": 1000000,
    "maxHealth": 1000000,
@@ -5989,7 +5989,7 @@
   {
    "index": 14,
    "name": "MARTYR'S BAY",
-   "sector": "Canopus",
+   "sector": "Cantolus",
    "currentOwner": "Humans",
    "health": 1000000,
    "maxHealth": 1000000,
@@ -6006,7 +6006,7 @@
   {
    "index": 15,
    "name": "FREEDOM PEAK",
-   "sector": "Canopus",
+   "sector": "Cantolus",
    "currentOwner": "Humans",
    "health": 1000000,
    "maxHealth": 1000000,
@@ -6023,7 +6023,7 @@
   {
    "index": 16,
    "name": "FORT UNION",
-   "sector": "Canopus",
+   "sector": "Orion",
    "currentOwner": "Humans",
    "health": 1000000,
    "maxHealth": 1000000,
@@ -6042,7 +6042,7 @@
   {
    "index": 17,
    "name": "KELVINOR",
-   "sector": "Canopus",
+   "sector": "Cantolus",
    "currentOwner": "Humans",
    "health": 1000000,
    "maxHealth": 1000000,
@@ -6059,7 +6059,7 @@
   {
    "index": 18,
    "name": "WRAITH",
-   "sector": "Kessel",
+   "sector": "Idun",
    "currentOwner": "Humans",
    "health": 1000000,
    "maxHealth": 1000000,
@@ -6076,7 +6076,7 @@
   {
    "index": 19,
    "name": "IGLA",
-   "sector": "Yezub",
+   "sector": "Kelvin",
    "currentOwner": "Humans",
    "health": 1000000,
    "maxHealth": 1000000,
@@ -6093,7 +6093,7 @@
   {
    "index": 20,
    "name": "NEW KIRUNA",
-   "sector": "Yezub",
+   "sector": "Kelvin",
    "currentOwner": "Humans",
    "health": 1000000,
    "maxHealth": 1000000,
@@ -6110,7 +6110,7 @@
   {
    "index": 21,
    "name": "FORT JUSTICE",
-   "sector": "Yezub",
+   "sector": "Kelvin",
    "currentOwner": "Humans",
    "health": 1000000,
    "maxHealth": 1000000,
@@ -6127,11 +6127,11 @@
   {
    "index": 22,
    "name": "ZEGEMA PARADISE",
-   "sector": "Yezub",
+   "sector": "Kelvin",
    "currentOwner": "Humans",
    "health": 1000000,
    "maxHealth": 1000000,
-   "players": 45,
+   "players": 53,
    "attacking": false,
    "resistance": 1.5,
    "activeEffects": [
@@ -6146,7 +6146,7 @@
   {
    "index": 23,
    "name": "PROVIDENCE",
-   "sector": "Angels Venture",
+   "sector": "Iptus",
    "currentOwner": "Humans",
    "health": 1000000,
    "maxHealth": 1000000,
@@ -6163,11 +6163,11 @@
   {
    "index": 24,
    "name": "PRIMORDIA",
-   "sector": "Angels Venture",
+   "sector": "Iptus",
    "currentOwner": "Humans",
    "health": 1000000,
    "maxHealth": 1000000,
-   "players": 1,
+   "players": 0,
    "attacking": false,
    "resistance": 1.5,
    "activeEffects": [],
@@ -6180,7 +6180,7 @@
   {
    "index": 25,
    "name": "SULFURA",
-   "sector": "Crux",
+   "sector": "Celeste",
    "currentOwner": "Humans",
    "health": 1000000,
    "maxHealth": 1000000,
@@ -6197,7 +6197,7 @@
   {
    "index": 26,
    "name": "NUBLARIA I",
-   "sector": "Crux",
+   "sector": "Celeste",
    "currentOwner": "Humans",
    "health": 999987,
    "maxHealth": 1000000,
@@ -6214,11 +6214,11 @@
   {
    "index": 27,
    "name": "KRAKATWO",
-   "sector": "Crux",
+   "sector": "Celeste",
    "currentOwner": "Humans",
    "health": 1000000,
    "maxHealth": 1000000,
-   "players": 2,
+   "players": 1,
    "attacking": false,
    "resistance": 0.5,
    "activeEffects": [],
@@ -6231,7 +6231,7 @@
   {
    "index": 28,
    "name": "VOLTERRA",
-   "sector": "Crux",
+   "sector": "Korpus",
    "currentOwner": "Humans",
    "health": 2000000,
    "maxHealth": 2000000,
@@ -6248,7 +6248,7 @@
   {
    "index": 29,
    "name": "CRUCIBLE",
-   "sector": "Ursa Major",
+   "sector": "Korpus",
    "currentOwner": "Humans",
    "health": 2500000,
    "maxHealth": 2500000,
@@ -6265,7 +6265,7 @@
   {
    "index": 30,
    "name": "VEIL",
-   "sector": "Tau Ceti",
+   "sector": "Barnard",
    "currentOwner": "Humans",
    "health": 1000000,
    "maxHealth": 1000000,
@@ -6282,7 +6282,7 @@
   {
    "index": 31,
    "name": "MARRE IV",
-   "sector": "Tau Ceti",
+   "sector": "Barnard",
    "currentOwner": "Humans",
    "health": 1000000,
    "maxHealth": 1000000,
@@ -6299,7 +6299,7 @@
   {
    "index": 32,
    "name": "FORT SANCTUARY",
-   "sector": "Pictor",
+   "sector": "Cancri",
    "currentOwner": "Humans",
    "health": 1000000,
    "maxHealth": 1000000,
@@ -6318,11 +6318,11 @@
   {
    "index": 33,
    "name": "SEYSHEL BEACH",
-   "sector": "Pictor",
+   "sector": "Cancri",
    "currentOwner": "Humans",
    "health": 2300000,
    "maxHealth": 2300000,
-   "players": 1,
+   "players": 2,
    "attacking": false,
    "resistance": 0.11,
    "activeEffects": [],
@@ -6335,7 +6335,7 @@
   {
    "index": 34,
    "name": "HELLMIRE",
-   "sector": "Pictor",
+   "sector": "Mirin",
    "currentOwner": "Humans",
    "health": 1000000,
    "maxHealth": 1000000,
@@ -6354,7 +6354,7 @@
   {
    "index": 35,
    "name": "EFFLUVIA",
-   "sector": "Pictor",
+   "sector": "Cancri",
    "currentOwner": "Humans",
    "health": 1000000,
    "maxHealth": 1000000,
@@ -6371,7 +6371,7 @@
   {
    "index": 36,
    "name": "SOLGHAST",
-   "sector": "Titania",
+   "sector": "Gothmar",
    "currentOwner": "Humans",
    "health": 1700000,
    "maxHealth": 1700000,
@@ -6388,7 +6388,7 @@
   {
    "index": 37,
    "name": "DILUVIA",
-   "sector": "Titania",
+   "sector": "Gothmar",
    "currentOwner": "Humans",
    "health": 2000000,
    "maxHealth": 2000000,
@@ -6405,7 +6405,7 @@
   {
    "index": 38,
    "name": "VIRIDIA PRIME",
-   "sector": "Canopus",
+   "sector": "Cantolus",
    "currentOwner": "Humans",
    "health": 1000000,
    "maxHealth": 1000000,
@@ -6422,7 +6422,7 @@
   {
    "index": 39,
    "name": "OBARI",
-   "sector": "Canopus",
+   "sector": "Cantolus",
    "currentOwner": "Humans",
    "health": 1000000,
    "maxHealth": 1000000,
@@ -6439,7 +6439,7 @@
   {
    "index": 40,
    "name": "MYRADESH",
-   "sector": "Kessel",
+   "sector": "Idun",
    "currentOwner": "Humans",
    "health": 1000000,
    "maxHealth": 1000000,
@@ -6456,7 +6456,7 @@
   {
    "index": 41,
    "name": "ATRAMA",
-   "sector": "Kessel",
+   "sector": "Idun",
    "currentOwner": "Humans",
    "health": 1000000,
    "maxHealth": 1000000,
@@ -6473,7 +6473,7 @@
   {
    "index": 42,
    "name": "EMERIA",
-   "sector": "Yezub",
+   "sector": "Kelvin",
    "currentOwner": "Humans",
    "health": 1600000,
    "maxHealth": 1600000,
@@ -6492,7 +6492,7 @@
   {
    "index": 43,
    "name": "BARABOS",
-   "sector": "Valdis",
+   "sector": "Marspira",
    "currentOwner": "Humans",
    "health": 1000000,
    "maxHealth": 1000000,
@@ -6509,11 +6509,11 @@
   {
    "index": 44,
    "name": "FENMIRE",
-   "sector": "Valdis",
+   "sector": "Marspira",
    "currentOwner": "Humans",
    "health": 2400000,
    "maxHealth": 2400000,
-   "players": 0,
+   "players": 1,
    "attacking": false,
    "resistance": 0.1,
    "activeEffects": [],
@@ -6526,7 +6526,7 @@
   {
    "index": 45,
    "name": "MASTIA",
-   "sector": "Farsight",
+   "sector": "Marspira",
    "currentOwner": "Humans",
    "health": 1000000,
    "maxHealth": 1000000,
@@ -6546,7 +6546,7 @@
   {
    "index": 46,
    "name": "SHALLUS",
-   "sector": "Farsight",
+   "sector": "Talus",
    "currentOwner": "Humans",
    "health": 1000000,
    "maxHealth": 1000000,
@@ -6563,7 +6563,7 @@
   {
    "index": 47,
    "name": "KRAKABOS",
-   "sector": "Angels Venture",
+   "sector": "Iptus",
    "currentOwner": "Humans",
    "health": 1000000,
    "maxHealth": 1000000,
@@ -6580,7 +6580,7 @@
   {
    "index": 48,
    "name": "IRIDICA",
-   "sector": "Angels Venture",
+   "sector": "Iptus",
    "currentOwner": "Humans",
    "health": 1000000,
    "maxHealth": 1000000,
@@ -6597,11 +6597,11 @@
   {
    "index": 49,
    "name": "AZTERRA",
-   "sector": "Gacrux",
+   "sector": "Orion",
    "currentOwner": "Humans",
    "health": 1000000,
    "maxHealth": 1000000,
-   "players": 0,
+   "players": 1,
    "attacking": false,
    "resistance": 0.5,
    "activeEffects": [],
@@ -6614,7 +6614,7 @@
   {
    "index": 50,
    "name": "AZUR SECUNDUS",
-   "sector": "Gacrux",
+   "sector": "Sten",
    "currentOwner": "Terminids",
    "health": 1000000,
    "maxHealth": 1000000,
@@ -6633,7 +6633,7 @@
   {
    "index": 51,
    "name": "IVIS",
-   "sector": "Crux",
+   "sector": "Celeste",
    "currentOwner": "Humans",
    "health": 1000000,
    "maxHealth": 1000000,
@@ -6652,11 +6652,11 @@
   {
    "index": 52,
    "name": "SLIF",
-   "sector": "Crux",
+   "sector": "Celeste",
    "currentOwner": "Humans",
    "health": 1000000,
    "maxHealth": 1000000,
-   "players": 0,
+   "players": 1,
    "attacking": false,
    "resistance": 1.5,
    "activeEffects": [],
@@ -6669,7 +6669,7 @@
   {
    "index": 53,
    "name": "CARAMOOR",
-   "sector": "Ursa Major",
+   "sector": "Korpus",
    "currentOwner": "Humans",
    "health": 2200000,
    "maxHealth": 2200000,
@@ -6686,7 +6686,7 @@
   {
    "index": 54,
    "name": "KHARST",
-   "sector": "Kronos",
+   "sector": "Gallux",
    "currentOwner": "Humans",
    "health": 1000000,
    "maxHealth": 1000000,
@@ -6703,7 +6703,7 @@
   {
    "index": 55,
    "name": "EUKORIA",
-   "sector": "Draco",
+   "sector": "Morgon",
    "currentOwner": "Humans",
    "health": 1000000,
    "maxHealth": 1000000,
@@ -6720,7 +6720,7 @@
   {
    "index": 56,
    "name": "MYRIUM",
-   "sector": "Draco",
+   "sector": "Morgon",
    "currentOwner": "Humans",
    "health": 2000000,
    "maxHealth": 2000000,
@@ -6758,7 +6758,7 @@
    "currentOwner": "Humans",
    "health": 2000000,
    "maxHealth": 2000000,
-   "players": 0,
+   "players": 1,
    "attacking": false,
    "resistance": 0.12,
    "activeEffects": [],
@@ -6771,7 +6771,7 @@
   {
    "index": 59,
    "name": "REAF",
-   "sector": "Aurora",
+   "sector": "Saleria",
    "currentOwner": "Humans",
    "health": 1000000,
    "maxHealth": 1000000,
@@ -6788,7 +6788,7 @@
   {
    "index": 60,
    "name": "IRULTA",
-   "sector": "Aurora",
+   "sector": "Saleria",
    "currentOwner": "Humans",
    "health": 1700000,
    "maxHealth": 1700000,
@@ -6805,7 +6805,7 @@
   {
    "index": 61,
    "name": "EMORATH",
-   "sector": "Jin Xi",
+   "sector": "Meridian",
    "currentOwner": "Humans",
    "health": 1900000,
    "maxHealth": 1900000,
@@ -6822,7 +6822,7 @@
   {
    "index": 62,
    "name": "ILDUNA PRIME",
-   "sector": "Jin Xi",
+   "sector": "Meridian",
    "currentOwner": "Humans",
    "health": 1000000,
    "maxHealth": 1000000,
@@ -6839,7 +6839,7 @@
   {
    "index": 63,
    "name": "MAW",
-   "sector": "Kessel",
+   "sector": "Idun",
    "currentOwner": "Humans",
    "health": 1000000,
    "maxHealth": 1000000,
@@ -6856,11 +6856,11 @@
   {
    "index": 64,
    "name": "MERIDIA",
-   "sector": "Meridian",
+   "sector": "Umlaut",
    "currentOwner": "Humans",
    "health": 1000000,
    "maxHealth": 1000000,
-   "players": 3,
+   "players": 9,
    "attacking": false,
    "resistance": 0.0,
    "activeEffects": [
@@ -6875,7 +6875,7 @@
   {
    "index": 65,
    "name": "BOREA",
-   "sector": "Meridian",
+   "sector": "Sagan",
    "currentOwner": "Humans",
    "health": 1000000,
    "maxHealth": 1000000,
@@ -6892,7 +6892,7 @@
   {
    "index": 66,
    "name": "CURIA",
-   "sector": "Valdis",
+   "sector": "Marspira",
    "currentOwner": "Humans",
    "health": 1000000,
    "maxHealth": 1000000,
@@ -6909,7 +6909,7 @@
   {
    "index": 67,
    "name": "TARSH",
-   "sector": "Valdis",
+   "sector": "Marspira",
    "currentOwner": "Humans",
    "health": 1300000,
    "maxHealth": 1300000,
@@ -6926,7 +6926,7 @@
   {
    "index": 68,
    "name": "SHELT",
-   "sector": "Valdis",
+   "sector": "Talus",
    "currentOwner": "Humans",
    "health": 1000000,
    "maxHealth": 1000000,
@@ -6943,7 +6943,7 @@
   {
    "index": 69,
    "name": "IMBER",
-   "sector": "Farsight",
+   "sector": "Talus",
    "currentOwner": "Humans",
    "health": 1000000,
    "maxHealth": 1000000,
@@ -6960,11 +6960,11 @@
   {
    "index": 70,
    "name": "BLISTICA",
-   "sector": "Angels Venture",
+   "sector": "Gellert",
    "currentOwner": "Automaton",
    "health": 1000000,
    "maxHealth": 1000000,
-   "players": 12,
+   "players": 13,
    "attacking": false,
    "resistance": 2.5,
    "activeEffects": [],
@@ -6977,7 +6977,7 @@
   {
    "index": 71,
    "name": "RATCH",
-   "sector": "Angels Venture",
+   "sector": "Iptus",
    "currentOwner": "Humans",
    "health": 1000000,
    "maxHealth": 1000000,
@@ -6994,7 +6994,7 @@
   {
    "index": 72,
    "name": "JULHEIM",
-   "sector": "",
+   "sector": "Nanos",
    "currentOwner": "Humans",
    "health": 1600000,
    "maxHealth": 1600000,
@@ -7011,7 +7011,7 @@
   {
    "index": 73,
    "name": "VALGAARD",
-   "sector": "Angels Venture",
+   "sector": "Iptus",
    "currentOwner": "Humans",
    "health": 1000000,
    "maxHealth": 1000000,
@@ -7028,7 +7028,7 @@
   {
    "index": 74,
    "name": "ARKTURUS",
-   "sector": "Gacrux",
+   "sector": "Arturion",
    "currentOwner": "Humans",
    "health": 1000000,
    "maxHealth": 1000000,
@@ -7045,11 +7045,11 @@
   {
    "index": 75,
    "name": "ESKER",
-   "sector": "Gacrux",
+   "sector": "Falstaff",
    "currentOwner": "Terminids",
    "health": 1000000,
    "maxHealth": 1000000,
-   "players": 3,
+   "players": 2,
    "attacking": false,
    "resistance": 2.5,
    "activeEffects": [
@@ -7064,11 +7064,11 @@
   {
    "index": 76,
    "name": "TERREK",
-   "sector": "Gacrux",
+   "sector": "Orion",
    "currentOwner": "Terminids",
-   "health": 879482,
+   "health": 878910,
    "maxHealth": 1000000,
-   "players": 3029,
+   "players": 3235,
    "attacking": false,
    "resistance": 1.0,
    "activeEffects": [
@@ -7085,7 +7085,7 @@
   {
    "index": 77,
    "name": "CIRRUS",
-   "sector": "Gacrux",
+   "sector": "Orion",
    "currentOwner": "Humans",
    "health": 1000000,
    "maxHealth": 1000000,
@@ -7102,7 +7102,7 @@
   {
    "index": 78,
    "name": "CRIMSICA",
-   "sector": "",
+   "sector": "Draco",
    "currentOwner": "Humans",
    "health": 1500000,
    "maxHealth": 1500000,
@@ -7121,11 +7121,11 @@
   {
    "index": 79,
    "name": "HEETH",
-   "sector": "",
+   "sector": "Orion",
    "currentOwner": "Humans",
    "health": 1000000,
    "maxHealth": 1000000,
-   "players": 6,
+   "players": 8,
    "attacking": false,
    "resistance": 2.0,
    "activeEffects": [],
@@ -7138,11 +7138,11 @@
   {
    "index": 80,
    "name": "VELD",
-   "sector": "",
+   "sector": "Orion",
    "currentOwner": "Humans",
    "health": 1800000,
    "maxHealth": 1800000,
-   "players": 2,
+   "players": 4,
    "attacking": false,
    "resistance": 0.56,
    "activeEffects": [],
@@ -7155,7 +7155,7 @@
   {
    "index": 81,
    "name": "ALTA V",
-   "sector": "",
+   "sector": "Korpus",
    "currentOwner": "Humans",
    "health": 1300000,
    "maxHealth": 1300000,
@@ -7172,7 +7172,7 @@
   {
    "index": 82,
    "name": "URSICA XI",
-   "sector": "Ursa Major",
+   "sector": "Borgus",
    "currentOwner": "Humans",
    "health": 1600000,
    "maxHealth": 1600000,
@@ -7191,7 +7191,7 @@
   {
    "index": 83,
    "name": "INARI",
-   "sector": "Ursa Major",
+   "sector": "Korpus",
    "currentOwner": "Humans",
    "health": 1000000,
    "maxHealth": 1000000,
@@ -7208,7 +7208,7 @@
   {
    "index": 84,
    "name": "SKAASH",
-   "sector": "",
+   "sector": "Ursa",
    "currentOwner": "Humans",
    "health": 1000000,
    "maxHealth": 1000000,
@@ -7225,11 +7225,11 @@
   {
    "index": 85,
    "name": "MORADESH",
-   "sector": "",
+   "sector": "Celeste",
    "currentOwner": "Humans",
    "health": 1000000,
    "maxHealth": 1000000,
-   "players": 0,
+   "players": 1,
    "attacking": false,
    "resistance": 1.5,
    "activeEffects": [
@@ -7244,7 +7244,7 @@
   {
    "index": 86,
    "name": "RASP",
-   "sector": "Kronos",
+   "sector": "Gallux",
    "currentOwner": "Humans",
    "health": 1000000,
    "maxHealth": 1000000,
@@ -7261,7 +7261,7 @@
   {
    "index": 87,
    "name": "BASHYR",
-   "sector": "Kronos",
+   "sector": "Gallux",
    "currentOwner": "Humans",
    "health": 1000000,
    "maxHealth": 1000000,
@@ -7278,11 +7278,11 @@
   {
    "index": 88,
    "name": "REGNUS",
-   "sector": "Draco",
+   "sector": "Morgon",
    "currentOwner": "Humans",
    "health": 1800000,
    "maxHealth": 1800000,
-   "players": 2,
+   "players": 0,
    "attacking": false,
    "resistance": 0.83,
    "activeEffects": [],
@@ -7295,7 +7295,7 @@
   {
    "index": 89,
    "name": "MOG",
-   "sector": "Draco",
+   "sector": "Morgon",
    "currentOwner": "Humans",
    "health": 1000000,
    "maxHealth": 1000000,
@@ -7316,7 +7316,7 @@
    "currentOwner": "Illuminate",
    "health": 1900000,
    "maxHealth": 1900000,
-   "players": 23,
+   "players": 27,
    "attacking": false,
    "resistance": 0.53,
    "activeEffects": [
@@ -7344,7 +7344,7 @@
      "regionIndex": 1,
      "owner": "Illuminate",
      "health": 400000,
-     "players": 1,
+     "players": 7,
      "isAvailable": true,
      "availabilityFactor": 1,
      "maxHealth": 400000,
@@ -7374,7 +7374,7 @@
    "currentOwner": "Illuminate",
    "health": 1000000,
    "maxHealth": 1000000,
-   "players": 0,
+   "players": 1,
    "attacking": false,
    "resistance": 1.0,
    "activeEffects": [
@@ -7394,7 +7394,7 @@
    "currentOwner": "Illuminate",
    "health": 2100000,
    "maxHealth": 2100000,
-   "players": 49,
+   "players": 48,
    "attacking": false,
    "resistance": 0.48,
    "activeEffects": [
@@ -7410,7 +7410,7 @@
      "regionIndex": 0,
      "owner": "Illuminate",
      "health": 400000,
-     "players": 18,
+     "players": 17,
      "isAvailable": true,
      "availabilityFactor": 1,
      "maxHealth": 400000,
@@ -7448,11 +7448,11 @@
   {
    "index": 93,
    "name": "NEW STOCKHOLM",
-   "sector": "Rictus",
+   "sector": "Hanzo",
    "currentOwner": "Illuminate",
-   "health": 942298,
+   "health": 942243,
    "maxHealth": 1000000,
-   "players": 169,
+   "players": 168,
    "attacking": false,
    "resistance": 0.0,
    "activeEffects": [
@@ -7490,9 +7490,9 @@
    "name": "GENESIS PRIME",
    "sector": "Rictus",
    "currentOwner": "Illuminate",
-   "health": 905809,
+   "health": 905787,
    "maxHealth": 1600000,
-   "players": 72,
+   "players": 75,
    "attacking": false,
    "resistance": 0.0,
    "activeEffects": [
@@ -7510,7 +7510,7 @@
      "regionIndex": 0,
      "owner": "Illuminate",
      "health": 200000,
-     "players": 34,
+     "players": 33,
      "isAvailable": true,
      "availabilityFactor": 1,
      "maxHealth": 200000,
@@ -7536,7 +7536,7 @@
   {
    "index": 96,
    "name": "OUTPOST 32",
-   "sector": "Aurora",
+   "sector": "Saleria",
    "currentOwner": "Humans",
    "health": 1000000,
    "maxHealth": 1000000,
@@ -7553,7 +7553,7 @@
   {
    "index": 97,
    "name": "CALYPSO",
-   "sector": "Aurora",
+   "sector": "Saleria",
    "currentOwner": "Humans",
    "health": 1000000,
    "maxHealth": 1000000,
@@ -7573,7 +7573,7 @@
   {
    "index": 98,
    "name": "ELYSIAN MEADOWS",
-   "sector": "",
+   "sector": "Guang",
    "currentOwner": "Humans",
    "health": 1000000,
    "maxHealth": 1000000,
@@ -7590,11 +7590,11 @@
   {
    "index": 99,
    "name": "SANGIS",
-   "sector": "",
+   "sector": "Guang",
    "currentOwner": "Illuminate",
    "health": 1000000,
    "maxHealth": 1000000,
-   "players": 6,
+   "players": 5,
    "attacking": false,
    "resistance": 1.0,
    "activeEffects": [],
@@ -7607,11 +7607,11 @@
   {
    "index": 100,
    "name": "TRANDOR",
-   "sector": "",
+   "sector": "Sten",
    "currentOwner": "Terminids",
    "health": 1900000,
    "maxHealth": 1900000,
-   "players": 242,
+   "players": 254,
    "attacking": false,
    "resistance": 1.05,
    "activeEffects": [
@@ -7651,7 +7651,7 @@
      "regionIndex": 2,
      "owner": "Terminids",
      "health": 400000,
-     "players": 54,
+     "players": 56,
      "isAvailable": true,
      "availabilityFactor": 1,
      "maxHealth": 400000,
@@ -7665,7 +7665,7 @@
   {
    "index": 101,
    "name": "EAST IRIDIUM TRADING BAY",
-   "sector": "",
+   "sector": "Tarragon",
    "currentOwner": "Humans",
    "health": 1000000,
    "maxHealth": 1000000,
@@ -7682,7 +7682,7 @@
   {
    "index": 102,
    "name": "LIBERTY RIDGE",
-   "sector": "Jin Xi",
+   "sector": "Meridian",
    "currentOwner": "Humans",
    "health": 1000000,
    "maxHealth": 1000000,
@@ -7699,7 +7699,7 @@
   {
    "index": 103,
    "name": "BALDRICK PRIME",
-   "sector": "Jin Xi",
+   "sector": "Meridian",
    "currentOwner": "Humans",
    "health": 1000000,
    "maxHealth": 1000000,
@@ -7716,7 +7716,7 @@
   {
    "index": 104,
    "name": "THE WEIR",
-   "sector": "Fenrir",
+   "sector": "Theseus",
    "currentOwner": "Humans",
    "health": 1000000,
    "maxHealth": 1000000,
@@ -7733,7 +7733,7 @@
   {
    "index": 105,
    "name": "KUPER",
-   "sector": "Fenrir",
+   "sector": "Theseus",
    "currentOwner": "Humans",
    "health": 1000000,
    "maxHealth": 1000000,
@@ -7750,7 +7750,7 @@
   {
    "index": 106,
    "name": "OSLO STATION",
-   "sector": "Meridian",
+   "sector": "Sagan",
    "currentOwner": "Humans",
    "health": 1000000,
    "maxHealth": 1000000,
@@ -7767,7 +7767,7 @@
   {
    "index": 107,
    "name": "PÖPLI IX",
-   "sector": "Meridian",
+   "sector": "Xzar",
    "currentOwner": "Humans",
    "health": 1600000,
    "maxHealth": 1600000,
@@ -7784,7 +7784,7 @@
   {
    "index": 108,
    "name": "GUNVALD",
-   "sector": "",
+   "sector": "Sagan",
    "currentOwner": "Humans",
    "health": 1000000,
    "maxHealth": 1000000,
@@ -7801,7 +7801,7 @@
   {
    "index": 109,
    "name": "DOLPH",
-   "sector": "",
+   "sector": "Nanos",
    "currentOwner": "Humans",
    "health": 1000000,
    "maxHealth": 1000000,
@@ -7818,7 +7818,7 @@
   {
    "index": 110,
    "name": "BEKVAM III",
-   "sector": "",
+   "sector": "Nanos",
    "currentOwner": "Humans",
    "health": 1600000,
    "maxHealth": 1600000,
@@ -7835,7 +7835,7 @@
   {
    "index": 111,
    "name": "DUMA TYR",
-   "sector": "",
+   "sector": "Nanos",
    "currentOwner": "Humans",
    "health": 1000000,
    "maxHealth": 1000000,
@@ -7852,7 +7852,7 @@
   {
    "index": 112,
    "name": "VERNEN WELLS",
-   "sector": "",
+   "sector": "Hydra",
    "currentOwner": "Humans",
    "health": 1500000,
    "maxHealth": 1500000,
@@ -7869,7 +7869,7 @@
   {
    "index": 113,
    "name": "AESIR PASS",
-   "sector": "",
+   "sector": "Hydra",
    "currentOwner": "Humans",
    "health": 1000000,
    "maxHealth": 1000000,
@@ -7886,11 +7886,11 @@
   {
    "index": 114,
    "name": "AURORA BAY",
-   "sector": "Farsight",
+   "sector": "Valdis",
    "currentOwner": "Automaton",
    "health": 1600000,
    "maxHealth": 1600000,
-   "players": 31,
+   "players": 34,
    "attacking": false,
    "resistance": 3.13,
    "activeEffects": [
@@ -7918,7 +7918,7 @@
      "regionIndex": 1,
      "owner": "Automaton",
      "health": 200000,
-     "players": 13,
+     "players": 15,
      "isAvailable": true,
      "availabilityFactor": 1,
      "maxHealth": 200000,
@@ -7932,11 +7932,11 @@
   {
    "index": 115,
    "name": "PENTA",
-   "sector": "Farsight",
+   "sector": "Lacaille",
    "currentOwner": "Humans",
    "health": 1000000,
    "maxHealth": 1000000,
-   "players": 4,
+   "players": 1,
    "attacking": false,
    "resistance": 2.5,
    "activeEffects": [
@@ -7952,7 +7952,7 @@
   {
    "index": 116,
    "name": "GAELLIVARE",
-   "sector": "Farsight",
+   "sector": "Talus",
    "currentOwner": "Humans",
    "health": 1700000,
    "maxHealth": 1700000,
@@ -7969,7 +7969,7 @@
   {
    "index": 117,
    "name": "VOG-SOJOTH",
-   "sector": "Farsight",
+   "sector": "Tanis",
    "currentOwner": "Humans",
    "health": 1200000,
    "maxHealth": 1200000,
@@ -7986,7 +7986,7 @@
   {
    "index": 118,
    "name": "KIRRIK",
-   "sector": "",
+   "sector": "Arturion",
    "currentOwner": "Humans",
    "health": 1000000,
    "maxHealth": 1000000,
@@ -8003,7 +8003,7 @@
   {
    "index": 119,
    "name": "MORTAX PRIME",
-   "sector": "",
+   "sector": "Arturion",
    "currentOwner": "Humans",
    "health": 1000000,
    "maxHealth": 1000000,
@@ -8020,7 +8020,7 @@
   {
    "index": 120,
    "name": "WILFORD STATION",
-   "sector": "",
+   "sector": "Arturion",
    "currentOwner": "Humans",
    "health": 1000000,
    "maxHealth": 1000000,
@@ -8037,7 +8037,7 @@
   {
    "index": 121,
    "name": "PIONEER II",
-   "sector": "",
+   "sector": "Arturion",
    "currentOwner": "Humans",
    "health": 1000000,
    "maxHealth": 1000000,
@@ -8054,7 +8054,7 @@
   {
    "index": 122,
    "name": "ERSON SANDS",
-   "sector": "",
+   "sector": "Falstaff",
    "currentOwner": "Terminids",
    "health": 1000000,
    "maxHealth": 1000000,
@@ -8077,7 +8077,7 @@
   {
    "index": 123,
    "name": "SOCORRO III",
-   "sector": "",
+   "sector": "Falstaff",
    "currentOwner": "Terminids",
    "health": 1000000,
    "maxHealth": 1000000,
@@ -8100,11 +8100,11 @@
   {
    "index": 124,
    "name": "BORE ROCK",
-   "sector": "Gacrux",
+   "sector": "Falstaff",
    "currentOwner": "Terminids",
    "health": 1000000,
    "maxHealth": 1000000,
-   "players": 206,
+   "players": 199,
    "attacking": false,
    "resistance": 1.0,
    "activeEffects": [
@@ -8120,7 +8120,7 @@
   {
    "index": 125,
    "name": "FENRIR III",
-   "sector": "Gacrux",
+   "sector": "Umlaut",
    "currentOwner": "Humans",
    "health": 2000000,
    "maxHealth": 2000000,
@@ -8139,7 +8139,7 @@
   {
    "index": 126,
    "name": "TURING",
-   "sector": "",
+   "sector": "Umlaut",
    "currentOwner": "Humans",
    "health": 2000000,
    "maxHealth": 2000000,
@@ -8162,11 +8162,11 @@
   {
    "index": 127,
    "name": "ANGEL'S VENTURE",
-   "sector": "",
+   "sector": "Orion",
    "currentOwner": "Humans",
    "health": 1000000,
    "maxHealth": 1000000,
-   "players": 5,
+   "players": 4,
    "attacking": false,
    "resistance": 2.5,
    "activeEffects": [
@@ -8181,11 +8181,11 @@
   {
    "index": 128,
    "name": "DARIUS II",
-   "sector": "",
+   "sector": "Borgus",
    "currentOwner": "Humans",
    "health": 1400000,
    "maxHealth": 1400000,
-   "players": 4,
+   "players": 10,
    "attacking": false,
    "resistance": 1.79,
    "activeEffects": [
@@ -8200,7 +8200,7 @@
   {
    "index": 129,
    "name": "ACAMAR IV",
-   "sector": "",
+   "sector": "Jin Xi",
    "currentOwner": "Humans",
    "health": 1500000,
    "maxHealth": 1500000,
@@ -8217,11 +8217,11 @@
   {
    "index": 130,
    "name": "ACHERNAR SECUNDUS",
-   "sector": "",
+   "sector": "Borgus",
    "currentOwner": "Humans",
    "health": 2000000,
    "maxHealth": 2000000,
-   "players": 11,
+   "players": 12,
    "attacking": false,
    "resistance": 1.75,
    "activeEffects": [
@@ -8237,11 +8237,11 @@
   {
    "index": 131,
    "name": "ACHIRD III",
-   "sector": "",
+   "sector": "Borgus",
    "currentOwner": "Humans",
    "health": 2000000,
    "maxHealth": 2000000,
-   "players": 2,
+   "players": 1,
    "attacking": false,
    "resistance": 0.25,
    "activeEffects": [
@@ -8256,7 +8256,7 @@
   {
    "index": 132,
    "name": "ACRAB XI",
-   "sector": "",
+   "sector": "Ursa",
    "currentOwner": "Humans",
    "health": 1000000,
    "maxHealth": 1000000,
@@ -8273,7 +8273,7 @@
   {
    "index": 133,
    "name": "ACRUX IX",
-   "sector": "",
+   "sector": "Ursa",
    "currentOwner": "Humans",
    "health": 1000000,
    "maxHealth": 1000000,
@@ -8290,11 +8290,11 @@
   {
    "index": 134,
    "name": "ACUBENS PRIME",
-   "sector": "Kronos",
+   "sector": "Gallux",
    "currentOwner": "Humans",
    "health": 1000000,
    "maxHealth": 1000000,
-   "players": 3,
+   "players": 5,
    "attacking": false,
    "resistance": 1.5,
    "activeEffects": [],
@@ -8307,7 +8307,7 @@
   {
    "index": 135,
    "name": "ADHARA",
-   "sector": "Kronos",
+   "sector": "Gallux",
    "currentOwner": "Humans",
    "health": 1500000,
    "maxHealth": 1500000,
@@ -8324,7 +8324,7 @@
   {
    "index": 136,
    "name": "AFOYAY BAY",
-   "sector": "Kronos",
+   "sector": "Gallux",
    "currentOwner": "Humans",
    "health": 1000000,
    "maxHealth": 1000000,
@@ -8344,7 +8344,7 @@
   {
    "index": 137,
    "name": "AIN-5",
-   "sector": "",
+   "sector": "Hanzo",
    "currentOwner": "Humans",
    "health": 1000000,
    "maxHealth": 1000000,
@@ -8361,11 +8361,11 @@
   {
    "index": 138,
    "name": "ALAIRT III",
-   "sector": "",
+   "sector": "Hanzo",
    "currentOwner": "Illuminate",
-   "health": 1344834,
+   "health": 1343842,
    "maxHealth": 2200000,
-   "players": 9639,
+   "players": 9917,
    "attacking": false,
    "resistance": 1.14,
    "activeEffects": [
@@ -8381,7 +8381,7 @@
      "regionIndex": 0,
      "owner": "Illuminate",
      "health": 200000,
-     "players": 0,
+     "players": 7,
      "isAvailable": false,
      "availabilityFactor": 0.4904,
      "maxHealth": 200000,
@@ -8405,7 +8405,7 @@
      "regionIndex": 2,
      "owner": "Humans",
      "health": 200000,
-     "players": 93,
+     "players": 95,
      "isAvailable": false,
      "availabilityFactor": 0.83666,
      "maxHealth": 200000,
@@ -8431,7 +8431,7 @@
   {
    "index": 139,
    "name": "ALAMAK VII",
-   "sector": "",
+   "sector": "Hanzo",
    "currentOwner": "Illuminate",
    "health": 2300000,
    "maxHealth": 2300000,
@@ -8451,11 +8451,11 @@
   {
    "index": 140,
    "name": "ALARAPH",
-   "sector": "",
+   "sector": "Akira",
    "currentOwner": "Illuminate",
-   "health": 777468,
+   "health": 777449,
    "maxHealth": 1800000,
-   "players": 77,
+   "players": 78,
    "attacking": false,
    "resistance": 0.0,
    "activeEffects": [],
@@ -8468,7 +8468,7 @@
      "regionIndex": 0,
      "owner": "Illuminate",
      "health": 400000,
-     "players": 15,
+     "players": 18,
      "isAvailable": true,
      "availabilityFactor": 0.81363,
      "maxHealth": 400000,
@@ -8480,7 +8480,7 @@
      "regionIndex": 1,
      "owner": "Illuminate",
      "health": 400000,
-     "players": 1,
+     "players": 2,
      "isAvailable": true,
      "availabilityFactor": 1,
      "maxHealth": 400000,
@@ -8494,7 +8494,7 @@
   {
    "index": 141,
    "name": "ALATHFAR XI",
-   "sector": "",
+   "sector": "Akira",
    "currentOwner": "Humans",
    "health": 2200000,
    "maxHealth": 2200000,
@@ -8511,7 +8511,7 @@
   {
    "index": 142,
    "name": "ANDAR",
-   "sector": "",
+   "sector": "Akira",
    "currentOwner": "Humans",
    "health": 1600000,
    "maxHealth": 1600000,
@@ -8528,11 +8528,11 @@
   {
    "index": 143,
    "name": "ASPEROTH PRIME",
-   "sector": "",
+   "sector": "Akira",
    "currentOwner": "Illuminate",
    "health": 1650293,
    "maxHealth": 1800000,
-   "players": 2,
+   "players": 3,
    "attacking": false,
    "resistance": 0.0,
    "activeEffects": [],
@@ -8557,7 +8557,7 @@
      "regionIndex": 1,
      "owner": "Illuminate",
      "health": 400000,
-     "players": 1,
+     "players": 0,
      "isAvailable": true,
      "availabilityFactor": 1,
      "maxHealth": 400000,
@@ -8571,11 +8571,11 @@
   {
    "index": 144,
    "name": "BELLATRIX",
-   "sector": "",
+   "sector": "Guang",
    "currentOwner": "Illuminate",
    "health": 1000000,
    "maxHealth": 1000000,
-   "players": 1,
+   "players": 2,
    "attacking": false,
    "resistance": 1.5,
    "activeEffects": [],
@@ -8588,7 +8588,7 @@
   {
    "index": 145,
    "name": "BOTEIN",
-   "sector": "",
+   "sector": "Guang",
    "currentOwner": "Humans",
    "health": 1000000,
    "maxHealth": 1000000,
@@ -8605,7 +8605,7 @@
   {
    "index": 146,
    "name": "OSUPSAM",
-   "sector": "",
+   "sector": "Tarragon",
    "currentOwner": "Humans",
    "health": 1000000,
    "maxHealth": 1000000,
@@ -8622,7 +8622,7 @@
   {
    "index": 147,
    "name": "BRINK-2",
-   "sector": "",
+   "sector": "Tarragon",
    "currentOwner": "Humans",
    "health": 1000000,
    "maxHealth": 1000000,
@@ -8639,7 +8639,7 @@
   {
    "index": 148,
    "name": "BUNDA SECUNDUS",
-   "sector": "",
+   "sector": "Tarragon",
    "currentOwner": "Humans",
    "health": 1000000,
    "maxHealth": 1000000,
@@ -8656,7 +8656,7 @@
   {
    "index": 149,
    "name": "CANOPUS",
-   "sector": "",
+   "sector": "Tarragon",
    "currentOwner": "Humans",
    "health": 1000000,
    "maxHealth": 1000000,
@@ -8673,7 +8673,7 @@
   {
    "index": 150,
    "name": "CAPH",
-   "sector": "Fenrir",
+   "sector": "Theseus",
    "currentOwner": "Humans",
    "health": 2200000,
    "maxHealth": 2200000,
@@ -8690,7 +8690,7 @@
   {
    "index": 151,
    "name": "CASTOR",
-   "sector": "Fenrir",
+   "sector": "Theseus",
    "currentOwner": "Humans",
    "health": 1000000,
    "maxHealth": 1000000,
@@ -8707,7 +8707,7 @@
   {
    "index": 152,
    "name": "DURGEN",
-   "sector": "",
+   "sector": "Severin",
    "currentOwner": "Humans",
    "health": 1000000,
    "maxHealth": 1000000,
@@ -8724,7 +8724,7 @@
   {
    "index": 153,
    "name": "DRAUPNIR",
-   "sector": "",
+   "sector": "Xzar",
    "currentOwner": "Humans",
    "health": 1800000,
    "maxHealth": 1800000,
@@ -8741,11 +8741,11 @@
   {
    "index": 154,
    "name": "MORT",
-   "sector": "",
+   "sector": "Xzar",
    "currentOwner": "Humans",
    "health": 1400000,
    "maxHealth": 1400000,
-   "players": 0,
+   "players": 1,
    "attacking": false,
    "resistance": 0.0,
    "activeEffects": [],
@@ -8758,7 +8758,7 @@
   {
    "index": 155,
    "name": "INGMAR",
-   "sector": "",
+   "sector": "Xzar",
    "currentOwner": "Humans",
    "health": 1800000,
    "maxHealth": 1800000,
@@ -8775,11 +8775,11 @@
   {
    "index": 156,
    "name": "CHARBAL-VII",
-   "sector": "",
+   "sector": "Andromeda",
    "currentOwner": "Humans",
    "health": 2000000,
    "maxHealth": 2000000,
-   "players": 1322,
+   "players": 1374,
    "attacking": false,
    "resistance": 0.0,
    "activeEffects": [
@@ -8795,7 +8795,7 @@
      "regionIndex": 0,
      "owner": "Automaton",
      "health": 1000000,
-     "players": 441,
+     "players": 481,
      "isAvailable": true,
      "availabilityFactor": 1,
      "maxHealth": 1000000,
@@ -8809,11 +8809,11 @@
   {
    "index": 157,
    "name": "CHARON PRIME",
-   "sector": "",
+   "sector": "Andromeda",
    "currentOwner": "Automaton",
    "health": 1000000,
    "maxHealth": 1000000,
-   "players": 257,
+   "players": 271,
    "attacking": false,
    "resistance": 3.5,
    "activeEffects": [],
@@ -8826,11 +8826,11 @@
   {
    "index": 158,
    "name": "CHOEPESSA IV",
-   "sector": "",
+   "sector": "Trigon",
    "currentOwner": "Automaton",
    "health": 3200000,
    "maxHealth": 3200000,
-   "players": 208,
+   "players": 227,
    "attacking": false,
    "resistance": 1.41,
    "activeEffects": [
@@ -8858,7 +8858,7 @@
      "regionIndex": 1,
      "owner": "Automaton",
      "health": 400000,
-     "players": 22,
+     "players": 23,
      "isAvailable": true,
      "availabilityFactor": 1,
      "maxHealth": 400000,
@@ -8870,7 +8870,7 @@
      "regionIndex": 2,
      "owner": "Automaton",
      "health": 600000,
-     "players": 3,
+     "players": 1,
      "isAvailable": false,
      "availabilityFactor": 0.63008,
      "maxHealth": 600000,
@@ -8882,7 +8882,7 @@
      "regionIndex": 3,
      "owner": "Automaton",
      "health": 1000000,
-     "players": 28,
+     "players": 32,
      "isAvailable": true,
      "availabilityFactor": 0.25,
      "maxHealth": 1000000,
@@ -8896,11 +8896,11 @@
   {
    "index": 159,
    "name": "CHOOHE",
-   "sector": "",
+   "sector": "Lacaille",
    "currentOwner": "Automaton",
    "health": 1000000,
    "maxHealth": 1000000,
-   "players": 96,
+   "players": 107,
    "attacking": false,
    "resistance": 2.5,
    "activeEffects": [],
@@ -8913,7 +8913,7 @@
   {
    "index": 160,
    "name": "CHORT BAY",
-   "sector": "",
+   "sector": "Lacaille",
    "currentOwner": "Humans",
    "health": 1000000,
    "maxHealth": 1000000,
@@ -8932,7 +8932,7 @@
   {
    "index": 161,
    "name": "CLAORELL",
-   "sector": "",
+   "sector": "Tanis",
    "currentOwner": "Humans",
    "health": 2200000,
    "maxHealth": 2200000,
@@ -8951,7 +8951,7 @@
   {
    "index": 162,
    "name": "CLASA",
-   "sector": "",
+   "sector": "Tanis",
    "currentOwner": "Humans",
    "health": 1700000,
    "maxHealth": 1700000,
@@ -8970,7 +8970,7 @@
   {
    "index": 163,
    "name": "DEMIURG",
-   "sector": "",
+   "sector": "Tanis",
    "currentOwner": "Humans",
    "health": 1000000,
    "maxHealth": 1000000,
@@ -8987,7 +8987,7 @@
   {
    "index": 164,
    "name": "DENEB SECUNDUS",
-   "sector": "",
+   "sector": "Arturion",
    "currentOwner": "Humans",
    "health": 1000000,
    "maxHealth": 1000000,
@@ -9004,7 +9004,7 @@
   {
    "index": 165,
    "name": "ELECTRA BAY",
-   "sector": "",
+   "sector": "Arturion",
    "currentOwner": "Humans",
    "health": 1000000,
    "maxHealth": 1000000,
@@ -9021,7 +9021,7 @@
   {
    "index": 166,
    "name": "ENULIALE",
-   "sector": "",
+   "sector": "L'estrade",
    "currentOwner": "Terminids",
    "health": 1000000,
    "maxHealth": 1000000,
@@ -9041,7 +9041,7 @@
   {
    "index": 167,
    "name": "EPSILON PHOENCIS VI",
-   "sector": "",
+   "sector": "L'estrade",
    "currentOwner": "Terminids",
    "health": 1000000,
    "maxHealth": 1000000,
@@ -9061,11 +9061,11 @@
   {
    "index": 168,
    "name": "ERATA PRIME",
-   "sector": "",
+   "sector": "Umlaut",
    "currentOwner": "Humans",
    "health": 1500000,
    "maxHealth": 1500000,
-   "players": 3,
+   "players": 1,
    "attacking": false,
    "resistance": 1.0,
    "activeEffects": [
@@ -9082,7 +9082,7 @@
   {
    "index": 169,
    "name": "ESTANU",
-   "sector": "",
+   "sector": "Draco",
    "currentOwner": "Humans",
    "health": 1000000,
    "maxHealth": 1000000,
@@ -9099,11 +9099,11 @@
   {
    "index": 170,
    "name": "FORI PRIME",
-   "sector": "",
+   "sector": "Draco",
    "currentOwner": "Humans",
    "health": 1000000,
    "maxHealth": 1000000,
-   "players": 6,
+   "players": 4,
    "attacking": false,
    "resistance": 4.5,
    "activeEffects": [
@@ -9118,7 +9118,7 @@
   {
    "index": 171,
    "name": "GACRUX",
-   "sector": "",
+   "sector": "Jin Xi",
    "currentOwner": "Humans",
    "health": 1000000,
    "maxHealth": 1000000,
@@ -9135,11 +9135,11 @@
   {
    "index": 172,
    "name": "GAR HAREN",
-   "sector": "",
+   "sector": "Jin Xi",
    "currentOwner": "Humans",
    "health": 1000000,
    "maxHealth": 1000000,
-   "players": 1,
+   "players": 2,
    "attacking": false,
    "resistance": 2.0,
    "activeEffects": [],
@@ -9152,11 +9152,11 @@
   {
    "index": 173,
    "name": "GATRIA",
-   "sector": "",
+   "sector": "Jin Xi",
    "currentOwner": "Humans",
    "health": 1500000,
    "maxHealth": 1500000,
-   "players": 8,
+   "players": 9,
    "attacking": false,
    "resistance": 0.67,
    "activeEffects": [
@@ -9172,7 +9172,7 @@
   {
    "index": 174,
    "name": "GEMMA",
-   "sector": "",
+   "sector": "Ursa",
    "currentOwner": "Humans",
    "health": 1000000,
    "maxHealth": 1000000,
@@ -9189,11 +9189,11 @@
   {
    "index": 175,
    "name": "GRAND ERRANT",
-   "sector": "",
+   "sector": "Farsight",
    "currentOwner": "Humans",
    "health": 1000000,
    "maxHealth": 1000000,
-   "players": 5,
+   "players": 1,
    "attacking": false,
    "resistance": 1.0,
    "activeEffects": [
@@ -9208,7 +9208,7 @@
   {
    "index": 176,
    "name": "HADAR",
-   "sector": "",
+   "sector": "Ferris",
    "currentOwner": "Humans",
    "health": 1000000,
    "maxHealth": 1000000,
@@ -9225,7 +9225,7 @@
   {
    "index": 177,
    "name": "HAKA",
-   "sector": "",
+   "sector": "Leo",
    "currentOwner": "Humans",
    "health": 1000000,
    "maxHealth": 1000000,
@@ -9242,11 +9242,11 @@
   {
    "index": 178,
    "name": "HALDUS",
-   "sector": "",
+   "sector": "Ferris",
    "currentOwner": "Humans",
    "health": 1000000,
    "maxHealth": 1000000,
-   "players": 0,
+   "players": 1,
    "attacking": false,
    "resistance": 1.5,
    "activeEffects": [],
@@ -9259,7 +9259,7 @@
   {
    "index": 179,
    "name": "HALIES PORT",
-   "sector": "",
+   "sector": "Leo",
    "currentOwner": "Humans",
    "health": 1000000,
    "maxHealth": 1000000,
@@ -9276,11 +9276,11 @@
   {
    "index": 180,
    "name": "HERTHON SECUNDUS",
-   "sector": "",
+   "sector": "Ferris",
    "currentOwner": "Humans",
    "health": 1800000,
    "maxHealth": 1800000,
-   "players": 35,
+   "players": 39,
    "attacking": false,
    "resistance": 0.56,
    "activeEffects": [
@@ -9296,11 +9296,11 @@
   {
    "index": 181,
    "name": "HESOE PRIME",
-   "sector": "",
+   "sector": "Rigel",
    "currentOwner": "Illuminate",
    "health": 1000000,
    "maxHealth": 1000000,
-   "players": 16,
+   "players": 15,
    "attacking": false,
    "resistance": 4.0,
    "activeEffects": [],
@@ -9313,11 +9313,11 @@
   {
    "index": 182,
    "name": "HEZE BAY",
-   "sector": "",
+   "sector": "Hanzo",
    "currentOwner": "Illuminate",
-   "health": 409849,
+   "health": 410568,
    "maxHealth": 1800000,
-   "players": 404,
+   "players": 427,
    "attacking": false,
    "resistance": 0.56,
    "activeEffects": [],
@@ -9330,7 +9330,7 @@
      "regionIndex": 0,
      "owner": "Humans",
      "health": 400000,
-     "players": 6,
+     "players": 12,
      "isAvailable": false,
      "availabilityFactor": 1,
      "maxHealth": 400000,
@@ -9342,7 +9342,7 @@
      "regionIndex": 1,
      "owner": "Humans",
      "health": 400000,
-     "players": 10,
+     "players": 12,
      "isAvailable": false,
      "availabilityFactor": 0.59353,
      "maxHealth": 400000,
@@ -9356,11 +9356,11 @@
   {
    "index": 183,
    "name": "HORT",
-   "sector": "",
+   "sector": "Rigel",
    "currentOwner": "Humans",
    "health": 2200000,
    "maxHealth": 2200000,
-   "players": 1,
+   "players": 0,
    "attacking": false,
    "resistance": 0.68,
    "activeEffects": [],
@@ -9373,11 +9373,11 @@
   {
    "index": 184,
    "name": "HYDROBIUS",
-   "sector": "",
+   "sector": "Omega",
    "currentOwner": "Humans",
    "health": 1400000,
    "maxHealth": 1400000,
-   "players": 4,
+   "players": 3,
    "attacking": false,
    "resistance": 0.0,
    "activeEffects": [],
@@ -9390,7 +9390,7 @@
   {
    "index": 185,
    "name": "KARLIA",
-   "sector": "",
+   "sector": "Omega",
    "currentOwner": "Humans",
    "health": 1400000,
    "maxHealth": 1400000,
@@ -9407,11 +9407,11 @@
   {
    "index": 186,
    "name": "KEID",
-   "sector": "",
+   "sector": "Akira",
    "currentOwner": "Illuminate",
    "health": 1000000,
    "maxHealth": 1000000,
-   "players": 10,
+   "players": 8,
    "attacking": false,
    "resistance": 1.0,
    "activeEffects": [],
@@ -9424,11 +9424,11 @@
   {
    "index": 187,
    "name": "KHANDARK",
-   "sector": "",
+   "sector": "Guang",
    "currentOwner": "Illuminate",
    "health": 1000000,
    "maxHealth": 1000000,
-   "players": 2,
+   "players": 3,
    "attacking": false,
    "resistance": 1.0,
    "activeEffects": [],
@@ -9441,7 +9441,7 @@
   {
    "index": 188,
    "name": "KLAKA 5",
-   "sector": "",
+   "sector": "Alstrad",
    "currentOwner": "Humans",
    "health": 1000000,
    "maxHealth": 1000000,
@@ -9458,7 +9458,7 @@
   {
    "index": 189,
    "name": "KNETH PORT",
-   "sector": "",
+   "sector": "Alstrad",
    "currentOwner": "Humans",
    "health": 1000000,
    "maxHealth": 1000000,
@@ -9475,7 +9475,7 @@
   {
    "index": 190,
    "name": "KRAZ",
-   "sector": "",
+   "sector": "Alstrad",
    "currentOwner": "Humans",
    "health": 1000000,
    "maxHealth": 1000000,
@@ -9492,7 +9492,7 @@
   {
    "index": 191,
    "name": "KUMA",
-   "sector": "",
+   "sector": "Hawking",
    "currentOwner": "Humans",
    "health": 1000000,
    "maxHealth": 1000000,
@@ -9509,7 +9509,7 @@
   {
    "index": 192,
    "name": "LASTOFE",
-   "sector": "Fenrir",
+   "sector": "Theseus",
    "currentOwner": "Humans",
    "health": 1000000,
    "maxHealth": 1000000,
@@ -9526,7 +9526,7 @@
   {
    "index": 193,
    "name": "LENG SECUNDUS",
-   "sector": "Fenrir",
+   "sector": "Quintus",
    "currentOwner": "Humans",
    "health": 1000000,
    "maxHealth": 1000000,
@@ -9543,7 +9543,7 @@
   {
    "index": 194,
    "name": "LESATH",
-   "sector": "",
+   "sector": "Lacaille",
    "currentOwner": "Humans",
    "health": 1000000,
    "maxHealth": 1000000,
@@ -9560,7 +9560,7 @@
   {
    "index": 195,
    "name": "MAIA",
-   "sector": "",
+   "sector": "Severin",
    "currentOwner": "Humans",
    "health": 1000000,
    "maxHealth": 1000000,
@@ -9577,7 +9577,7 @@
   {
    "index": 196,
    "name": "MALEVELON CREEK",
-   "sector": "",
+   "sector": "Severin",
    "currentOwner": "Humans",
    "health": 1400000,
    "maxHealth": 1400000,
@@ -9594,7 +9594,7 @@
   {
    "index": 197,
    "name": "MANTES",
-   "sector": "",
+   "sector": "Xzar",
    "currentOwner": "Humans",
    "health": 1000000,
    "maxHealth": 1000000,
@@ -9611,11 +9611,11 @@
   {
    "index": 198,
    "name": "MARFARK",
-   "sector": "",
+   "sector": "Andromeda",
    "currentOwner": "Humans",
    "health": 2000000,
    "maxHealth": 2000000,
-   "players": 8,
+   "players": 6,
    "attacking": false,
    "resistance": 0.75,
    "activeEffects": [],
@@ -9628,11 +9628,11 @@
   {
    "index": 199,
    "name": "MARTALE",
-   "sector": "",
+   "sector": "Andromeda",
    "currentOwner": "Automaton",
    "health": 1500000,
    "maxHealth": 1500000,
-   "players": 632,
+   "players": 673,
    "attacking": false,
    "resistance": 1.0,
    "activeEffects": [],
@@ -9645,7 +9645,7 @@
      "regionIndex": 0,
      "owner": "Humans",
      "health": 100000,
-     "players": 0,
+     "players": 3,
      "isAvailable": false,
      "availabilityFactor": 1,
      "maxHealth": 100000,
@@ -9657,7 +9657,7 @@
      "regionIndex": 1,
      "owner": "Automaton",
      "health": 400000,
-     "players": 119,
+     "players": 113,
      "isAvailable": true,
      "availabilityFactor": 0.29649,
      "maxHealth": 400000,
@@ -9671,11 +9671,11 @@
   {
    "index": 200,
    "name": "MATAR BAY",
-   "sector": "",
+   "sector": "Andromeda",
    "currentOwner": "Humans",
    "health": 1600000,
    "maxHealth": 1600000,
-   "players": 22,
+   "players": 28,
    "attacking": false,
    "resistance": 1.25,
    "activeEffects": [],
@@ -9688,7 +9688,7 @@
   {
    "index": 201,
    "name": "MEISSA",
-   "sector": "",
+   "sector": "Ymir",
    "currentOwner": "Automaton",
    "health": 1000000,
    "maxHealth": 1000000,
@@ -9707,7 +9707,7 @@
   {
    "index": 202,
    "name": "MEKBUDA",
-   "sector": "",
+   "sector": "Valdis",
    "currentOwner": "Automaton",
    "health": 1000000,
    "maxHealth": 1000000,
@@ -9724,11 +9724,11 @@
   {
    "index": 203,
    "name": "MENKENT",
-   "sector": "",
+   "sector": "Hydra",
    "currentOwner": "Automaton",
    "health": 1000000,
    "maxHealth": 1000000,
-   "players": 143,
+   "players": 140,
    "attacking": false,
    "resistance": 2.0,
    "activeEffects": [],
@@ -9741,11 +9741,11 @@
   {
    "index": 204,
    "name": "MERAK",
-   "sector": "",
+   "sector": "Valdis",
    "currentOwner": "Humans",
    "health": 1000000,
    "maxHealth": 1000000,
-   "players": 0,
+   "players": 2,
    "attacking": false,
    "resistance": 3.5,
    "activeEffects": [
@@ -9760,11 +9760,11 @@
   {
    "index": 205,
    "name": "MERGA IV",
-   "sector": "",
+   "sector": "Valdis",
    "currentOwner": "Automaton",
    "health": 1000000,
    "maxHealth": 1000000,
-   "players": 42,
+   "players": 41,
    "attacking": false,
    "resistance": 7.0,
    "activeEffects": [],
@@ -9777,7 +9777,7 @@
   {
    "index": 206,
    "name": "MINCHIR",
-   "sector": "",
+   "sector": "Gellert",
    "currentOwner": "Humans",
    "health": 1000000,
    "maxHealth": 1000000,
@@ -9794,11 +9794,11 @@
   {
    "index": 207,
    "name": "MINTORIA",
-   "sector": "",
+   "sector": "Gellert",
    "currentOwner": "Automaton",
    "health": 1300000,
    "maxHealth": 1300000,
-   "players": 40,
+   "players": 46,
    "attacking": false,
    "resistance": 1.15,
    "activeEffects": [
@@ -9815,7 +9815,7 @@
      "regionIndex": 0,
      "owner": "Automaton",
      "health": 100000,
-     "players": 4,
+     "players": 3,
      "isAvailable": true,
      "availabilityFactor": 1,
      "maxHealth": 100000,
@@ -9841,7 +9841,7 @@
   {
    "index": 208,
    "name": "MORDIA 9",
-   "sector": "",
+   "sector": "Hawking",
    "currentOwner": "Humans",
    "health": 1000000,
    "maxHealth": 1000000,
@@ -9858,7 +9858,7 @@
   {
    "index": 209,
    "name": "NABATEA SECUNDUS",
-   "sector": "",
+   "sector": "L'estrade",
    "currentOwner": "Terminids",
    "health": 1000000,
    "maxHealth": 1000000,
@@ -9878,7 +9878,7 @@
   {
    "index": 210,
    "name": "NAVI VII",
-   "sector": "",
+   "sector": "L'estrade",
    "currentOwner": "Terminids",
    "health": 1000000,
    "maxHealth": 1000000,
@@ -9898,11 +9898,11 @@
   {
    "index": 211,
    "name": "NIVEL 43",
-   "sector": "",
+   "sector": "Mirin",
    "currentOwner": "Terminids",
    "health": 1000000,
    "maxHealth": 1000000,
-   "players": 234,
+   "players": 238,
    "attacking": false,
    "resistance": 1.5,
    "activeEffects": [
@@ -9919,7 +9919,7 @@
   {
    "index": 212,
    "name": "OSHAUNE",
-   "sector": "",
+   "sector": "Mirin",
    "currentOwner": "Humans",
    "health": 1000000,
    "maxHealth": 1000000,
@@ -9944,11 +9944,11 @@
   {
    "index": 213,
    "name": "OVERGOE PRIME",
-   "sector": "",
+   "sector": "Sten",
    "currentOwner": "Terminids",
    "health": 1000000,
    "maxHealth": 1000000,
-   "players": 461,
+   "players": 486,
    "attacking": false,
    "resistance": 2.0,
    "activeEffects": [
@@ -9964,7 +9964,7 @@
   {
    "index": 214,
    "name": "PANDION-XXIV",
-   "sector": "",
+   "sector": "Jin Xi",
    "currentOwner": "Humans",
    "health": 1000000,
    "maxHealth": 1000000,
@@ -9985,11 +9985,11 @@
   {
    "index": 215,
    "name": "PARTION",
-   "sector": "",
+   "sector": "Sten",
    "currentOwner": "Humans",
    "health": 1000000,
    "maxHealth": 1000000,
-   "players": 8,
+   "players": 9,
    "attacking": false,
    "resistance": 1.5,
    "activeEffects": [
@@ -10005,11 +10005,11 @@
   {
    "index": 216,
    "name": "PEACOCK",
-   "sector": "",
+   "sector": "Sten",
    "currentOwner": "Terminids",
    "health": 1300000,
    "maxHealth": 1300000,
-   "players": 246,
+   "players": 260,
    "attacking": false,
    "resistance": 1.54,
    "activeEffects": [],
@@ -10021,8 +10021,8 @@
     {
      "regionIndex": 0,
      "owner": "Terminids",
-     "health": 99993,
-     "players": 55,
+     "health": 100000,
+     "players": 51,
      "isAvailable": true,
      "availabilityFactor": 1,
      "maxHealth": 100000,
@@ -10048,11 +10048,11 @@
   {
    "index": 217,
    "name": "PHACT BAY",
-   "sector": "",
+   "sector": "Jin Xi",
    "currentOwner": "Humans",
    "health": 2200000,
    "maxHealth": 2200000,
-   "players": 4,
+   "players": 5,
    "attacking": false,
    "resistance": 1.14,
    "activeEffects": [],
@@ -10065,7 +10065,7 @@
   {
    "index": 218,
    "name": "PHERKAD SECUNDUS",
-   "sector": "",
+   "sector": "Farsight",
    "currentOwner": "Humans",
    "health": 1000000,
    "maxHealth": 1000000,
@@ -10084,7 +10084,7 @@
   {
    "index": 219,
    "name": "POLARIS PRIME",
-   "sector": "",
+   "sector": "Farsight",
    "currentOwner": "Humans",
    "health": 2000000,
    "maxHealth": 2000000,
@@ -10101,7 +10101,7 @@
   {
    "index": 220,
    "name": "POLLUX 31",
-   "sector": "",
+   "sector": "Farsight",
    "currentOwner": "Humans",
    "health": 1000000,
    "maxHealth": 1000000,
@@ -10118,7 +10118,7 @@
   {
    "index": 221,
    "name": "PRASA",
-   "sector": "",
+   "sector": "Farsight",
    "currentOwner": "Humans",
    "health": 1000000,
    "maxHealth": 1000000,
@@ -10135,7 +10135,7 @@
   {
    "index": 222,
    "name": "PROPUS",
-   "sector": "",
+   "sector": "Leo",
    "currentOwner": "Humans",
    "health": 1000000,
    "maxHealth": 1000000,
@@ -10152,7 +10152,7 @@
   {
    "index": 223,
    "name": "RAS ALGETHI",
-   "sector": "",
+   "sector": "Leo",
    "currentOwner": "Humans",
    "health": 1000000,
    "maxHealth": 1000000,
@@ -10169,11 +10169,11 @@
   {
    "index": 224,
    "name": "RD-4",
-   "sector": "",
+   "sector": "Rigel",
    "currentOwner": "Illuminate",
    "health": 1000000,
    "maxHealth": 1000000,
-   "players": 17,
+   "players": 14,
    "attacking": false,
    "resistance": 1.0,
    "activeEffects": [],
@@ -10186,7 +10186,7 @@
   {
    "index": 225,
    "name": "ROGUE 5",
-   "sector": "",
+   "sector": "Rigel",
    "currentOwner": "Illuminate",
    "health": 1000000,
    "maxHealth": 1000000,
@@ -10203,11 +10203,11 @@
   {
    "index": 226,
    "name": "RIRGA BAY",
-   "sector": "",
+   "sector": "Rigel",
    "currentOwner": "Humans",
    "health": 2200000,
    "maxHealth": 2200000,
-   "players": 4,
+   "players": 3,
    "attacking": false,
    "resistance": 1.14,
    "activeEffects": [],
@@ -10220,7 +10220,7 @@
   {
    "index": 227,
    "name": "SEASSE",
-   "sector": "",
+   "sector": "Omega",
    "currentOwner": "Humans",
    "health": 1000000,
    "maxHealth": 1000000,
@@ -10232,12 +10232,12 @@
     "x": 0.104947254,
     "y": -0.82979184
    },
-   "biome": ""
+   "biome": "ACCESS DENIED"
   },
   {
    "index": 228,
    "name": "SENGE 23",
-   "sector": "",
+   "sector": "Omega",
    "currentOwner": "Humans",
    "health": 1300000,
    "maxHealth": 1300000,
@@ -10254,11 +10254,11 @@
   {
    "index": 229,
    "name": "SETIA",
-   "sector": "",
+   "sector": "Omega",
    "currentOwner": "Illuminate",
    "health": 1000000,
    "maxHealth": 1000000,
-   "players": 3,
+   "players": 1,
    "attacking": false,
    "resistance": 1.0,
    "activeEffects": [],
@@ -10271,7 +10271,7 @@
   {
    "index": 230,
    "name": "SHETE",
-   "sector": "",
+   "sector": "Xi Tauri",
    "currentOwner": "Illuminate",
    "health": 1400000,
    "maxHealth": 1400000,
@@ -10288,11 +10288,11 @@
   {
    "index": 231,
    "name": "SIEMNOT",
-   "sector": "",
+   "sector": "Xi Tauri",
    "currentOwner": "Illuminate",
    "health": 1000000,
    "maxHealth": 1000000,
-   "players": 24,
+   "players": 26,
    "attacking": false,
    "resistance": 1.0,
    "activeEffects": [
@@ -10308,7 +10308,7 @@
   {
    "index": 232,
    "name": "SIRIUS",
-   "sector": "",
+   "sector": "Xi Tauri",
    "currentOwner": "Humans",
    "health": 1000000,
    "maxHealth": 1000000,
@@ -10325,7 +10325,7 @@
   {
    "index": 233,
    "name": "SKAT BAY",
-   "sector": "",
+   "sector": "Xi Tauri",
    "currentOwner": "Humans",
    "health": 1000000,
    "maxHealth": 1000000,
@@ -10342,7 +10342,7 @@
   {
    "index": 234,
    "name": "SPHERION",
-   "sector": "",
+   "sector": "Quintus",
    "currentOwner": "Humans",
    "health": 1000000,
    "maxHealth": 1000000,
@@ -10359,7 +10359,7 @@
   {
    "index": 235,
    "name": "STOR THA PRIME",
-   "sector": "",
+   "sector": "Quintus",
    "currentOwner": "Humans",
    "health": 1000000,
    "maxHealth": 1000000,
@@ -10376,7 +10376,7 @@
   {
    "index": 236,
    "name": "STOUT",
-   "sector": "",
+   "sector": "Quintus",
    "currentOwner": "Humans",
    "health": 1000000,
    "maxHealth": 1000000,
@@ -10393,7 +10393,7 @@
   {
    "index": 237,
    "name": "TERMADON",
-   "sector": "",
+   "sector": "Quintus",
    "currentOwner": "Humans",
    "health": 1000000,
    "maxHealth": 1000000,
@@ -10410,7 +10410,7 @@
   {
    "index": 238,
    "name": "TIBIT",
-   "sector": "",
+   "sector": "Severin",
    "currentOwner": "Humans",
    "health": 1000000,
    "maxHealth": 1000000,
@@ -10427,7 +10427,7 @@
   {
    "index": 239,
    "name": "TIEN KWAN",
-   "sector": "",
+   "sector": "Theseus",
    "currentOwner": "Humans",
    "health": 2200000,
    "maxHealth": 2200000,
@@ -10444,7 +10444,7 @@
   {
    "index": 240,
    "name": "TROOST",
-   "sector": "",
+   "sector": "Trigon",
    "currentOwner": "Humans",
    "health": 1000000,
    "maxHealth": 1000000,
@@ -10461,7 +10461,7 @@
   {
    "index": 241,
    "name": "UBANEA",
-   "sector": "",
+   "sector": "Severin",
    "currentOwner": "Humans",
    "health": 1600000,
    "maxHealth": 1600000,
@@ -10478,11 +10478,11 @@
   {
    "index": 242,
    "name": "USTOTU",
-   "sector": "",
+   "sector": "Trigon",
    "currentOwner": "Automaton",
    "health": 1000000,
    "maxHealth": 1000000,
-   "players": 80,
+   "players": 88,
    "attacking": false,
    "resistance": 1.0,
    "activeEffects": [],
@@ -10495,7 +10495,7 @@
   {
    "index": 243,
    "name": "VANDALON IV",
-   "sector": "",
+   "sector": "Trigon",
    "currentOwner": "Humans",
    "health": 1000000,
    "maxHealth": 1000000,
@@ -10512,11 +10512,11 @@
   {
    "index": 244,
    "name": "VARYLIA 5",
-   "sector": "",
+   "sector": "Trigon",
    "currentOwner": "Humans",
    "health": 1400000,
    "maxHealth": 1400000,
-   "players": 2,
+   "players": 3,
    "attacking": false,
    "resistance": 0.71,
    "activeEffects": [],
@@ -10529,7 +10529,7 @@
   {
    "index": 245,
    "name": "WASAT",
-   "sector": "",
+   "sector": "Ymir",
    "currentOwner": "Humans",
    "health": 2000000,
    "maxHealth": 2000000,
@@ -10546,11 +10546,11 @@
   {
    "index": 246,
    "name": "VEGA BAY",
-   "sector": "",
+   "sector": "Ymir",
    "currentOwner": "Humans",
    "health": 1500000,
    "maxHealth": 1500000,
-   "players": 2,
+   "players": 1,
    "attacking": false,
    "resistance": 1.0,
    "activeEffects": [
@@ -10566,7 +10566,7 @@
   {
    "index": 247,
    "name": "WEZEN",
-   "sector": "",
+   "sector": "Ymir",
    "currentOwner": "Humans",
    "health": 1000000,
    "maxHealth": 1000000,
@@ -10583,7 +10583,7 @@
   {
    "index": 248,
    "name": "VINDEMITARIX PRIME",
-   "sector": "",
+   "sector": "Valdis",
    "currentOwner": "Automaton",
    "health": 1000000,
    "maxHealth": 1000000,
@@ -10600,11 +10600,11 @@
   {
    "index": 249,
    "name": "X-45",
-   "sector": "",
+   "sector": "Ymir",
    "currentOwner": "Automaton",
    "health": 1000000,
    "maxHealth": 1000000,
-   "players": 19,
+   "players": 25,
    "attacking": false,
    "resistance": 2.0,
    "activeEffects": [],
@@ -10617,7 +10617,7 @@
   {
    "index": 250,
    "name": "YED PRIOR",
-   "sector": "",
+   "sector": "Tanis",
    "currentOwner": "Humans",
    "health": 1000000,
    "maxHealth": 1000000,
@@ -10634,7 +10634,7 @@
   {
    "index": 251,
    "name": "ZEFIA",
-   "sector": "",
+   "sector": "Tanis",
    "currentOwner": "Humans",
    "health": 1000000,
    "maxHealth": 1000000,
@@ -10651,7 +10651,7 @@
   {
    "index": 252,
    "name": "ZOSMA",
-   "sector": "",
+   "sector": "Gellert",
    "currentOwner": "Automaton",
    "health": 1000000,
    "maxHealth": 1000000,
@@ -10668,13 +10668,13 @@
   {
    "index": 253,
    "name": "ZZANIAH PRIME",
-   "sector": "",
+   "sector": "Gellert",
    "currentOwner": "Automaton",
    "health": 2000000,
-   "maxHealth": 1000000,
+   "maxHealth": 2000000,
    "players": 0,
    "attacking": false,
-   "resistance": 3.0,
+   "resistance": 1.5,
    "activeEffects": [],
    "position": {
     "x": -0.19952635,
@@ -10685,7 +10685,7 @@
   {
    "index": 254,
    "name": "SKITTER",
-   "sector": "",
+   "sector": "Hawking",
    "currentOwner": "Humans",
    "health": 1000000,
    "maxHealth": 1000000,
@@ -10702,7 +10702,7 @@
   {
    "index": 255,
    "name": "EUPHORIA III",
-   "sector": "",
+   "sector": "Hawking",
    "currentOwner": "Humans",
    "health": 1000000,
    "maxHealth": 1000000,
@@ -10719,7 +10719,7 @@
   {
    "index": 256,
    "name": "DIASPORA X",
-   "sector": "",
+   "sector": "L'estrade",
    "currentOwner": "Terminids",
    "health": 1000000,
    "maxHealth": 1000000,
@@ -10739,7 +10739,7 @@
   {
    "index": 257,
    "name": "GEMSTONE BLUFFS",
-   "sector": "",
+   "sector": "L'estrade",
    "currentOwner": "Terminids",
    "health": 1000000,
    "maxHealth": 1000000,
@@ -10759,7 +10759,7 @@
   {
    "index": 258,
    "name": "ZAGON PRIME",
-   "sector": "",
+   "sector": "Mirin",
    "currentOwner": "Terminids",
    "health": 2000000,
    "maxHealth": 2000000,
@@ -10783,11 +10783,11 @@
   {
    "index": 259,
    "name": "OMICRON",
-   "sector": "",
+   "sector": "L'estrade",
    "currentOwner": "Terminids",
    "health": 3000000,
    "maxHealth": 3000000,
-   "players": 413,
+   "players": 442,
    "attacking": false,
    "resistance": 3.33,
    "activeEffects": [
@@ -10810,11 +10810,11 @@
   {
    "index": 260,
    "name": "CYBERSTAN",
-   "sector": "",
+   "sector": "Valdis",
    "currentOwner": "Automaton",
    "health": 15000000,
    "maxHealth": 15000000,
-   "players": 4,
+   "players": 1,
    "attacking": false,
    "resistance": 6.67,
    "activeEffects": [
@@ -10831,11 +10831,11 @@
   {
    "index": 261,
    "name": "FURY",
-   "sector": "Sol",
+   "sector": "Xzar",
    "currentOwner": "Humans",
    "health": 2000000,
    "maxHealth": 2000000,
-   "players": 5,
+   "players": 3,
    "attacking": false,
    "resistance": 1.0,
    "activeEffects": [
@@ -10851,11 +10851,11 @@
   {
    "index": 262,
    "name": "K",
-   "sector": "Sol",
+   "sector": "Trigon",
    "currentOwner": "Automaton",
    "health": 2000000,
    "maxHealth": 2000000,
-   "players": 33,
+   "players": 39,
    "attacking": false,
    "resistance": 1.25,
    "activeEffects": [],
@@ -10868,7 +10868,7 @@
   {
    "index": 264,
    "name": "NEW INSIGHT",
-   "sector": "Sol",
+   "sector": "TBD",
    "currentOwner": "Humans",
    "health": 2000000,
    "maxHealth": 2000000,
@@ -10887,7 +10887,7 @@
   {
    "index": 265,
    "name": "WAYWARD",
-   "sector": "Sol",
+   "sector": "TBD",
    "currentOwner": "Humans",
    "health": 2000000,
    "maxHealth": 2000000,
@@ -10906,11 +10906,11 @@
   {
    "index": 266,
    "name": "MOX",
-   "sector": "Sol",
+   "sector": "Trigon",
    "currentOwner": "Humans",
    "health": 2000000,
    "maxHealth": 2000000,
-   "players": 0,
+   "players": 1,
    "attacking": false,
    "resistance": 1.0,
    "activeEffects": [],
@@ -10923,7 +10923,7 @@
   {
    "index": 267,
    "name": "BIG ROCK",
-   "sector": "Sol",
+   "sector": "Sten",
    "currentOwner": "Terminids",
    "health": 2000000,
    "maxHealth": 2000000,
@@ -10940,11 +10940,11 @@
   {
    "index": 268,
    "name": "LUXURIANT",
-   "sector": "Sol",
+   "sector": "Jin Xi",
    "currentOwner": "Terminids",
    "health": 2000000,
    "maxHealth": 2000000,
-   "players": 1635,
+   "players": 1661,
    "attacking": false,
    "resistance": 1.25,
    "activeEffects": [],
@@ -10957,11 +10957,11 @@
   {
    "index": 269,
    "name": "BRILLIANCE",
-   "sector": "Sol",
+   "sector": "Orion",
    "currentOwner": "Terminids",
    "health": 2000000,
    "maxHealth": 2000000,
-   "players": 1125,
+   "players": 1174,
    "attacking": false,
    "resistance": 1.25,
    "activeEffects": [
@@ -10977,7 +10977,7 @@
   {
    "index": 270,
    "name": "FRONTERIA",
-   "sector": "Sol",
+   "sector": "Umlaut",
    "currentOwner": "Humans",
    "health": 2000000,
    "maxHealth": 2000000,
@@ -10996,11 +10996,11 @@
   {
    "index": 271,
    "name": "ZYGOS",
-   "sector": "Sol",
+   "sector": "Orion",
    "currentOwner": "Humans",
    "health": 2000000,
    "maxHealth": 2000000,
-   "players": 1,
+   "players": 0,
    "attacking": false,
    "resistance": 1.25,
    "activeEffects": [],
@@ -11013,7 +11013,7 @@
   {
    "index": 272,
    "name": "BASQUINE VIII",
-   "sector": "Sol",
+   "sector": "Rigel",
    "currentOwner": "Humans",
    "health": 2000000,
    "maxHealth": 2000000,
@@ -11030,11 +11030,11 @@
   {
    "index": 273,
    "name": "ALDERIDGE COVE",
-   "sector": "",
+   "sector": "Omega",
    "currentOwner": "Illuminate",
    "health": 2000000,
    "maxHealth": 2000000,
-   "players": 7,
+   "players": 8,
    "attacking": false,
    "resistance": 0.75,
    "activeEffects": [],
@@ -11055,7 +11055,7 @@
    "planet": {
     "index": 259,
     "name": "OMICRON",
-    "sector": "",
+    "sector": "L'estrade",
     "currentOwner": "Terminids"
    }
   },
@@ -11068,7 +11068,7 @@
    "planet": {
     "index": 157,
     "name": "CHARON PRIME",
-    "sector": "",
+    "sector": "Andromeda",
     "currentOwner": "Automaton"
    }
   },
@@ -11094,7 +11094,7 @@
    "planet": {
     "index": 114,
     "name": "AURORA BAY",
-    "sector": "Farsight",
+    "sector": "Valdis",
     "currentOwner": "Automaton"
    }
   },
@@ -11107,7 +11107,7 @@
    "planet": {
     "index": 205,
     "name": "MERGA IV",
-    "sector": "",
+    "sector": "Valdis",
     "currentOwner": "Automaton"
    }
   },
@@ -11120,7 +11120,7 @@
    "planet": {
     "index": 181,
     "name": "HESOE PRIME",
-    "sector": "",
+    "sector": "Rigel",
     "currentOwner": "Illuminate"
    }
   },
@@ -11133,7 +11133,7 @@
    "planet": {
     "index": 231,
     "name": "SIEMNOT",
-    "sector": "",
+    "sector": "Xi Tauri",
     "currentOwner": "Illuminate"
    }
   },
@@ -11159,7 +11159,7 @@
    "planet": {
     "index": 159,
     "name": "CHOOHE",
-    "sector": "",
+    "sector": "Lacaille",
     "currentOwner": "Automaton"
    }
   },
@@ -11172,7 +11172,7 @@
    "planet": {
     "index": 224,
     "name": "RD-4",
-    "sector": "",
+    "sector": "Rigel",
     "currentOwner": "Illuminate"
    }
   },
@@ -11185,7 +11185,7 @@
    "planet": {
     "index": 70,
     "name": "BLISTICA",
-    "sector": "Angels Venture",
+    "sector": "Gellert",
     "currentOwner": "Automaton"
    }
   },
@@ -11198,7 +11198,7 @@
    "planet": {
     "index": 225,
     "name": "ROGUE 5",
-    "sector": "",
+    "sector": "Rigel",
     "currentOwner": "Illuminate"
    }
   },
@@ -11211,7 +11211,7 @@
    "planet": {
     "index": 140,
     "name": "ALARAPH",
-    "sector": "",
+    "sector": "Akira",
     "currentOwner": "Illuminate"
    }
   },
@@ -11237,7 +11237,7 @@
    "planet": {
     "index": 143,
     "name": "ASPEROTH PRIME",
-    "sector": "",
+    "sector": "Akira",
     "currentOwner": "Illuminate"
    }
   },
@@ -11250,7 +11250,7 @@
    "planet": {
     "index": 182,
     "name": "HEZE BAY",
-    "sector": "",
+    "sector": "Hanzo",
     "currentOwner": "Illuminate"
    }
   },
@@ -11263,7 +11263,7 @@
    "planet": {
     "index": 100,
     "name": "TRANDOR",
-    "sector": "",
+    "sector": "Sten",
     "currentOwner": "Terminids"
    }
   },
@@ -11276,7 +11276,7 @@
    "planet": {
     "index": 158,
     "name": "CHOEPESSA IV",
-    "sector": "",
+    "sector": "Trigon",
     "currentOwner": "Automaton"
    }
   },
@@ -11289,7 +11289,7 @@
    "planet": {
     "index": 262,
     "name": "K",
-    "sector": "Sol",
+    "sector": "Trigon",
     "currentOwner": "Automaton"
    }
   },
@@ -11302,7 +11302,7 @@
    "planet": {
     "index": 268,
     "name": "LUXURIANT",
-    "sector": "Sol",
+    "sector": "Jin Xi",
     "currentOwner": "Terminids"
    }
   },
@@ -11315,7 +11315,7 @@
    "planet": {
     "index": 99,
     "name": "SANGIS",
-    "sector": "",
+    "sector": "Guang",
     "currentOwner": "Illuminate"
    }
   },
@@ -11328,7 +11328,7 @@
    "planet": {
     "index": 186,
     "name": "KEID",
-    "sector": "",
+    "sector": "Akira",
     "currentOwner": "Illuminate"
    }
   },
@@ -11341,7 +11341,7 @@
    "planet": {
     "index": 187,
     "name": "KHANDARK",
-    "sector": "",
+    "sector": "Guang",
     "currentOwner": "Illuminate"
    }
   },
@@ -11354,7 +11354,7 @@
    "planet": {
     "index": 201,
     "name": "MEISSA",
-    "sector": "",
+    "sector": "Ymir",
     "currentOwner": "Automaton"
    }
   },
@@ -11367,7 +11367,7 @@
    "planet": {
     "index": 199,
     "name": "MARTALE",
-    "sector": "",
+    "sector": "Andromeda",
     "currentOwner": "Automaton"
    }
   },
@@ -11380,7 +11380,7 @@
    "planet": {
     "index": 229,
     "name": "SETIA",
-    "sector": "",
+    "sector": "Omega",
     "currentOwner": "Illuminate"
    }
   },
@@ -11393,7 +11393,7 @@
    "planet": {
     "index": 249,
     "name": "X-45",
-    "sector": "",
+    "sector": "Ymir",
     "currentOwner": "Automaton"
    }
   },
@@ -11406,7 +11406,7 @@
    "planet": {
     "index": 203,
     "name": "MENKENT",
-    "sector": "",
+    "sector": "Hydra",
     "currentOwner": "Automaton"
    }
   },
@@ -11419,7 +11419,7 @@
    "planet": {
     "index": 242,
     "name": "USTOTU",
-    "sector": "",
+    "sector": "Trigon",
     "currentOwner": "Automaton"
    }
   },
@@ -11432,7 +11432,7 @@
    "planet": {
     "index": 207,
     "name": "MINTORIA",
-    "sector": "",
+    "sector": "Gellert",
     "currentOwner": "Automaton"
    }
   },
@@ -11445,7 +11445,7 @@
    "planet": {
     "index": 211,
     "name": "NIVEL 43",
-    "sector": "",
+    "sector": "Mirin",
     "currentOwner": "Terminids"
    }
   },
@@ -11458,7 +11458,7 @@
    "planet": {
     "index": 124,
     "name": "BORE ROCK",
-    "sector": "Gacrux",
+    "sector": "Falstaff",
     "currentOwner": "Terminids"
    }
   },
@@ -11471,7 +11471,7 @@
    "planet": {
     "index": 269,
     "name": "BRILLIANCE",
-    "sector": "Sol",
+    "sector": "Orion",
     "currentOwner": "Terminids"
    }
   },
@@ -11484,7 +11484,7 @@
    "planet": {
     "index": 213,
     "name": "OVERGOE PRIME",
-    "sector": "",
+    "sector": "Sten",
     "currentOwner": "Terminids"
    }
   },
@@ -11497,7 +11497,7 @@
    "planet": {
     "index": 216,
     "name": "PEACOCK",
-    "sector": "",
+    "sector": "Sten",
     "currentOwner": "Terminids"
    }
   },
@@ -11510,7 +11510,7 @@
    "planet": {
     "index": 273,
     "name": "ALDERIDGE COVE",
-    "sector": "",
+    "sector": "Omega",
     "currentOwner": "Illuminate"
    }
   },
@@ -11523,7 +11523,7 @@
    "planet": {
     "index": 76,
     "name": "TERREK",
-    "sector": "Gacrux",
+    "sector": "Orion",
     "currentOwner": "Terminids"
    }
   },
@@ -11536,7 +11536,7 @@
    "planet": {
     "index": 93,
     "name": "NEW STOCKHOLM",
-    "sector": "Rictus",
+    "sector": "Hanzo",
     "currentOwner": "Illuminate"
    }
   },
@@ -11549,7 +11549,7 @@
    "planet": {
     "index": 7,
     "name": "ZEA RUGOSIA",
-    "sector": "Tau Ceti",
+    "sector": "Ferris",
     "currentOwner": "Illuminate"
    }
   },
@@ -11562,7 +11562,7 @@
    "planet": {
     "index": 138,
     "name": "ALAIRT III",
-    "sector": "",
+    "sector": "Hanzo",
     "currentOwner": "Illuminate"
    }
   },
@@ -11572,17 +11572,17 @@
    "type": "defense",
    "eventType": 1,
    "campaignType": "defense",
-   "attackersProgress": 93.05,
-   "defendersProgress": 9.21,
+   "attackersProgress": 93.22,
+   "defendersProgress": 9.23,
    "attackersRate": 2.083,
    "startTime": 88089740,
-   "remainingTime": 11990,
+   "remainingTime": 11690,
    "invasionLevel": 35,
    "count": 0,
    "planet": {
     "index": 156,
     "name": "CHARBAL-VII",
-    "sector": "",
+    "sector": "Andromeda",
     "currentOwner": "Humans"
    },
    "defendersRate": null
@@ -11626,7 +11626,7 @@
   ],
   "expiration": "",
   "startTime": 88115460,
-  "expiresIn": 210510,
+  "expiresIn": 210240,
   "reward": {
    "type": 1,
    "id32": 897894480,
@@ -11639,8 +11639,9 @@
     "amount": 40
    }
   ],
-  "startedAt": "2026-11-30T16:29:12Z",
-  "deadline": "2026-12-04T16:29:12Z"
+  "startedAt": "2026-11-30T16:29:11Z",
+  "deadline": "2026-12-04T16:29:16.7770568Z",
+  "serverTime": "2026-12-02T06:05:48Z"
  },
  "assignments_all": [
   {
@@ -11681,7 +11682,7 @@
    ],
    "expiration": "",
    "startTime": 88115460,
-   "expiresIn": 210510,
+   "expiresIn": 210240,
    "reward": {
     "type": 1,
     "id32": 897894480,
@@ -11694,188 +11695,189 @@
      "amount": 40
     }
    ],
-   "startedAt": "2026-11-30T16:29:12Z",
-   "deadline": "2026-12-04T16:29:12Z"
+   "startedAt": "2026-11-30T16:29:11Z",
+   "deadline": "2026-12-04T16:29:16.7770568Z",
+   "serverTime": "2026-12-02T06:05:48Z"
   }
  ],
  "dispatches": [
   {
    "id": 4009,
-   "published": "2026-11-30T16:29:42Z",
+   "published": "2026-11-30T16:29:41Z",
    "type": 0,
    "message": "<i=3>NEW MAJOR ORDER</i> \n\nHelldivers are ordered to <i=1>liberate ALAMAK VII and ALAIRT III</i> from the Voteless while supporting SEAF. However, early reports suggest the Voteless are quickly swarming key SEAF tactical points."
   },
   {
    "id": 4008,
-   "published": "2026-11-30T16:01:31Z",
+   "published": "2026-11-30T16:01:30Z",
    "type": 0,
    "message": "<i=3>MAJOR ORDER FAILED</i>\n\nDespite courageous efforts from Helldivers, the Illuminate undermined the mental wellness of SEAF personnel and held on to key planets. SEAF losses will impact the total forces available for the final push on <i=1>ALAMAK VII</i> and <i=1>ALAIRT III</i>. "
   },
   {
    "id": 4007,
-   "published": "2026-11-26T18:58:52Z",
+   "published": "2026-11-26T18:58:51Z",
    "type": 0,
    "message": "<i=3>STRATEGIC ADVISORY</i>\n\nAll Helldivers should factor the following advisory into their strategic decision-making:\n\nEnemy forces stage their attacks on our planets from an originating planet. Liberating the originating planet will end the enemy attack immediately.\n\nIn the current operational context, liberating <i=1>HERTHON SECUNDUS</i> would end the current Illuminate attack on <i=1>ZEA RUGOSIA</i>."
   },
   {
    "id": 4006,
-   "published": "2026-11-26T16:00:48Z",
+   "published": "2026-11-26T16:00:47Z",
    "type": 0,
    "message": "<i=3>NEW MAJOR ORDER</i> \n\nThe first SEAF personnel have reported to the newly completed CMC for their wellness leave and mandatory neural implant surgery. Helldivers must <i=1>defend ZEA RUGOSIA and the CMC</i> as SEAF undergo the medical procedure and legally mandated minimum recovery time. Helldivers are ordered to <i=1>liberate HERTHON SECUNDUS and HEZE BAY</i> to prepare for the planetary campaigns on <i=1>ALAMAK VII</i> and <i=1>ALAIRT III</i>. "
   },
   {
    "id": 4005,
-   "published": "2026-11-26T00:35:18Z",
+   "published": "2026-11-26T00:35:17Z",
    "type": 0,
    "message": "<i=3>MAJOR ORDER WON</i> \n\nThe Helldivers eliminated the specified targets with Democratic zeal and exemplary obedience. The materials extracted from the fallen enemies will be prepared for production. A portion of the cost savings will be forwarded to the Helldivers in the form of a free <i=1>Orbital Napalm Barrage</i>, available for the next 48 hours. "
   },
   {
    "id": 4004,
-   "published": "2026-11-21T21:33:55Z",
+   "published": "2026-11-21T21:33:54Z",
    "type": 0,
    "message": "<i=3>NEW MAJOR ORDER</i> \n\nThe continuing Voteless surges require vastly more SEAF to be sent planetside, increasing demand for the production of the neural implants. To lower the project's economic impact, Helldivers are ordered to <i=1>eliminate 135,000,000 Troopers, 2,000,000 Factory Striders, 250,000,000 of Terminids and 25,000,000 Bile Spewers</i>. "
   },
   {
    "id": 4003,
-   "published": "2026-11-21T15:40:35Z",
+   "published": "2026-11-21T15:40:34Z",
    "type": 0,
    "message": "<i=3>SYSTEM OUTAGE UPDATE</i>\nSome Helldivers may have noticed a recent service error in the Major Order Communication Display. The issue has since been resolved (details below).\n<i=3>[SYSTEM ERROR REPORT #8.03.529]</i>\n<i=1>Cause:</i> Stray bullet hit central data relay.\n<i=1>Discussion:</i> Truth Enforcer in-field execution had dissident facing the wrong wall.\n<i=1>Resolution:</i> Electronics replaced. Family of dissident fined for damages. \n<i=3>[END REPORT]<i=3>"
   },
   {
    "id": 4002,
-   "published": "2026-11-21T13:23:37Z",
+   "published": "2026-11-21T13:23:36Z",
    "type": 0,
    "message": "<i=3>MAJOR ORDER WON</i> \n\nBoth orders were successful and as a result, construction of the CMC began on schedule and without issue. Early reports from the mental health initiatives show promise, with SEAF personnel especially appreciating therapeutic activities such as the Illuminate live-fire range. The neural implant tested well at the prototype phase and will move to full production immediately. "
   },
   {
    "id": 4001,
-   "published": "2026-11-17T13:24:03Z",
+   "published": "2026-11-17T13:24:02Z",
    "type": 0,
    "message": "<i=3>NEW MAJOR ORDER</i> \n\nHelldivers are ordered to <i=1>hold ZEA RUGOSIA</i>, the planetary base for the Center for Mental Clarity (CMC). \n\nHelldivers are also ordered to <i=1>kill 215,000,000 Voteless</i> to develop the experimental therapeutic program. The Ministry of Truth knows that the Helldivers will rise to the occasion."
   },
   {
    "id": 4000,
-   "published": "2026-11-16T23:01:50Z",
+   "published": "2026-11-16T23:01:49Z",
    "type": 0,
    "message": "<i=3>DSS BACK TO REGULAR OPERATION</i>\n\nThe DSS is resuming standard operation procedures at the hands of the Helldivers after having concluded authorized <i=1>FIREBREAK PROTOCOL</i> across the surface of <i=1>GACRUX</i>.\n\nHelldivers can now resume collective control of the <i=1>Democracy Space Station</i> via the <i=1>Galactic Map. </i>Use it to defend our way of life and Managed Democracy."
   },
   {
    "id": 3999,
-   "published": "2026-11-16T16:18:42Z",
+   "published": "2026-11-16T16:18:41Z",
    "type": 0,
    "message": "<i=3>MAJOR ORDER FAILED</i>\n\nThough the Helldivers successfully repelled the primary Terminid swarm, the uncooperative fascist insects prevented the full deployment of the Firebreak Protocol, with fewer Terminid-infested planets purged of their affliction than intended.\n\nIn response, full production of the <i=1>Incinerator FRV</i> has commenced, to be ready for when the mutated strain of Terminids next raises its ugly head."
   },
   {
    "id": 3998,
-   "published": "2026-11-16T00:25:58Z",
+   "published": "2026-11-16T00:25:57Z",
    "type": 0,
    "message": "<i=3>DSS FIREBREAK PROTOCOL</i>\n\nThe planetary purification of <i=1>ACAMAR IV</i> has reached satisfactory levels. With orbital firing corridors now secured above <i=1>GACRUX</i>, the <i=1>DSS</i> will continue <i=1>FIREBREAK PROTOCOL</i> there until similar sanitation levels are achieved.\n\nHelldivers are expected to regain control of the DSS once <i=1>FIREBREAK PROTOCOL</i> is complete."
   },
   {
    "id": 3997,
-   "published": "2026-11-14T23:48:12Z",
+   "published": "2026-11-14T23:48:11Z",
    "type": 0,
    "message": "<i=3>DSS FIREBREAK PROTOCOL</i>\n\nThe <i=1>Democracy Space Station</i> will be temporarily unavailable while performing planetary purification from orbit.\n\nHelldivers are expected to regain control of the DSS once <i=1>FIREBREAK PROTOCOL</i> is complete."
   },
   {
    "id": 3996,
-   "published": "2026-11-13T16:18:39Z",
+   "published": "2026-11-13T16:18:38Z",
    "type": 0,
    "message": "<i=3>NEW MAJOR ORDER</i>\n\nThanks to the Helldivers’ superior frontline productivity, full containment of the mutated <i=1>Terminid</i> strain is within reach. To cleanse affected planets of their infestation, High Command has authorized the <i=1>Firebreak Protocol</i>.\n\nTo enable this innovative proactive solution, Helldivers must <i=1>Hold ACAMAR IV, GACRUX and PARTION</i>, to secure orbital firing corridors until the necessary purification is complete.\n"
   },
   {
    "id": 3995,
-   "published": "2026-11-13T08:52:52Z",
+   "published": "2026-11-13T08:52:51Z",
    "type": 0,
    "message": "<i=3>MAJOR ORDER WON</i>\n\nIn a showcase of their unyielding valor and mastery over thermal firepower, <i=1>the Helldivers have successfully repelled the mutated Terminid offensive from their primary targets</i>.\n\nHowever, infestation vectors continue to increase exponentially. The Ministry of Science has declared a <i=1>Tyrannical Pandemic</i>, the first in over a century.\n"
   },
   {
    "id": 3994,
-   "published": "2026-11-11T16:14:26Z",
+   "published": "2026-11-11T16:14:25Z",
    "type": 0,
    "message": "<i=3>STRATEGIC ADVISORY</i>\n\nAll Helldivers should factor the following advisory into their strategic decision-making:\n\nEnemy forces stage their attacks on our planets from an originating planet. Liberating the originating planet will end the enemy attack immediately.\n\nIn the current operational context, liberating <i=1>GRAND ERRANT</i> would end the current TERMINID attacks upon <i=1>ACRUX IX</i>, <i=1>GEMMA</i> and <i=1>POLARIS PRIME</i>."
   },
   {
    "id": 3993,
-   "published": "2026-11-11T15:51:41Z",
+   "published": "2026-11-11T15:51:40Z",
    "type": 0,
    "message": "<i=3>GLOOM SPREAD DETECTED</i>\n\nThe Gloom is spreading at an unprecedented pace. <i=1>GRAND ERRANT</i> is now surrounded by low-density Gloom, and other planets in the sector are expected to follow. "
   },
   {
    "id": 3992,
-   "published": "2026-11-09T13:31:27Z",
+   "published": "2026-11-09T13:31:26Z",
    "type": 0,
    "message": "<i=3>NEW MAJOR ORDER</i>\n\nIn an unprovoked, unforeseeable assault illustrative of their depravity, a newly mutated strain of <i=1>Terminids</i> have launched a wave of attacks across multiple TCS+ sectors, threatening to smother innocent colonies in a sea of fascist insect tyranny.\n\nThe Helldivers must successfully <i=1>defend against 7 Terminid attacks</i> to halt this tyrannical onslaught and restore order.\n"
   },
   {
    "id": 3991,
-   "published": "2026-11-08T13:06:44Z",
+   "published": "2026-11-08T13:06:43Z",
    "type": 0,
    "message": "<i=3>MAJOR ORDER WON</i>\n\nThe Helldivers successfully eliminated the mandated quota of Terminids with their judicious use of the INCINERATOR FRV Stratagem, delivering a crushing blow to alien insolence, and silencing equally dangerous rumours of TCS+ malfunctions.\n\nCoupled with the assurance that any anomalous readings along the perimeter will be suitably scrutinized, domestic markets immediately responded with patriotic vigor, reaffirming the infallibility of Super Earth, economic or otherwise."
   },
   {
    "id": 3990,
-   "published": "2026-11-08T12:56:54Z",
+   "published": "2026-11-08T12:56:53Z",
    "type": 0,
    "message": "<i=3>STRATEGIC DIRECTIVE COMPLETED</i>\n\nThe Helldivers successfully held <i=1>CRIMSICA, FRONTERIA, DARIUS II and ACHERNAR SECUNDUS</i> and in doing so, confirmed which of the reported TCS+ breaches were truly legitimate.\n\nTo ensure all sections of TCS+ system safely report a return to maximal efficiency, High Command has directed additional SEAF mobilizations—the most capable pest control in the known galaxy—to wall off affected planets for the remainder of this campaign.\n"
   },
   {
    "id": 3989,
-   "published": "2026-11-04T12:56:28Z",
+   "published": "2026-11-04T12:56:27Z",
    "type": 0,
    "message": "<i=3>NEW STRATEGIC DIRECTIVE</i>\n\nIncongruously, increases in TCS+ breaches continue to be reported.\n\nWhile these reports will almost certainly be attributed to departmental cost-cutting during routine rewiring of multiple TCS+ sections, Helldivers with surplus operational capacity are invited to verify their veracity, should they choose.\n\nHelldivers: investigate and, if warranted, <i=1>hold FRONTERIA, CRIMSICA, DARIUS II and ACHERNAR SECUNDUS</i>."
   },
   {
    "id": 3988,
-   "published": "2026-11-04T10:47:46Z",
+   "published": "2026-11-04T10:47:45Z",
    "type": 0,
    "message": "<i=3>Xenoentomology Center Restructuring</i>\n\nThe Chief of Terminid Epidemiology has been stripped of their rank and detained for trial. \n\nA tribunal of trusted experts will ascertain whether the former Chief’s incompetence in failing to predict the Terminids’ recent unprovoked mutations and attacks constitutes criminality\n–or treason.\n\nTheir replacement is expected to be named upon the trial’s conclusion."
   },
   {
    "id": 3987,
-   "published": "2026-11-03T13:22:10Z",
+   "published": "2026-11-03T13:22:09Z",
    "type": 0,
    "message": "<i=3>GLOOM SPREAD DETECTED</i>\n\nThe Gloom is spreading at an unprecedented pace. <i=1>GACRUX</i> is now surrounded by low-density Gloom, and other planets in the sector are expected to follow. \n\nWorse, there are indications of new <i=1>Hive Worlds</i> forming, corrupting biomes formerly resistant to severe infestation. This may represent a novel strain of Gloom spores, adapted to more extreme conditions.\n"
   },
   {
    "id": 3986,
-   "published": "2026-11-03T13:06:28Z",
+   "published": "2026-11-03T13:06:27Z",
    "type": 0,
    "message": "<i=3>NEW MAJOR ORDER</i>\n\nSeditious and entirely false rumours regarding TCS+ malfunctions are spreading across civilian channels, resulting in unfounded economic panic. SEAF Intelligence confirms: there is zero actionable peril to fully insured citizens.\n\nTo restore public confidence, the Helldivers are ordered to <i=1>eliminate 700,000,000 Terminids</i>. To aid in swiftly safeguarding Federal prosperity, High Command has authorized and subsidized fleetwide availability of the <i=1>INCINERATOR FRV Stratagem</i>."
   },
   {
    "id": 3985,
-   "published": "2026-11-02T21:54:06Z",
+   "published": "2026-11-02T21:54:05Z",
    "type": 0,
    "message": "<i=3>MISINFORMATION ALERT</i>\n\nHelldivers are to be aware of recent falsified reports fraudulently claiming that Termicide 2.0 exposure has increased the spread of the Gloom. The Ministry of Truth is investigating the source of this blatant attempt to deceive our citizens with outlandish lies. In the meantime, all personnel are ordered to report any credulous discussion of these rumors."
   },
   {
    "id": 3984,
-   "published": "2026-11-02T18:14:59Z",
+   "published": "2026-11-02T18:14:58Z",
    "type": 0,
    "message": "<i=3>STRATEGIC UPDATE</i>\n\n<i=1>Orbital Laser Stratagem</i> availability has now ended."
   },
   {
    "id": 3983,
-   "published": "2026-11-02T16:19:59Z",
+   "published": "2026-11-02T16:19:58Z",
    "type": 0,
    "message": "<i=3>MAJOR ORDER FAILED</i>\n\nThe naked hatred of our enemies has made the construction of the Malevelon Creek Interrogation Center for Human Rights impossible. Funding issues have unfortunately forced the Records Department to erase the bottom 10% of fallen heroes from their records, affecting all soldiers with last names beginning with Y and Z."
   },
   {
    "id": 3982,
-   "published": "2026-11-02T12:20:26Z",
+   "published": "2026-11-02T12:20:25Z",
    "type": 0,
    "message": "<i=3>MINOR TERMINID OUTBREAK</i>\n\nA minor Terminid outbreak has occurred on <i=1>FORI PRIME</i>, likely merely the result of recent system updates to the TCS+ firmware. While the outbreak is minor and will be contained in due time, Helldivers are welcome to aid in the containment, should they so choose, but the threat is assessed as very low and barely worth attention."
   },
   {
    "id": 3981,
-   "published": "2026-11-01T18:14:23Z",
+   "published": "2026-11-01T18:14:22Z",
    "type": 0,
    "message": "<i=3>STRATAGEM GRANTED</i>\n\nThe <i=1>Orbital Laser Stratagem</i> has been authorized for immediate use on <i=1>Choepessa IV</i>, for the next <i=1>24 hours.</i>"
   },
   {
    "id": 3980,
-   "published": "2026-10-30T16:28:41Z",
+   "published": "2026-10-30T16:28:40Z",
    "type": 0,
    "message": "<i=3>SYSTEMS NOTIFICATION</i>\n\nSome Galactic Map users may have observed the apparent presence of enemy forces occupying dozens of planets. This issue was due to an unconcerning software glitch that has since been rectified. \n\nThis experience may have given rise to some uncomfortable feelings, such as concern, terror, or abject despair. Distressed users are advised to visualize relaxing images, such as:\n\n-a fluttering Super Earth flag\n-a filled-out ballot\n-the inevitable destruction of Freedom's enemies"
   }
@@ -11895,8 +11897,8 @@
   ],
   "electionEnd": "1972-10-18T11:00:00Z",
   "electionEndWarTime": 88254000,
-  "clientTimeMs": 1796191248422,
-  "currentWarTime": 88250550,
+  "clientTimeMs": 1796191546472,
+  "currentWarTime": 88250850,
   "tacticalActions": [
    {
     "id32": 4091660627,
@@ -11972,7 +11974,7 @@
    }
   ],
   "flags": 1,
-  "donationUpdatedAtMs": 1796191248422,
+  "donationUpdatedAtMs": 1796191546472,
   "donationSource": "official"
  },
  "active_campaign": {
@@ -12104,7 +12106,7 @@
   "banner_image_path": null,
   "banner_image_local": null,
   "source": "helldiverscompanion.com live API · episodes",
-  "computed_at": "2026-12-02T06:01:15Z"
+  "computed_at": "2026-12-02T06:05:49Z"
  },
  "news": [
   {
@@ -12291,10 +12293,10 @@
  },
  "ownership_history": {
   "startedAt": "2026-10-11T09:11:02+08:00",
-  "updatedAt": "2026-12-02T14:01:14+08:00",
+  "updatedAt": "2026-12-02T14:05:49+08:00",
   "events": [],
   "lastSnapshot": {
-   "fetchedAt": "2026-12-02T14:01:14+08:00",
+   "fetchedAt": "2026-12-02T14:05:49+08:00",
    "owners": {
     "0": "Humans",
     "1": "Humans",
@@ -12572,18 +12574,18 @@
    }
   },
   "defenseStartedAt": "2026-10-15T01:58:55+08:00",
-  "defenseUpdatedAt": "2026-12-02T14:01:14+08:00",
+  "defenseUpdatedAt": "2026-12-02T14:05:49+08:00",
   "defenseEvents": [],
   "defenseSnapshot": {
-   "fetchedAt": "2026-12-02T14:01:14+08:00",
-   "warTime": 88250550,
+   "fetchedAt": "2026-12-02T14:05:49+08:00",
+   "warTime": 88250850,
    "events": [
     {
      "id": 5763,
      "planetIndex": 156,
      "eventType": 1,
      "race": 3,
-     "health": 1588896,
+     "health": 1588474,
      "maxHealth": 1750000,
      "startTime": 88089740,
      "expireTime": 88262540,
