@@ -43,6 +43,8 @@ CDN = os.environ.get("HD2_CDN_BASE", "https://cdn.helldiverscompanion.com/live")
 MIN_PLAYERS = int(os.environ.get("HD2_RECENT_MIN_PLAYERS", "20"))
 TIMEOUT = float(os.environ.get("HD2_RECENT_TIMEOUT", "40"))
 WINDOW_HOURS = 1  # 与 update-hd2.ps1 / rate-source.js 一致的取窗口
+MAX_FRAME_AGE = timedelta(hours=3)
+MAX_CLOCK_SKEW = timedelta(minutes=5)
 
 # 仓库根：CI 里就是仓库根；本地/别处跑可以用 HD2_SITE_ROOT 指到站点目录
 ROOT = Path(os.environ.get("HD2_SITE_ROOT") or Path(__file__).resolve().parents[1])
@@ -82,13 +84,14 @@ def last_stamp(frames_raw: bytes | None) -> str | None:
     if frames_raw is None:
         return None
     try:
-        frames = json.loads(frames_raw.decode("utf-8")).get("data") or []
+        document = json.loads(frames_raw.decode("utf-8"))
+        frames = document.get("data") if isinstance(document, dict) else None
     except (ValueError, UnicodeDecodeError):
         return None
-    for f in reversed(frames):
-        if f.get("timestampUtc"):
-            return f["timestampUtc"]
-    return None
+    if not isinstance(frames, list) or not frames or not isinstance(frames[-1], dict):
+        return None
+    stamp = frames[-1].get("timestampUtc")
+    return stamp if isinstance(stamp, str) else None
 
 
 def read_bytes(path: Path) -> bytes | None:
@@ -96,6 +99,25 @@ def read_bytes(path: Path) -> bytes | None:
         return path.read_bytes()
     except OSError:
         return None
+
+
+def frame_time(raw: bytes | None) -> datetime | None:
+    stamp = last_stamp(raw)
+    try:
+        observed = datetime.fromisoformat((stamp or "").replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    return observed if observed.tzinfo is not None else None
+
+
+def check_frames(raw: bytes, previous: bytes | None, now: datetime) -> datetime:
+    observed = frame_time(raw)
+    if observed is None or not now - MAX_FRAME_AGE <= observed <= now + MAX_CLOCK_SKEW:
+        raise ValueError("末帧时间缺失、过期或在未来")
+    prior = frame_time(previous)
+    if prior is not None and observed < prior <= now + MAX_CLOCK_SKEW:
+        raise ValueError("末帧早于已有缓存")
+    return observed
 
 
 def main() -> int:
@@ -123,8 +145,14 @@ def main() -> int:
         warn(f"探针取不到 CDN 最新帧（{e}），保留上一份缓存")
         return 0
 
-    new_stamp = last_stamp(probe_raw)
-    old_stamp = last_stamp(read_bytes(probe_path))
+    now = datetime.now(timezone.utc)
+    prior_probe = read_bytes(probe_path)
+    try:
+        new_stamp = check_frames(probe_raw, prior_probe, now)
+    except ValueError as e:
+        warn(f"探针帧不可用（{e}），保留上一份缓存")
+        return 0
+    old_stamp = frame_time(prior_probe)
     try:
         old_planets = json.loads((OUT / "index.json").read_text(encoding="utf-8")).get("planets") or []
         same_set = sorted(old_planets) == targets
@@ -141,25 +169,34 @@ def main() -> int:
     for url, name in ((f"{CDN}/planetRegions/recent.json", "planet_regions.json"),
                       (f"{CDN}/assignments/2days.json", "assignments.json")):
         try:
-            changed = save(OUT / name, fetch(url))
+            raw = fetch(url)
+            check_frames(raw, read_bytes(OUT / name), now)
+            changed = save(OUT / name, raw)
             log(f"{'已更新' if changed else '无变化'} {name}")
             ok += 1
-        except (urllib.error.URLError, OSError) as e:
+        except (urllib.error.URLError, OSError, ValueError) as e:
             warn(f"失败 {name} —— {e}")
             fail += 1
     if ok == 0:
-        warn("区域与 MO 两份全量都拉不到，本次不写 index.json")
-        return 0
+        warn("本次区域与 MO 全量都不可用，保留原文件并独立刷新星球帧")
 
     # ---- 2) 逐星球（只拉有人在线的；探针那颗直接复用）----
     p_ok = p_fail = 0
+    available = []
     for idx in targets:
+        path = OUT / f"planet_{idx}.json"
+        previous = read_bytes(path)
         try:
             raw = probe_raw if idx == probe_idx else fetch(f"{CDN}/planets/{idx}/recent.json")
-            if save(OUT / f"planet_{idx}.json", raw):
+            check_frames(raw, previous, now)
+            if save(path, raw):
                 p_ok += 1
-        except (urllib.error.URLError, OSError):
+            available.append(idx)
+        except (urllib.error.URLError, OSError, ValueError):
             p_fail += 1
+            prior = frame_time(previous)
+            if prior is not None and now - MAX_FRAME_AGE <= prior <= now + MAX_CLOCK_SKEW:
+                available.append(idx)
     log(f"逐星球：目标 {len(targets)} 颗，内容有更新 {p_ok}，失败 {p_fail}")
     if p_fail > max(3, len(targets) // 3):
         warn(f"逐星球失败 {p_fail}/{len(targets)}，本次缓存可能不完整")
@@ -182,10 +219,10 @@ def main() -> int:
         "source": "cdn.helldiverscompanion.com/live",
         "windowHours": WINDOW_HOURS,
         "minPlayers": MIN_PLAYERS,
-        "planets": targets,
+        "planets": available,
     }
     save(OUT / "index.json", (json.dumps(index, ensure_ascii=False, indent=2) + "\n").encode("utf-8"))
-    log(f"已写 index.json（{len(targets)} 颗星球带历史）")
+    log(f"已写 index.json（{len(available)} 颗星球带历史）")
     return 0
 
 

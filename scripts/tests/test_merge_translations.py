@@ -77,6 +77,29 @@ class MergeTranslationsTests(unittest.TestCase):
         out = self._run_merge(data, trans)
         self.assertNotIn("tasks", out["major_order"], "跨指令旧 tasks 不得合并到新指令")
 
+    def test_delayed_translation_cannot_replace_current_order_or_its_news(self):
+        current = {"id32": 222, "translated_brief": "current", "tasks": {"id32": 222, "items": []}}
+        old = {"id32": 111, "translated_brief": "old"}
+        active = {"id": "222", "briefing": "Current briefing"}
+        trans = {"mo_brief": {"id32": 111, "translated": "old"}, "tasks": TASKS, "items": [{"id": 17}]}
+        for prior, expected in [(current, "current"), (old, "")]:
+            with self.subTest(prior=prior):
+                out = self._run_merge({"assignments": active, "major_order": prior}, trans)
+                self.assertEqual(out["assignments"], active)
+                self.assertEqual(out["major_order"]["translated_brief"], expected)
+                self.assertEqual(out["news"], [{"id": 17}])
+        trans["mo_brief"] = {"id32": 222, "translated": "new"}
+        self.assertEqual(self._run_merge({"assignments": active}, trans)["major_order"]["translated_brief"], "new")
+        trans["mo_brief"] = {"original": "Current briefing", "translated": "legacy"}
+        legacy = self._run_merge({"assignments": active}, trans)["major_order"]
+        self.assertEqual(legacy["translated_brief"], "legacy")
+        self.assertNotIn("tasks", legacy)
+        current["tasks"]["id32"] = 111
+        trans["mo_brief"] = {"id32": 111, "translated": "old"}
+        recovered = self._run_merge({"assignments": active, "major_order": current}, trans)["major_order"]
+        self.assertEqual(recovered["translated_brief"], "current")
+        self.assertNotIn("tasks", recovered)
+
     def test_matching_prev_tasks_reused_when_new_tasks_stale(self):
         prev_tasks = {"id32": 42, "items": TASKS["items"]}
         data = {"major_order": {"id32": 42, "tasks": prev_tasks}, "news": []}

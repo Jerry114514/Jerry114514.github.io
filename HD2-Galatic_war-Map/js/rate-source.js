@@ -41,6 +41,7 @@ window.HD2Recent = (function () {
      3 小时 = 连丢 12 轮以上才算断更 → 整块实测关闭，各调用点自动退回推演
      （界面上显示「推演 · 无实测帧」，与缓存缺失时完全同一条路径）。 */
   const FRESH_MAX_H = 3;
+  const CLOCK_SKEW_MS = 5 * 60000;
 
   /* 满血顶格（2026-09-29）：血量贴在 maxHealth 上时，玩家输出只要没超过回血，
      血量就**一点都不会动** —— 这时 Δ=0 并不代表"净速率 0"，而是"净速率 ≤ 0"。
@@ -56,12 +57,14 @@ window.HD2Recent = (function () {
   /* 从一串带 timestampUtc 的帧里取「最近 windowH 小时」的首尾两帧。
      帧不够、或者跨度过短（<15 分钟）返回 null —— 宁可没有实测，也不要假实测。 */
   function spanOf(frames, windowH) {
+    const now = Date.now();
     const list = (frames || [])
       .map((f) => ({ t: toMs(f.timestampUtc), f }))
-      .filter((x) => x.t != null)
+      .filter((x) => x.t != null && x.t <= now)
       .sort((a, b) => a.t - b.t);
     if (list.length < 2) return null;
     const last = list[list.length - 1];
+    if (now - last.t > FRESH_MAX_H * 3600000) return null;
     const earliest = last.t - windowH * 3600000;
     let first = list[0];
     for (const x of list) {
@@ -111,7 +114,8 @@ window.HD2Recent = (function () {
     state.windowH = (idx && idx.windowHours) || 1;
     if (!idx) return false;
     const genMs = toMs(idx.generatedAt);
-    if (genMs != null && (Date.now() - genMs) > FRESH_MAX_H * 3600000) {
+    const age = Date.now() - genMs;
+    if (idx.generatedAt != null && (genMs == null || age > FRESH_MAX_H * 3600000 || age < -CLOCK_SKEW_MS)) {
       state.index = null;
       return false;
     }
