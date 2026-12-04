@@ -2,19 +2,39 @@
  "source": "arrowhead_official",
  "language": "zh-Hans",
  "war_id": 801,
- "retrieved_at": "2026-12-04T10:16:10Z",
- "war_time_seconds": 88438610,
+ "retrieved_at": "2026-12-04T19:18:11Z",
+ "war_time_seconds": 88471110,
  "source_urls": {
-  "news": "https://api.live.prod.thehelldiversgame.com/api/NewsFeed/801?fromTimestamp=87229010&maxEntries=100",
+  "news": "https://api.live.prod.thehelldiversgame.com/api/NewsFeed/801?fromTimestamp=87261510&maxEntries=100",
   "events": "https://api.live.prod.thehelldiversgame.com/api/WarSeason/801/Status",
   "assignments": "https://api.live.prod.thehelldiversgame.com/api/v2/Assignment/War/801"
  },
  "dispatches": [
   {
+   "id": 4011,
+   "type": 0,
+   "published_war_seconds": 88461870,
+   "published_at": "2026-12-04T16:44:11Z",
+   "raw_message": "最高指挥部做出了艰难但必要的决定，推迟解放被无票者占据的星球。\n\n在<i=1>天大将军一VII</i>和<i=1>艾列尔特III</i>的战斗之后，光能者继续非法利用植入物信号，引导无票者攻击SEAF队伍。移除植入物的手术只能在CMC进行，而且，除非前线的局势稳定下来，SEAF就无法撤离。\n\n为了维持SEAF的推进，绝地潜兵奉命<i=1>击杀112,500,000个无票者、10,000,000个肉瘤体</i>，以及<i=1>击退#amount4次光能者攻击</i>。",
+   "original": "High Command made the hard but necessary call to postpone the liberation of the Voteless-dominated planets. \n\nFollowing the battles of ALAMAK VII and ALAIRT III, the Illuminate continue to unlawfully exploit the implant signal to direct Voteless toward SEAF battalions. Implant removal can only be performed at the CMC, and SEAF cannot be withdrawn until the front is stabilized. \n\nTo sustain the SEAF advance, Helldivers are ordered to kill 112,500,000 Voteless and 10,000,000 Fleshmobs.",
+   "translated": "最高指挥部做出了艰难但必要的决定，推迟解放被无票者占据的星球。\n\n在天大将军一VII和艾列尔特III的战斗之后，光能者继续非法利用植入物信号，引导无票者攻击SEAF队伍。移除植入物的手术只能在CMC进行，而且，除非前线的局势稳定下来，SEAF就无法撤离。\n\n为了维持SEAF的推进，绝地潜兵奉命击杀112,500,000个无票者、10,000,000个肉瘤体，以及击退#amount4次光能者攻击。",
+   "official_zh": true
+  },
+  {
+   "id": 4010,
+   "type": 0,
+   "published_war_seconds": 88461135,
+   "published_at": "2026-12-04T16:31:56Z",
+   "raw_message": "<i=3>未完成重要指令</i>\n\n尽管绝地潜兵和SEAF英勇奋战，<i=1>天大将军一VII</i>和<i=1>艾列尔特III</i>仍被无票者控制。即便如此，驻扎在这些星球上的SEAF已无法回想起战场上的忧虑，因此士气依然高涨。\n\n然而，我们发现激活的植入物会发射一种信号，无票者将其当作“心灵索敌信标”使用。现在，光能者用该信号对付我们，引导无票者攻击SEAF队伍。",
+   "original": "MAJOR ORDER FAILED \n\nDespite the valiant efforts of the Helldivers and SEAF, ALAMAK VII and ALAIRT III remain under Voteless control. Even so, SEAF present on the planets could not recall their concerns from the field, and so morale remains exceptional. \n\nHowever, it was discovered that the active implants emit a signal the Voteless use as a “telepathic homing beacon.” Now the Illuminate have turned the signal against us and are directing Voteless toward the SEAF battalions.",
+   "translated": "未完成重要指令\n\n尽管绝地潜兵和SEAF英勇奋战，天大将军一VII和艾列尔特III仍被无票者控制。即便如此，驻扎在这些星球上的SEAF已无法回想起战场上的忧虑，因此士气依然高涨。\n\n然而，我们发现激活的植入物会发射一种信号，无票者将其当作“心灵索敌信标”使用。现在，光能者用该信号对付我们，引导无票者攻击SEAF队伍。",
+   "official_zh": true
+  },
+  {
    "id": 4009,
    "type": 0,
    "published_war_seconds": 88115490,
-   "published_at": "2026-11-30T16:30:50Z",
+   "published_at": "2026-11-30T16:31:11Z",
    "raw_message": "<i=3>新重要指令</i>\n\n绝地潜兵奉命支援SEAF，同时还要从无票者手中<i=1>解放天大将军一VII和艾列尔特III</i>。然而，早期报告指出，无票者正在迅速涌向SEAF的关键战术据点。",
    "original": "NEW MAJOR ORDER \n\nHelldivers are ordered to liberate ALAMAK VII and ALAIRT III from the Voteless while supporting SEAF. However, early reports suggest the Voteless are quickly swarming key SEAF tactical points.",
    "translated": "新重要指令\n\n绝地潜兵奉命支援SEAF，同时还要从无票者手中解放天大将军一VII和艾列尔特III。然而，早期报告指出，无票者正在迅速涌向SEAF的关键战术据点。",
@@ -24,7 +44,7 @@
    "id": 4008,
    "type": 0,
    "published_war_seconds": 88113799,
-   "published_at": "2026-11-30T16:02:39Z",
+   "published_at": "2026-11-30T16:03:00Z",
    "raw_message": "<i=3>未完成重要指令</i>\n\n尽管绝地潜兵英勇奋战，光能者还是击溃了SEAF人员的心智健康，而且占领了关键星球。SEAF的损失，会影响对<i=1>天大将军一VII</i>和<i=1>艾列尔特III</i>发起最后攻势的总计可用兵力。",
    "original": "MAJOR ORDER FAILED\n\nDespite courageous efforts from Helldivers, the Illuminate undermined the mental wellness of SEAF personnel and held on to key planets. SEAF losses will impact the total forces available for the final push on ALAMAK VII and ALAIRT III.",
    "translated": "未完成重要指令\n\n尽管绝地潜兵英勇奋战，光能者还是击溃了SEAF人员的心智健康，而且占领了关键星球。SEAF的损失，会影响对天大将军一VII和艾列尔特III发起最后攻势的总计可用兵力。",
@@ -34,7 +54,7 @@
    "id": 4007,
    "type": 0,
    "published_war_seconds": 87778840,
-   "published_at": "2026-11-26T19:00:00Z",
+   "published_at": "2026-11-26T19:00:21Z",
    "raw_message": "<i=3>战略预警</i>\n\n全体绝地潜兵在做战略决策时都应该考虑以下建议：\n\n敌人从起源星球向我们的领地发起进攻。解放起源星球将立即终止敌人的攻势。\n\n在当前情况下，解放<i=1>赫尔松次星</i>就能终止当前Illuminate向<i=1>泽亚鲁戈西亚</i>发起的进攻。",
    "original": "STRATEGIC ADVISORY\n\nAll Helldivers should factor the following advisory into their strategic decision-making:\n\nEnemy forces stage their attacks on our planets from an originating planet. Liberating the originating planet will end the enemy attack immediately.\n\nIn the current operational context, liberating HERTHON SECUNDUS would end the current Illuminate attack on ZEA RUGOSIA.",
    "translated": "战略预警\n\n全体绝地潜兵在做战略决策时都应该考虑以下建议：\n\n敌人从起源星球向我们的领地发起进攻。解放起源星球将立即终止敌人的攻势。\n\n在当前情况下，解放赫尔松次星就能终止当前Illuminate向泽亚鲁戈西亚发起的进攻。",
@@ -44,7 +64,7 @@
    "id": 4006,
    "type": 0,
    "published_war_seconds": 87768156,
-   "published_at": "2026-11-26T16:01:56Z",
+   "published_at": "2026-11-26T16:02:17Z",
    "raw_message": "<i=3>新重要指令</i>\n\n首批SEAF人员已前往新建成的CMC报到，准备进行健康休假，还要接受强制神经植入手术。在SEAF接受医疗程序，以及度过法定强制的最短恢复期时，绝地潜兵必须<i=1>守住泽亚鲁戈西亚和CMC</i>。绝地潜兵奉命<i=1>解放赫尔松次星和角宿二湾</i>，为<i=1>天大将军一VII</i>及<i=1>艾列尔特III</i>的行星战役做准备。",
    "original": "NEW MAJOR ORDER \n\nThe first SEAF personnel have reported to the newly completed CMC for their wellness leave and mandatory neural implant surgery. Helldivers must defend ZEA RUGOSIA and the CMC as SEAF undergo the medical procedure and legally mandated minimum recovery time. Helldivers are ordered to liberate HERTHON SECUNDUS and HEZE BAY to prepare for the planetary campaigns on ALAMAK VII and ALAIRT III.",
    "translated": "新重要指令\n\n首批SEAF人员已前往新建成的CMC报到，准备进行健康休假，还要接受强制神经植入手术。在SEAF接受医疗程序，以及度过法定强制的最短恢复期时，绝地潜兵必须守住泽亚鲁戈西亚和CMC。绝地潜兵奉命解放赫尔松次星和角宿二湾，为天大将军一VII及艾列尔特III的行星战役做准备。",
@@ -54,7 +74,7 @@
    "id": 4005,
    "type": 0,
    "published_war_seconds": 87712626,
-   "published_at": "2026-11-26T00:36:26Z",
+   "published_at": "2026-11-26T00:36:47Z",
    "raw_message": "<i=3>重要指令已完成</i>\n\n绝地潜兵表现出了民主热情和堪称典范的服从，消灭了指定目标。从阵亡敌人身上提取的材料都会投入生产。节省下的一部分成本会转化为免费的<i=1>轨道凝固汽油弹火力网</i>，发放给绝地潜兵，在接下来的48小时内可用。",
    "original": "MAJOR ORDER WON \n\nThe Helldivers eliminated the specified targets with Democratic zeal and exemplary obedience. The materials extracted from the fallen enemies will be prepared for production. A portion of the cost savings will be forwarded to the Helldivers in the form of a free Orbital Napalm Barrage, available for the next 48 hours.",
    "translated": "重要指令已完成\n\n绝地潜兵表现出了民主热情和堪称典范的服从，消灭了指定目标。从阵亡敌人身上提取的材料都会投入生产。节省下的一部分成本会转化为免费的轨道凝固汽油弹火力网，发放给绝地潜兵，在接下来的48小时内可用。",
@@ -64,7 +84,7 @@
    "id": 4004,
    "type": 0,
    "published_war_seconds": 87356143,
-   "published_at": "2026-11-21T21:35:03Z",
+   "published_at": "2026-11-21T21:35:24Z",
    "raw_message": "<i=3>新重要指令</i>\n\n无票者持续激增，需要将大量SEAF送往行星地表，因此，神经植入物的生产需求飙升。为了降低该项目的经济影响，绝地潜兵奉命<i=1>消灭135,000,000名新兵、2,000,000座移动工厂、250,000,000只终结族以及25,000,000只胆汁喷涌虫</i>。",
    "original": "NEW MAJOR ORDER \n\nThe continuing Voteless surges require vastly more SEAF to be sent planetside, increasing demand for the production of the neural implants. To lower the project's economic impact, Helldivers are ordered to eliminate 135,000,000 Troopers, 2,000,000 Factory Striders, 250,000,000 of Terminids and 25,000,000 Bile Spewers.",
    "translated": "新重要指令\n\n无票者持续激增，需要将大量SEAF送往行星地表，因此，神经植入物的生产需求飙升。为了降低该项目的经济影响，绝地潜兵奉命消灭135,000,000名新兵、2,000,000座移动工厂、250,000,000只终结族以及25,000,000只胆汁喷涌虫。",
@@ -74,7 +94,7 @@
    "id": 4003,
    "type": 0,
    "published_war_seconds": 87334943,
-   "published_at": "2026-11-21T15:41:43Z",
+   "published_at": "2026-11-21T15:42:04Z",
    "raw_message": "<i=3>SYSTEM OUTAGE UPDATE</i>\nSome Helldivers may have noticed a recent service error in the Major Order Communication Display. The issue has since been resolved (details below).\n<i=3>[SYSTEM ERROR REPORT #8.03.529]</i>\n<i=1>Cause:</i> Stray bullet hit central data relay.\n<i=1>Discussion:</i> Truth Enforcer in-field execution had dissident facing the wrong wall.\n<i=1>Resolution:</i> Electronics replaced. Family of dissident fined for damages. \n<i=3>[END REPORT]<i=3>",
    "original": "SYSTEM OUTAGE UPDATE\nSome Helldivers may have noticed a recent service error in the Major Order Communication Display. The issue has since been resolved (details below).\n[SYSTEM ERROR REPORT #8.03.529]\nCause: Stray bullet hit central data relay.\nDiscussion: Truth Enforcer in-field execution had dissident facing the wrong wall.\nResolution: Electronics replaced. Family of dissident fined for damages. \n[END REPORT]",
    "translated": "SYSTEM OUTAGE UPDATE\nSome Helldivers may have noticed a recent service error in the Major Order Communication Display. The issue has since been resolved (details below).\n[SYSTEM ERROR REPORT #8.03.529]\nCause: Stray bullet hit central data relay.\nDiscussion: Truth Enforcer in-field execution had dissident facing the wrong wall.\nResolution: Electronics replaced. Family of dissident fined for damages. \n[END REPORT]",
@@ -84,7 +104,7 @@
    "id": 4002,
    "type": 0,
    "published_war_seconds": 87326725,
-   "published_at": "2026-11-21T13:24:45Z",
+   "published_at": "2026-11-21T13:25:06Z",
    "raw_message": "<i=3>重要指令已完成</i>\n\n两项指令均已成功，因此，CMC的建设会按计划顺利开始。心智健康倡议的早期报告显示出了积极的前景，SEAF人员特别赞赏了光能者实弹射击场等治疗活动。神经植入物在原型阶段的测试结果良好，将会立即进入全面生产。",
    "original": "MAJOR ORDER WON \n\nBoth orders were successful and as a result, construction of the CMC began on schedule and without issue. Early reports from the mental health initiatives show promise, with SEAF personnel especially appreciating therapeutic activities such as the Illuminate live-fire range. The neural implant tested well at the prototype phase and will move to full production immediately.",
    "translated": "重要指令已完成\n\n两项指令均已成功，因此，CMC的建设会按计划顺利开始。心智健康倡议的早期报告显示出了积极的前景，SEAF人员特别赞赏了光能者实弹射击场等治疗活动。神经植入物在原型阶段的测试结果良好，将会立即进入全面生产。",
@@ -93,45 +113,73 @@
  ],
  "assignments": [
   {
-   "id32": 2446177962,
+   "id32": 2062577508,
    "title": "重要指令",
-   "original": "Liberate the two targeted Voteless-held planets alongside SEAF troops.",
-   "translated": "与SEAF部队并肩作战，解放被无票者占领的两个目标星球。",
-   "raw_message": "与SEAF部队并肩作战，解放被无票者占领的两个目标星球。",
+   "original": "Kill Voteless, Fleshmobs and Crushers and repel Illuminate attacks to sustain the SEAF advance.",
+   "translated": "击杀无票者、肉瘤体和粉碎者，击退光能者的攻击，维持SEAF的推进。",
+   "raw_message": "击杀无票者、肉瘤体和粉碎者，击退光能者的攻击，维持SEAF的推进。",
    "official_zh": true,
    "tasks": [
     {
-     "type": 11,
+     "type": 3,
      "values": [
-      1,
-      1,
-      138
+      4,
+      0,
+      112500000,
+      4211847317,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
      ],
      "valueTypes": [
+      1,
+      2,
       3,
+      4,
+      6,
+      5,
+      8,
+      9,
       11,
       12
      ]
     },
     {
-     "type": 11,
+     "type": 3,
      "values": [
-      1,
-      1,
-      139
+      4,
+      0,
+      10000000,
+      2880434041,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
      ],
      "valueTypes": [
+      1,
+      2,
       3,
+      4,
+      6,
+      5,
+      8,
+      9,
       11,
       12
      ]
     }
    ],
    "progress": [
-    0,
-    0
+    15619948,
+    358942
    ],
-   "expires_in": 22450
+   "expires_in": 249948
   }
  ],
  "global_events": [
@@ -148,14 +196,26 @@
    "mt": false
   },
   {
-   "event_id": 1501125,
-   "id32": 3570371038,
-   "title": "行星登陆",
-   "message": "由于光能者发起的破坏，SEAF遭受了损失，因此主导此次突击的部队规模有所减损。\n\n最终，SEAF在<i=1>天大将军一VII</i>和<i=1>艾列尔特III</i>发起了行星突击，当地的无票者数量急剧膨胀，所以绝地潜兵与SEAF不得不发动联合战术行动。首批配备神经植入物的SEAF队伍加入战斗之后，前线报告称，他们表现出了独特的战斗热情，弥补了其协调能力上的轻微障碍。然而，早期报告指出，无票者正在迅速涌向SEAF的关键战术据点。\n\n绝地潜兵奉命立即加入战斗，支援SEAF，<i=1>解放天大将军一VII和艾列尔特III</i>，让上述星球摆脱无票者的骇人掌控。",
-   "plain_text": "由于光能者发起的破坏，SEAF遭受了损失，因此主导此次突击的部队规模有所减损。\n\n最终，SEAF在天大将军一VII和艾列尔特III发起了行星突击，当地的无票者数量急剧膨胀，所以绝地潜兵与SEAF不得不发动联合战术行动。首批配备神经植入物的SEAF队伍加入战斗之后，前线报告称，他们表现出了独特的战斗热情，弥补了其协调能力上的轻微障碍。然而，早期报告指出，无票者正在迅速涌向SEAF的关键战术据点。\n\n绝地潜兵奉命立即加入战斗，支援SEAF，解放天大将军一VII和艾列尔特III，让上述星球摆脱无票者的骇人掌控。",
-   "message_id32": 3365021733,
-   "assignment_id32": 2446177962,
-   "expires_at_war_seconds": 88461060,
+   "event_id": 1501127,
+   "id32": 2666807664,
+   "title": "失败",
+   "message": "<i=3>未完成重要指令</i>\n\n尽管绝地潜兵和SEAF英勇奋战，<i=1>天大将军一VII</i>和<i=1>艾列尔特III</i>仍被无票者控制。即便如此，驻扎在这些星球上的SEAF已无法回想起战场上的忧虑，因此士气依然高涨。\n\n然而，我们发现激活的植入物会发射一种信号，无票者将其当作“心灵索敌信标”使用。现在，光能者用该信号对付我们，引导无票者攻击SEAF队伍。",
+   "plain_text": "未完成重要指令\n\n尽管绝地潜兵和SEAF英勇奋战，天大将军一VII和艾列尔特III仍被无票者控制。即便如此，驻扎在这些星球上的SEAF已无法回想起战场上的忧虑，因此士气依然高涨。\n\n然而，我们发现激活的植入物会发射一种信号，无票者将其当作“心灵索敌信标”使用。现在，光能者用该信号对付我们，引导无票者攻击SEAF队伍。",
+   "message_id32": 1988560388,
+   "assignment_id32": 0,
+   "expires_at_war_seconds": 88633916,
+   "text_source": "official_zh",
+   "mt": false
+  },
+  {
+   "event_id": 1501128,
+   "id32": 1358360646,
+   "title": "反馈信号",
+   "message": "最高指挥部做出了艰难但必要的决定，推迟解放被无票者占据的星球。\n\n在<i=1>天大将军一VII</i>和<i=1>艾列尔特III</i>的战斗之后，光能者继续非法利用植入物信号，引导无票者攻击SEAF队伍。移除植入物的手术只能在CMC进行，而且，除非前线的局势稳定下来，SEAF就无法撤离。\n\n为了维持SEAF的推进，绝地潜兵奉命<i=1>击杀112,500,000个无票者、10,000,000个肉瘤体</i>，以及<i=1>击退#amount4次光能者攻击</i>。",
+   "plain_text": "最高指挥部做出了艰难但必要的决定，推迟解放被无票者占据的星球。\n\n在天大将军一VII和艾列尔特III的战斗之后，光能者继续非法利用植入物信号，引导无票者攻击SEAF队伍。移除植入物的手术只能在CMC进行，而且，除非前线的局势稳定下来，SEAF就无法撤离。\n\n为了维持SEAF的推进，绝地潜兵奉命击杀112,500,000个无票者、10,000,000个肉瘤体，以及击退#amount4次光能者攻击。",
+   "message_id32": 1801864943,
+   "assignment_id32": 2062577508,
+   "expires_at_war_seconds": 88721058,
    "text_source": "official_zh",
    "mt": false
   }
@@ -216,16 +276,30 @@
    "type": 0,
    "tagIds": [],
    "message": "<i=3>NEW MAJOR ORDER</i> \n\nHelldivers are ordered to <i=1>liberate ALAMAK VII and ALAIRT III</i> from the Voteless while supporting SEAF. However, early reports suggest the Voteless are quickly swarming key SEAF tactical points."
+  },
+  {
+   "id": 4010,
+   "published": 88461135,
+   "type": 0,
+   "tagIds": [],
+   "message": "<i=3>MAJOR ORDER FAILED</i> \n\nDespite the valiant efforts of the Helldivers and SEAF, <i=1>ALAMAK VII</i> and <i=1>ALAIRT III</i> remain under Voteless control. Even so, SEAF present on the planets could not recall their concerns from the field, and so morale remains exceptional. \n\nHowever, it was discovered that the active implants emit a signal the Voteless use as a “telepathic homing beacon.” Now the Illuminate have turned the signal against us and are directing Voteless toward the SEAF battalions. "
+  },
+  {
+   "id": 4011,
+   "published": 88461870,
+   "type": 0,
+   "tagIds": [],
+   "message": "High Command made the hard but necessary call to postpone the liberation of the Voteless-dominated planets. \n\nFollowing the battles of <i=1>ALAMAK VII</i> and <i=1>ALAIRT III</i>, the Illuminate continue to unlawfully exploit the implant signal to direct Voteless toward SEAF battalions. Implant removal can only be performed at the CMC, and SEAF cannot be withdrawn until the front is stabilized. \n\nTo sustain the SEAF advance, Helldivers are ordered to <i=1>kill 112,500,000 Voteless and 10,000,000 Fleshmobs</i>."
   }
  ],
  "order_overview_source_status": "not_yet_located",
  "source_status": {
   "source": "arrowhead_official",
   "language": "zh-Hans",
-  "source_version": "2026-12-04T10:16:10Z",
+  "source_version": "2026-12-04T19:18:11Z",
   "war_id": 801,
-  "war_time_seconds": 88438610,
-  "last_success_at": "2026-12-04T10:16:10Z",
+  "war_time_seconds": 88471110,
+  "last_success_at": "2026-12-04T19:18:11Z",
   "stale": false
  }
 }
