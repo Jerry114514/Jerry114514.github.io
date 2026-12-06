@@ -148,36 +148,12 @@
   "dispatch_id": 3971,
   "planet_en": null,
   "published": null,
-  "computed_at": "2026-12-06T08:11:46Z",
+  "computed_at": "2026-12-06T17:05:27Z",
   "planet_index": null
  },
  "text_source": "arrowhead_official",
  "mo_state": "active",
  "global_events": [
-  {
-   "event_id": 1501123,
-   "id32": 1125295210,
-   "title": "",
-   "message": "",
-   "plain_text": "",
-   "message_id32": 0,
-   "assignment_id32": 0,
-   "expires_at_war_seconds": 88610542,
-   "text_source": "official_untranslated",
-   "mt": false
-  },
-  {
-   "event_id": 1501127,
-   "id32": 2666807664,
-   "title": "失败",
-   "message": "<i=3>未完成重要指令</i>\n\n尽管绝地潜兵和SEAF英勇奋战，<i=1>天大将军一VII</i>和<i=1>艾列尔特III</i>仍被无票者控制。即便如此，驻扎在这些星球上的SEAF已无法回想起战场上的忧虑，因此士气依然高涨。\n\n然而，我们发现激活的植入物会发射一种信号，无票者将其当作“心灵索敌信标”使用。现在，光能者用该信号对付我们，引导无票者攻击SEAF队伍。",
-   "plain_text": "未完成重要指令\n\n尽管绝地潜兵和SEAF英勇奋战，天大将军一VII和艾列尔特III仍被无票者控制。即便如此，驻扎在这些星球上的SEAF已无法回想起战场上的忧虑，因此士气依然高涨。\n\n然而，我们发现激活的植入物会发射一种信号，无票者将其当作“心灵索敌信标”使用。现在，光能者用该信号对付我们，引导无票者攻击SEAF队伍。",
-   "message_id32": 1988560388,
-   "assignment_id32": 0,
-   "expires_at_war_seconds": 88633916,
-   "text_source": "official_zh",
-   "mt": false
-  },
   {
    "event_id": 1501128,
    "id32": 1358360646,
@@ -194,17 +170,17 @@
  "source_status": {
   "source": "arrowhead_official",
   "language": "zh-Hans",
-  "source_version": "2026-12-06T08:11:46Z",
+  "source_version": "2026-12-06T17:05:27Z",
   "war_id": 801,
-  "war_time_seconds": 88603900,
-  "last_success_at": "2026-12-06T08:11:46Z",
+  "war_time_seconds": 88635920,
+  "last_success_at": "2026-12-06T17:05:27Z",
   "stale": false
  },
  "tasks": {
   "id32": 2062577508,
   "source": "arrowhead_official",
-  "source_version": "2026-12-06T08:11:46Z",
-  "retrieved_at": "2026-12-06T08:11:46Z",
+  "source_version": "2026-12-06T17:05:27Z",
+  "retrieved_at": "2026-12-06T17:05:27Z",
   "progress_semantics": "progress[i] 为该任务当前计数（2026-10-24 官方接口实测核对）",
   "items": [
    {
@@ -231,7 +207,7 @@
     "faction_id": 4,
     "faction_name": "光能者",
     "goal": 10000000,
-    "progress": 7456489,
+    "progress": 8768042,
     "requirement": {
      "type": "equipment",
      "id": 0,
