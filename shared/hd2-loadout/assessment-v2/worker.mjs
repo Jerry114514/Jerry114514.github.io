@@ -10,11 +10,18 @@ const send=(type,request_id,rest={})=>{
   }
   postMessage({type,request_id,model_hash:hash,...rest});
 };
-const fetchJSON=async url=>{const response=await fetch(url,{cache:'no-cache'});if(!response.ok)throw Error('FETCH_FAILED:'+url);return response.json();};
-async function init(request_id){
+async function fetchJSON(url, priority) {
+  const response = await fetch(url, {cache:'no-cache', priority});
+  if (!response.ok) throw Error('FETCH_FAILED:' + url);
+  return response.json();
+}
+async function init(request_id, priority){
   const token=++generation;active=null;model=null;catalog=null;hash=null;
   try{
-    const [c,m]=await Promise.all([fetchJSON(new URL('../data/catalog.json',import.meta.url)),fetchJSON(new URL('./equipment.json',import.meta.url))]);
+    const [c,m]=await Promise.all([
+      fetchJSON(new URL('../data/catalog.json',import.meta.url), priority),
+      fetchJSON(new URL('./equipment.json',import.meta.url), priority)
+    ]);
     if(token!==generation)return;
     if(!Array.isArray(c.equipment)||!m.scenario||!m.references||!Array.isArray(m.equipment)||
       c.equipment.some(r=>!m.equipment.some(e=>e.equipment_id===r.id)))throw Error('ASSESSMENT_MODEL_INCOMPLETE');
@@ -42,7 +49,7 @@ function run(token){
 }
 self.onmessage=({data:message})=>{
   const {type,request_id}=message;
-  if(type==='init'){blackBox=message.black_box===true;init(request_id);return;}
+  if(type==='init'){blackBox=message.black_box===true;init(request_id,message.priority==='low'?'low':'auto');return;}
   if(type==='cancel'){
     if(active?.id===request_id){generation++;active=null;send('result',request_id,{value:{status:'CANCELLED'}});}return;
   }

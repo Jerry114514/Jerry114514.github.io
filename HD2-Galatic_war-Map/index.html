@@ -24,8 +24,21 @@
   <meta name="twitter:image" content="https://jerry114514.github.io/assets/og-cover-1200x630.jpg">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "绝地潜兵2 中文实时战况数据面板 - 真理部", "description": "绝地潜兵2（Helldivers 2）中文实时战况面板：重要指令、进行中的战役与奖励、可攻打星球与解放度、星区目录、最新资讯；数据每 15 分钟自动更新。", "url": "https://jerry114514.github.io/HD2-Galatic_war-Map/", "inLanguage": "zh-CN", "isPartOf": {"@type": "WebSite", "name": "绝地潜兵2 · 真理部", "url": "https://jerry114514.github.io/"}}</script>
   <meta name="theme-color" content="#0A0A0A" />
-    <link rel="stylesheet" href="./css/tokens.css?v=20261109a">
-  <link rel="stylesheet" href="./css/home.css?v=20261105a">
+  <script>
+    // 尽早发出首个快照请求，与样式和页面脚本同时下载；刷新时沿用同一取数口径。
+    const SNAPSHOT_INTERVAL_MS = 300_000;
+    async function fetchWarSnapshot() {
+      const bucket = Math.floor(Date.now() / SNAPSHOT_INTERVAL_MS);
+      const response = await fetch("./data.json?t=" + bucket, { cache: "no-store", priority: "high" });
+      if (!response.ok) throw new Error("战况快照 HTTP " + response.status);
+      return response.json();
+    }
+    let initialSnapshot = fetchWarSnapshot();
+    initialSnapshot.catch(() => {}); // 页面尚在解析时也可能失败，refresh 会显示这次错误。
+  </script>
+  <link rel="stylesheet" href="./css/tokens.css?v=20261109a">
+  <link rel="stylesheet" href="./css/home.css?v=20261207b">
+  <link id="home-fonts" rel="stylesheet" href="./css/home-fonts.css" media="print">
   <link rel="stylesheet" href="./css/boot-splash.css?v=20261027b">
   <!-- HUD 皮肤层：必须最后加载（同特异度即可覆盖 home.css 的历史写法） -->
   <link rel="stylesheet" href="./css/hud-skin.css?v=20261031a">
@@ -63,7 +76,7 @@
   </script>
   <link rel="stylesheet" href="./css/forecast.css?v=20261013b">
   <link rel="stylesheet" href="./css/ownership-changes.css?v=20261014a">
-  <link rel="stylesheet" href="../shared/hd2-loadout/styles.css?v=20261029a">
+  <link id="home-loadout-module" rel="modulepreload" fetchpriority="low" href="../shared/hd2-loadout/ui/mount.mjs?v=20261207">
 </head>
 <body>
 
@@ -77,7 +90,7 @@
         <span class="brand-title">真理部</span>
       </div>
       <div class="topnav-meta">
-        <span id="last-update">尚未更新</span>
+        <span id="last-update"><!--home:time-->尚未更新<!--/home:time--></span>
       </div>
       <a class="nav-cta" href="https://github.com/Jerry114514/HD2-Bot-Release" target="_blank" rel="noopener">
         🚀 部署到QQ群
@@ -87,7 +100,7 @@
 
   <!-- 玩家数量独立行（不参与轮播） -->
   <div class="player-line" id="player-line">
-    <span class="player-line-text">当前有 <span id="player-count">—</span> <span id="pulse" class="pulse-dot"></span> 位绝地潜兵在为管理式民主奋战</span>
+    <span class="player-line-text">快照中有 <span id="player-count"><!--home:players-->—<!--/home:players--></span> <span id="pulse" class="pulse-dot"></span> 位绝地潜兵在为管理式民主奋战</span>
   </div>
 
   <!-- ============================================================
@@ -135,7 +148,7 @@
         </div>
       </div>
       <div id="mo-content" class="card">
-        <div class="loading">正在解码超级地球最高指挥部下达的作战命令…</div>
+        <!--home:order--><div class="loading">正在解码超级地球最高指挥部下达的作战命令…</div><!--/home:order-->
       </div>
     </section>
 
@@ -218,7 +231,31 @@
         <h2 class="block-title">战术搭配器</h2>
         <span class="block-meta" id="stratagem-meta"></span>
       </div>
-      <div data-hd2-loadout data-evaluator="assessment" data-presentation="black-box"><p>正在加载七格搭配器…</p></div>
+      <div data-hd2-loadout data-evaluator="assessment" data-presentation="black-box" data-load-priority="low">
+        <p><span>正在加载配装器…</span> <a href="../HD2_Wiki/loadout.html">打开独立战术搭配器</a></p>
+      </div>
+      <script>
+      (() => {
+        const root = document.querySelector("[data-hd2-loadout]");
+        const fallback = root.firstElementChild;
+        const unavailable = () => {
+          fallback.querySelector("span").textContent = "配装器暂时无法加载。";
+          root.replaceChildren(fallback);
+        };
+        // 模块已在 head 预取。样式在后台下载，就绪后才显示控件，战况启动独立进行。
+        const style = document.createElement("link");
+        style.rel = "stylesheet";
+        style.media = "print";
+        style.fetchPriority = "low";
+        style.href = "../shared/hd2-loadout/styles.css?v=20261029a";
+        style.onload = () => {
+          style.media = "all";
+          import(document.getElementById("home-loadout-module").href).catch(unavailable);
+        };
+        style.onerror = unavailable;
+        document.head.append(style);
+      })();
+      </script>
     </section>
 
 <!-- ============================================================
@@ -375,8 +412,8 @@
   <script src="./js/forecast.js?v=20261013b"></script>
   <script src="./js/regions.js"></script>
   <script src="./js/ownership-changes.js?v=20261014a"></script>
-  <script src="./js/data-source.js"></script>
-  <script src="./js/rate-source.js"></script>
+  <script src="./js/data-source.js?v=20261207a"></script>
+  <script src="./js/rate-source.js?v=20261207b"></script>
   <script src="./js/boot-splash.js?v=20261027b"></script>
   <script src="./js/tactical.js"></script>
   <script src="./js/dss-donations.js?v=20261014b"></script>
@@ -384,6 +421,7 @@
   <script src="./js/rich-text.js?v=20261109a"></script>
   <script src="./js/mo-announce.js?v=20261109a"></script>
   <script src="./js/planet-card-effects.js?v=20261021b"></script>
+  <!--home:app-->
   <script>
   "use strict";
 
@@ -391,14 +429,7 @@
      配置
      ============================================================== */
   const CONFIG = {
-    DATA_URL: "./data.json",          // Actions 定时生成的本地数据
-    // CDN 缓存绕过：GitHub Pages CDN 会缓存 data.json 约 10 分钟，加 5 分钟粒度时间戳参数
-    // 缓存桶仍以 5 分钟轮换，避免主数据每 15 分钟发布后客户端长时间命中旧 CDN 文件。
-    dataUrlBust: () => {
-      const m = Math.floor(Date.now() / 300_000);  // 每 5 分钟一个值
-      return `./data.json?t=${m}`;
-    },
-    REFRESH_MS: 300_000,            // 5 分钟刷新；主数据由 CI 每 15 分钟生成
+    REFRESH_MS: SNAPSHOT_INTERVAL_MS, // 5 分钟刷新；主数据由 CI 每 15 分钟生成
     STALE_AFTER_MS: 2_700_000,      // 45 分钟无数据视为失联，容错两次延迟或失败运行
     NEWS_COUNT: 20,                 // 资讯列表显示条数
     SECTORS_PER_GROUP: "auto",      // 按 sector 自动分组
@@ -600,16 +631,24 @@ let PC_REGIONS = {}, PC_REGIONS_ZH = {};
      数据获取层
      ============================================================== */
   // 读取本地 data.json（GitHub Actions 生成：官方 API -> companion -> helldivers2.dev 三级回退）
-  async function fetchAll() {
-    const data = await HD2Source.json(CONFIG.dataUrlBust());
-    // Seed supplies the recorded history until the first post-deployment collection.
-    const ownershipHistory = data.ownership_history || await HD2Source.jsonSoft("./data/history/ownership_seed.json");
-
-    // 星译表：尝试拉取 bot 仓库的 tables/starmap.json，失败时静默降级
-    let starMap = null;
-    try {
-      starMap = await HD2Source.jsonSoft(CONFIG.STAR_MAP_URL);
-    } catch (_) { /* ignore */ }
+  async function fetchAll(data) {
+    // 静态表按 Pages 的缓存期限复用。官方译文和实测清单每轮重新检查。
+    const table = url => HD2Source.jsonSoft(url, "default");
+    const [starMap, regions, regionsZh, variables, officialTexts, effectMap,
+      effectDetailMap, waypoints, ownershipHistory, recentOk] = await Promise.all([
+      table(CONFIG.STAR_MAP_URL),
+      table("./tables/planet_regions.json?v=20261007b"),
+      table("./tables/planet_regions_zh.json?v=20261007b"),
+      table(CONFIG.VARIABLES_URL),
+      HD2Source.jsonSoft(CONFIG.OFFICIAL_TEXTS_URL),
+      table(CONFIG.EFFECT_URL),
+      table(CONFIG.EFFECT_DETAIL_URL),
+      table(CONFIG.WAYPOINTS_URL),
+      data.ownership_history || table("./data/history/ownership_seed.json"),
+      window.HD2Recent?.load({ base: "./data/recent", cacheByGeneration: true }).catch(() => false) ?? false,
+    ]);
+    PC_REGIONS = regions?.planets || {};
+    PC_REGIONS_ZH = regionsZh?.planets || {};
 
     // 从 starmap.json 建「星球 -> 星区（中英）」索引 —— 唯一权威源（原因见 planetSectorCn 上方注释）。
     // 同时按 ID 建一份：data.json 的星球名偶发为 PLANET_xx 形态时仍能命中。
@@ -623,15 +662,6 @@ let PC_REGIONS = {}, PC_REGIONS_ZH = {};
         if (v.ID != null) SEC_BY_IDX[v.ID] = info;
       }
     } catch (_) { /* ignore */ }
-
-    // 星球下属区域（城市/超大型工厂）：静态名字/类型（wiki 数据模块）+ 中文名覆盖，
-    // 与星图共用同一份 tables/*.json；缺失时整块不渲染（不致命）。
-    // ⚠ 带 ?v= 版本号（与星图同规矩）：JSON 改动后必须升版本，否则 Pages CDN 会继续发旧表。
-    //   （jsonSoft 只发 no-store，不给中间缓存兜底；2026-09-25 官方译名那次就是靠它生效的。）
-    try { PC_REGIONS = ((await HD2Source.jsonSoft("./tables/planet_regions.json?v=20261007b")) || {}).planets || {}; }
-    catch (_) { PC_REGIONS = {}; }
-    try { PC_REGIONS_ZH = ((await HD2Source.jsonSoft("./tables/planet_regions_zh.json?v=20261007b")) || {}).planets || {}; }
-    catch (_) { PC_REGIONS_ZH = {}; }
 
     // 从 starmap 构建 星区英文 -> 中文 映射（覆盖内置 SECTOR_CN 的缺失/错误）
     if (starMap && Array.isArray(starMap.systems)) {
@@ -658,42 +688,6 @@ let PC_REGIONS = {}, PC_REGIONS_ZH = {};
       }
     }
 
-    // 行动变量对照表（DSS 效果描述等）
-    let variables = null;
-    try {
-      variables = await HD2Source.jsonSoft(CONFIG.VARIABLES_URL);
-    } catch (_) { /* ignore */ }
-    let officialTexts = {};
-    try {
-      officialTexts = (await HD2Source.jsonSoft(CONFIG.OFFICIAL_TEXTS_URL)) || {};
-    } catch (_) { /* ignore */ }
-
-    // 效果 ID -> 中文（星球行动变量）
-    let effectMap = {};
-    try {
-      const em = await HD2Source.jsonSoft(CONFIG.EFFECT_URL);
-      if (em) effectMap = em;
-    } catch (_) { /* ignore */ }
-    // 效果 ID -> 英文名+描述（词条详情）
-    let effectDetailMap = {};
-    // 补给线邻接（战术目标词条）
-    let waypoints = {};
-    try {
-      const ed = await HD2Source.jsonSoft(CONFIG.EFFECT_DETAIL_URL);
-      if (ed) effectDetailMap = ed;
-      const wpRaw = await HD2Source.jsonSoft(CONFIG.WAYPOINTS_URL);
-      if (wpRaw) waypoints = wpRaw;
-    } catch (_) { /* ignore */ }
-    // 实测历史（社区 CDN 的 15 分钟帧，由采集脚本落到 ./data/recent/ 后同源读取）：
-    // 速率四件套与 MO 外推都优先用它。拿不到（没有这份缓存 / CDN 挂了）返回 false，
-    // 各调用点会自动退回站内推演公式，不会变成 0。
-    let recentOk = false;
-    try {
-      recentOk = window.HD2Recent ? await HD2Recent.load({ base: "./data/recent" }) : false;
-    } catch (_) {
-      recentOk = false;
-    }
-
     return {
       war:        data.war || { __err: "no war data" },
       planets:    data.planets || { __err: "no planets data" },
@@ -701,7 +695,7 @@ let PC_REGIONS = {}, PC_REGIONS_ZH = {};
       assignments:data.assignments || { __err: "no assignments data" },
       assignments_all: Array.isArray(data.assignments_all) ? data.assignments_all : [],
       dispatches: data.dispatches || { __err: "no dispatches data" },
-      official_texts: officialTexts,
+      official_texts: officialTexts || {},
       dss:        data.dss || null,
       major_order: data.major_order || {},
       personal_order: data.personal_order || null,
@@ -710,8 +704,8 @@ let PC_REGIONS = {}, PC_REGIONS_ZH = {};
       active_campaign: data.active_campaign || null,   // 进行中的战役（fetch_site_data.py 抓 companion episodes）
       starMap,
       variables,
-      effectMap,
-      effectDetailMap,
+      effectMap: effectMap || {},
+      effectDetailMap: effectDetailMap || {},
       player_distribution: data.player_distribution || null,
       recon_stats: data.recon_stats || {},
       war_stats: data.war_stats || {},
@@ -1123,6 +1117,12 @@ let PC_REGIONS = {}, PC_REGIONS_ZH = {};
     return names;
   }
 
+  function orderBriefHtml(data) {
+    const a = data.assignments;
+    const brief = data.major_order?.translated_brief || a.briefing || a.description || "（无简报）";
+    return `<p class="mo-brief">${richText(brief)}</p>`;
+  }
+
   function renderMO(data) {
     const root = $("mo-content");
     const expireEl = $("mo-expire");
@@ -1139,9 +1139,7 @@ let PC_REGIONS = {}, PC_REGIONS_ZH = {};
       return;
     }
 
-    // 简报（优先中文翻译，降级原文）
     const mo = data.major_order || {};
-    const brief = mo.translated_brief || a.briefing || a.description || "（无简报）";
     const planetByIndex = (data.planets && !data.planets.__err)
       ? Object.fromEntries((data.planets || []).map(p => [p.index, p]))
       : {};
@@ -1281,7 +1279,7 @@ let PC_REGIONS = {}, PC_REGIONS_ZH = {};
       <div class="mo-targets">${planetsHtml}</div>`;
 
     root.innerHTML = `
-      <p class="mo-brief">${richText(brief)}</p>
+      ${orderBriefHtml(data)}
       <div class="mo-tasks">${tasksHtml}</div>
       ${planetsBlock}
       ${renderPersonalOrder(data)}
@@ -1696,21 +1694,22 @@ let PC_REGIONS = {}, PC_REGIONS_ZH = {};
     const avail = Math.max(240, Math.min(GRID_MAX_BAND, document.documentElement.clientWidth - GRID_GUTTER));
     const cols = Math.min(4, Math.max(1, Math.floor((avail + GRID_GAP) / (GRID_MIN_W + GRID_GAP))));
     const cardW = Math.max(1, Math.min(GRID_MAX_W, Math.floor((avail - (cols - 1) * GRID_GAP) / cols)));
-    grids.forEach(function (g) {
-      const n = g.querySelectorAll(":scope > .planet-card").length || 1;
-      g.style.setProperty("--cols", String(Math.max(1, Math.min(cols, n))));
+    const groups = Array.from(grids, g => {
+      const cards = Array.from(g.querySelectorAll(":scope > .planet-card"));
+      const columns = Math.max(1, Math.min(cols, cards.length));
+      g.style.setProperty("--cols", String(columns));
       g.style.setProperty("--card-w", cardW + "px");
       g.style.setProperty("--band-w", avail + "px");
+      cards.forEach(c => { c.style.minHeight = ""; });
+      return { g, cards, columns };
     });
     // 只按收起时的自然高度对齐同排卡片；展开统一折叠区只增高本卡（.planet-grid 是 align-items:start）。
+    // 先统一写完宽度和清除旧高度，再读布局。单列每行只有一张，直接用自然高度。
     const rows = [];
-    grids.forEach(function (g) {
-      const cards = Array.from(g.querySelectorAll(":scope > .planet-card"));
-      cards.forEach(c => { c.style.minHeight = ""; });
-      if (!g.offsetWidth) return;
-      const columns = Math.max(1, Math.min(cols, cards.length));
-      for (let i = 0; i < cards.length; i += columns) rows.push(cards.slice(i, i + columns));
-    });
+    for (const { g, cards, columns } of groups) {
+      if (columns === 1 || !g.offsetWidth) continue;
+      for (let i = 0; i + 1 < cards.length; i += columns) rows.push(cards.slice(i, i + columns));
+    }
     const heights = rows.map(row => Math.ceil(Math.max(...row.map(c => {
       // 只扣**统一折叠区**：城市列表与星球详情现在都在同一个 .pc-sec-body 里，
       // 分成两块分别扣会重复计算（子块高度已经包含在父块里，嵌套扣除会把高度扣穿）；
@@ -2256,17 +2255,20 @@ let PC_REGIONS = {}, PC_REGIONS_ZH = {};
       ...new Set([...Object.values(PC_FACTION_ICON), ...Object.values(PC_CAMPAIGN_ICON)]),
       "reinforce.svg",
     ];
-    try { PC_BIOME_INDEX = await (await fetch("./assets/biomes/index.json", { cache: "force-cache" })).json(); }
-    catch (_) { PC_BIOME_INDEX = {}; }
-    try { PC_BIOME_FALLBACK = await (await fetch("./tables/planet_biomes.json", { cache: "force-cache" })).json(); }
-    catch (_) { PC_BIOME_FALLBACK = {}; }
-    await Promise.all(files.map(async (f) => {
+    const icons = files.map(async (f) => {
       try {
         const dir = /reinforce|campaign/.test(f) ? "./assets/ui-icons/" : "./assets/faction-icons/";
         const t = await (await fetch(dir + f + "?v=" + PC_ICON_VER, { cache: "force-cache" })).text();
         PC_SVG[f] = t.replace(/<\?xml[^>]*\?>/i, "").replace(/<!DOCTYPE[^>]*>/i, "").trim();
       } catch (_) { PC_SVG[f] = null; }
-    }));
+    });
+    const [biomes, fallback] = await Promise.all([
+      HD2Source.jsonSoft("./assets/biomes/index.json", "default"),
+      HD2Source.jsonSoft("./tables/planet_biomes.json", "default"),
+      ...icons,
+    ]);
+    PC_BIOME_INDEX = biomes || {};
+    PC_BIOME_FALLBACK = fallback || {};
   }
   // 取内联 SVG 并注入 class —— 尺寸/着色全部由 CSS 控制，
   // 否则 SVG 会按自带 width/height（如 1024×1024）渲染，把卡片撑爆。
@@ -2896,10 +2898,15 @@ let PC_REGIONS = {}, PC_REGIONS_ZH = {};
     if (tacJump) {
       e.stopPropagation();
       const idx = tacJump.getAttribute("data-planet-index");
-      const card = document.querySelector(`.planet-card[data-planet-index="${idx}"]`);
+      let card = document.querySelector(`.planet-card[data-planet-index="${idx}"]`);
+      if (!card) {
+        const indexLink = $("sectors-content").querySelector(`a[data-index="${CSS.escape(idx)}"]`);
+        indexLink?.closest(".sector-group")?.querySelector("[data-toggle]").click();
+        card = document.querySelector(`.planet-card[data-planet-index="${idx}"]`);
+      }
       if (card) {
         const group = card.closest(".sector-group");
-        if (group) group.classList.add("open");
+        if (group && !group.classList.contains("open")) group.querySelector("[data-toggle]").click();
         card.scrollIntoView({ behavior: "smooth", block: "center" });
         card.classList.add("tac-highlight");
         setTimeout(() => card.classList.remove("tac-highlight"), 2500);
@@ -3071,7 +3078,10 @@ let PC_REGIONS = {}, PC_REGIONS_ZH = {};
       b.addEventListener("click", () => {
         SORT_MODE = b.getAttribute("data-sort");
         try { window.localStorage.setItem(SORT_KEY, SORT_MODE); } catch (e) { /* 忽略 */ }
-        if (currentData) renderAttackable(currentData);
+        if (currentData) {
+          renderAttackable(currentData);
+          layoutPlanetGrids();
+        }
       });
     });
   }
@@ -3172,7 +3182,6 @@ let PC_REGIONS = {}, PC_REGIONS_ZH = {};
       return renderPlanetCard(p, data.starMap, statusLabel, statusClass);
     }).join("");
     root.innerHTML = `<div class="planet-grid">${html}</div>`;
-    layoutPlanetGrids();   // 同上：重写栅格后必须重算 --cols/--card-w/--band-w
   }
 
   function renderAttackable(data) {
@@ -3281,12 +3290,6 @@ let PC_REGIONS = {}, PC_REGIONS_ZH = {};
     }).join("");
 
     root.innerHTML = `<div class="planet-grid">${html}</div>`;
-    /* ⚠ 2026-09-26 修（用户反馈：选了排序方式后单行只剩 2 张卡、移动端布局也崩了）：
-       `layoutPlanetGrids()` 只在 refresh() 末尾调用一次，而**切换排序会重写这段 innerHTML** ——
-       新的 .planet-grid 元素上没有任何 `--cols/--card-w/--band-w`，于是回落到 CSS 兜底值
-       `repeat(var(--cols,2), minmax(0, var(--card-w,380px)))` = **恒定 2 列 / 380px**，
-       宽屏下自然只剩 2 张、窄屏则溢出。凡是**重写行星栅格 innerHTML** 的地方都必须补一次布局。 */
-    layoutPlanetGrids();
   }
 
   /* ==============================================================
@@ -3319,6 +3322,15 @@ let PC_REGIONS = {}, PC_REGIONS_ZH = {};
     root.innerHTML = `<div class="planet-grid">${cards}</div>`;
   }
 
+  function sectorPlanetCard(p, starMap) {
+    const human = p.currentOwner === "Humans";
+    const liberation = p.maxHealth > 0 ? (1 - (p.health || 0) / p.maxHealth) * 100 : 0;
+    const liberated = liberation >= 99.9 || (human && liberation <= 0.01);
+    return renderPlanetCard(p, starMap,
+      liberated ? "已解放" : human ? "防御战" : "解放战",
+      liberated ? "status-liberated" : human ? "status-defend" : "status-liberate");
+  }
+
   function renderSectors(data) {
     const root = $("sectors-content");
     const meta = $("sectors-meta");
@@ -3347,32 +3359,24 @@ let PC_REGIONS = {}, PC_REGIONS_ZH = {};
 
     meta.textContent = `${planets.length} 颗星球 · ${sorted.length} 个星区`;
 
+    const expanded = new Set(Array.from(root.querySelectorAll(".sector-group.open"), group => group.dataset.sector));
     const html = sorted.map(cn => {
       const list = groups[cn].sort((a, b) => a.name.localeCompare(b.name));
       // 英文星区名取自 starmap 的 sector_en（与中文名同源、成对正确，如 盖勒特↔Gellert）；
       // 组内不一致时不显示，避免挂一个对不上的英文再造一次「乱了」
       const ens = [...new Set(list.map(x => planetSectorEn(x)).filter(Boolean))];
       const enLabel = ens.length === 1 ? ens[0] : "";
-      const cards = list.map(p => {
-        const owner = p.currentOwner || "Unknown";
-        const isHuman = owner === "Humans";
-        const hpPct = (p.maxHealth > 0) ? Math.round(((p.health || 0) / p.maxHealth) * 100) : 0;
-        const libPct = 100 - hpPct;
-        // 状态：已解放（含 Humans 满血）/ 防御战 / 解放战（按解放进度判断）
-        // 注意：轻微掉血（99.99%）不视为已解放——用原始小数判断
-        const libRaw = (p.maxHealth > 0) ? (1 - (p.health || 0) / p.maxHealth) * 100 : 0;
-        const statusLabel = (libRaw >= 99.9 || (isHuman && libRaw <= 0.01)) ? "已解放"
-          : (isHuman ? "防御战" : "解放战");
-        const statusClass = (libRaw >= 99.9 || (isHuman && libRaw <= 0.01)) ? "status-liberated"
-          : (isHuman ? "status-defend" : "status-liberate");
-        return renderPlanetCard(p, data.starMap, statusLabel, statusClass);
+      // 收起时保留可查找的中英文索引，展开时才计算战术、区域、预测和图标。
+      const indexLinks = list.map(p => {
+        const name = planetName(p, data.starMap);
+        return `<a data-index="${esc(p.index)}" href="./planet.html?idx=${encodeURIComponent(p.index)}">${esc(name.cn)} ${esc(name.en)}</a>`;
       }).join("");
 
       return `
-        <div class="sector-group">
+        <div class="sector-group" data-sector="${esc(cn)}">
           <div class="sector-head" data-toggle>
             <span class="sector-chevron">▶</span>
-            <span class="sector-name">${esc(cn)}</span>
+            <button type="button" class="sector-name" aria-expanded="false">${esc(cn)}</button>
             <span class="sector-name-en">${esc(enLabel)}</span>
             ${/* 维基「星球索引」的带参深链（2026-09-26 补内链，接手必读 §8-2）：
                  索引页支持 ?s=<星区名>，落地即**自动展开并滚到该星区**（跳转逻辑见 planets.html）。
@@ -3383,18 +3387,30 @@ let PC_REGIONS = {}, PC_REGIONS_ZH = {};
                  style="color:var(--blue);font-size:0.72rem;text-decoration:none;border:1px solid rgba(91,163,208,.4);border-radius:999px;padding:2px 9px;white-space:nowrap">📄 星球索引</a>`}
             <span class="sector-count">${list.length} 颗</span>
           </div>
-          <div class="sector-body"><div class="sector-body-inner">${cards}</div></div>
+          <div class="sector-body" hidden="until-found"><div class="sector-body-inner">${indexLinks}</div></div>
         </div>
       `;
     }).join("");
 
     root.innerHTML = html;
 
-    // 绑定展开/收起
-    root.querySelectorAll(".sector-head").forEach(head => {
-      head.addEventListener("click", () => {
-        head.parentElement.classList.toggle("open");
-      });
+    root.querySelectorAll(".sector-group").forEach(group => {
+      const body = group.querySelector(".sector-body");
+      const inner = body.firstElementChild;
+      let mounted = false;
+      function setOpen(open) {
+        if (open && !mounted) {
+          inner.innerHTML = groups[group.dataset.sector].map(p => sectorPlanetCard(p, data.starMap)).join("");
+          mounted = true;
+        }
+        group.classList.toggle("open", open);
+        group.querySelector(".sector-name").setAttribute("aria-expanded", String(open));
+        if (open) body.removeAttribute("hidden");
+        else body.setAttribute("hidden", "until-found");
+      }
+      group.querySelector("[data-toggle]").addEventListener("click", () => setOpen(!group.classList.contains("open")));
+      body.addEventListener("beforematch", () => setOpen(true));
+      if (expanded.has(group.dataset.sector)) setOpen(true);
     });
   }
 
@@ -3480,10 +3496,9 @@ let currentEffectDetailMap = {};  // 效果 ID -> 英文名+描述（词条详�
 let effectCnDescMap = {};        // 效果 ID -> 中文条目（hd2_variables，词条详情中文优先）
   let currentData = null;         // 最新数据（详情卡片用）
 
-  // 2026-09：顶部轮播（banner.json + setInterval 垂直切换）已整体移除，
-  // 顶栏只保留「更新于 HH:MM:SS」（由 renderTopbar 写 #last-update）。
+  // 顶栏显示采集时间，旧快照也保留完整日期。
   // 玩家数仍在独立的 .player-line 行显示，沿用同一份 war.statistics.playerCount。
-  let lastPlayerCount = null;     // 上次渲染的玩家数（用于判断是否需要重绘）
+  let lastPlayerCount;            // 首次同步也需覆盖发布时的数字，包括人数未知的情形
 
   function updatePlayerCount() {
     const el = $("player-count");
@@ -3491,16 +3506,16 @@ let effectCnDescMap = {};        // 效果 ID -> 中文条目（hd2_variables，
   }
 
   function renderTopbar(data) {
-    const war = data.war;
-    if (war && !war.__err) {
-      const pc = (war.statistics && war.statistics.playerCount) || 0;
-      if (pc !== lastPlayerCount) {
-        lastPlayerCount = pc;
-        updatePlayerCount();
-      }
+    const count = data.war?.__err ? null : data.war?.statistics?.playerCount;
+    const pc = Number.isSafeInteger(count) && count >= 0 ? count : null;
+    if (pc !== lastPlayerCount) {
+      lastPlayerCount = pc;
+      updatePlayerCount();
     }
-    const t = data.fetchedAt ? new Date(data.fetchedAt) : new Date();
-    $("last-update").textContent = "更新于 " + t.toLocaleTimeString("zh-CN", { hour12: false });
+    const t = new Date(data.fetchedAt || NaN);
+    $("last-update").textContent = Number.isFinite(t.getTime())
+      ? "快照 " + t.toLocaleString("zh-CN", { timeZone: "Asia/Shanghai", hour12: false }) + "（北京时间）"
+      : "快照时间未知";
     // 数据源标识
     // 标签页标题：统一写「绝地潜兵2」全称（2026-09-25），别再用内部缩写 HD2
     if (data.source) {
@@ -3513,6 +3528,10 @@ let effectCnDescMap = {};        // 效果 ID -> 中文条目（hd2_variables，
      ============================================================== */
   let refreshTimer = null;
   let lastSuccessAt = 0;
+  let refreshing = false;
+  let bootTimer;
+  const publishedAt = document.querySelector("#last-update time")?.dateTime;
+  let latestSnapshotAt = Date.parse(publishedAt);
   const renderChanges = window.HD2Changes
     ? HD2Changes.mount($("block-changes"), (planet, data) => {
         const name = planetName(planet, data.starMap);
@@ -3521,9 +3540,29 @@ let effectCnDescMap = {};        // 效果 ID -> 中文条目（hd2_variables，
     : () => { $("block-changes").querySelector(".changes-content").textContent = "星图变化记录暂不可用"; };
 
   async function refresh() {
+    if (refreshing) return;
+    refreshing = true;
     try {
-      const data = await fetchAll();
-      if (window.HD2Boot) HD2Boot.done();   // 首次数据就绪 → 遮罩淡出
+      const pending = initialSnapshot || fetchWarSnapshot();
+      initialSnapshot = null;
+      const snapshot = await pending;
+      const receivedAt = Date.parse(snapshot?.fetchedAt);
+      if (Number.isFinite(latestSnapshotAt) && !(receivedAt >= latestSnapshotAt)) {
+        throw new Error("收到的战况快照早于已显示版本或缺少时间");
+      }
+      if (Number.isFinite(receivedAt)) latestSnapshotAt = receivedAt;
+      if (!currentData) {
+        // 简报和人数都来自主快照，可先阅读；需历史帧参与计算的预测稍后一起显示。
+        renderTopbar(snapshot);
+        if (!snapshot.assignments?.__err && snapshot.assignments?.tasks?.length) {
+          $("mo-content").innerHTML = orderBriefHtml(snapshot) + '<p class="dim">正在同步任务进度…</p>';
+        } else {
+          renderMO(snapshot);
+        }
+        clearTimeout(bootTimer);
+        window.HD2Boot?.done();
+      }
+      const [data] = await Promise.all([fetchAll(snapshot), preloadPlanetIcons()]);
       currentData = data;
       // 重要指令播报：版本判定（assignments.id）+ 已看集合 + 自动/重播入口（js/mo-announce.js）
       if (window.HD2MoAnnounce) window.HD2MoAnnounce.notifyData(data);
@@ -3531,8 +3570,6 @@ let effectCnDescMap = {};        // 效果 ID -> 中文条目（hd2_variables，
       setTimeBase(data);
       currentEffectMap = data.effectMap || {};
       currentEffectDetailMap = data.effectDetailMap || {};
-      // 星球卡片用的图标/环境图映射：必须在任何 renderPlanetCard 之前载入
-      await preloadPlanetIcons();
       buildDssEffectMap(data.variables);  // 词条中文描述映射（全分类）
       renderTopbar(data);
       renderMO(data);
@@ -3558,6 +3595,28 @@ let effectCnDescMap = {};        // 效果 ID -> 中文条目（hd2_variables，
     } catch (e) {
       console.error("[refresh]", e);
       $("pulse").classList.add("stale");
+      if (!currentData) {
+        clearTimeout(bootTimer);
+        window.HD2Boot?.done();
+        const retry = document.createElement("button");
+        retry.type = "button";
+        retry.className = "btn";
+        retry.textContent = "重试";
+        retry.addEventListener("click", refresh);
+        const message = document.createElement("div");
+        message.className = "home-sync-error";
+        message.append(publishedAt ? "更新失败，仍显示上方标注时间的快照。" : "战况加载失败。", retry);
+        if (publishedAt) {
+          $("mo-content").querySelector(".home-sync-error")?.remove();
+          $("mo-content").appendChild(message);
+        } else {
+          $("mo-content").replaceChildren(message);
+        }
+      }
+    } finally {
+      refreshing = false;
+      // 卡片优先使用系统字体排版，首屏数据就绪后再下载站点原字体。
+      $("home-fonts").media = "all";
     }
   }
 
@@ -3753,20 +3812,26 @@ let effectCnDescMap = {};        // 效果 ID -> 中文条目（hd2_variables，
 
   // 启动
   document.addEventListener("DOMContentLoaded", () => {
-    if (window.HD2Boot) { HD2Boot.mount({ assetPrefix: "./" }); HD2Boot.setMsg("📡 正在接收战况数据…"); }
+    if (window.HD2Boot && !publishedAt) {
+      bootTimer = setTimeout(() => {
+        HD2Boot.mount({ assetPrefix: "./" }).setMsg("📡 正在接收战况数据…");
+      }, 200);
+    }
     startCountdownEngine();   // 全局单例：所有 data-cd 节点由它每秒推进
     // 星球卡图标层：SVG 补全 + 说明浮层 + 统一折叠区（城市列表 + 详情）的键盘/触屏交互
     window.HD2PlanetCardEffects?.init();
     window.addEventListener("resize", layoutPlanetGrids);
-    document.fonts?.ready.then(layoutPlanetGrids);
+    document.fonts?.addEventListener("loadingdone", layoutPlanetGrids);
     refresh();
     startAutoRefresh();
     // 2026-09-29：后台 / 被遮住的标签页会被浏览器冻住定时器（App 内嵌浏览器尤其明显），
     // 切回来时顶栏「更新于」会一直停在旧值。重新可见 / 获得焦点 / 从往返缓存恢复时立刻补一次刷新。
-    const refreshWhenVisible = () => { if (document.visibilityState === "visible") refresh(); };
+    const refreshWhenVisible = () => {
+      if (document.visibilityState === "visible" && Date.now() - lastSuccessAt > 2000) refresh();
+    };
     document.addEventListener("visibilitychange", refreshWhenVisible);
     window.addEventListener("focus", refreshWhenVisible);
-    window.addEventListener("pageshow", refreshWhenVisible);
+    window.addEventListener("pageshow", event => { if (event.persisted) refreshWhenVisible(); });
     initBackToTop();
   });
 
@@ -3809,6 +3874,6 @@ let effectCnDescMap = {};        // 效果 ID -> 中文条目（hd2_variables，
     sync();
   }
   </script>
-  <script type="module" src="../shared/hd2-loadout/ui/mount.mjs?v=20261029a"></script>
+  <!--/home:app-->
 </body>
 </html>
