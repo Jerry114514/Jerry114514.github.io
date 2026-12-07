@@ -64,6 +64,10 @@ const scenario = {
   close_escape_model: 'ENGINEERING_LINEAR_DISTANCE; AIM_AND_ESCAPE_CAN_OVERLAP',
   heavy_seconds: 20, heavy_count: 2, demolition_holes: 5,
   heavy_targets: ['charger_behemoth', 'bile_titan', 'impaler'],
+  heavy_pair_confirmations: [{
+    equipment_id: 'g_60_anti_tank_seeker', source: 'USER_GAMEPLAY_CONFIRMATION',
+    starting_rounds: 3, window_seconds: 20, target_ids: ['charger_behemoth', 'bile_titan', 'impaler'],
+  }],
   aim_ms: 300, weapon_switch_ms: 500, heavy_aim_ms: 1500, throw_ms: 1500, thermite_effect_ms: 9400, endurance_probe_waves: 4,
   endurance_score:{basis:'TOTAL_AMMO_STANDARD_DAMAGE',reference_id:'ar_23_liberator',reference_score:60,ceiling:105,steepness:1.15,
     curve:'HILL_DAMAGE_RATIO; REFERENCE_AND_CEILING_PRESERVED',status:'ENGINEERING_DISPLAY_SCALE'},

@@ -286,6 +286,16 @@ export function assessHeavyPairs(rows, model) {
       actions: best.state.trace, ammo_remaining: best.state.resources, plan: best.plan,
       neutralized_at_ms: Object.fromEntries(Object.entries(best.state.targets).map(([id, t]) => [id, t.neutralized_at]))});
   }
+  for (const confirmation of model.scenario.heavy_pair_confirmations ?? []) {
+    const equipped = weapons.find(w => w.id === confirmation.equipment_id);
+    if (!equipped || equipped.loaded + equipped.reserve < confirmation.starting_rounds ||
+        model.scenario.heavy_seconds < confirmation.window_seconds) continue;
+    for (const [index, pair] of cases.entries()) {
+      if (pair.status === 'UNKNOWN' && pair.targets.every(id => confirmation.target_ids.includes(id))) {
+        cases[index] = {targets: pair.targets, status: 'PASS', confirmation, elapsed_ms: null};
+      }
+    }
+  }
   return {status: cases.every(c => c.status === 'PASS') ? 'PASS' : cases.some(c => c.status === 'FAIL') ? 'FAIL' : 'UNKNOWN',
     cases, routes, case_stock_reset: true, resource_model: 'FINITE_RESUPPLY_IN_WINDOW'};
 }

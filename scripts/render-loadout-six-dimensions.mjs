@@ -154,6 +154,12 @@ function details(r,laserSensitivity,model) {
       v.contact_ms===null?'仅直击':seconds(v.contact_ms),points(v.scores.chaff),points(v.scores.close_defense),seconds(v.close_neutralized_ms)])));
   }
   parts.push('<h3>反重</h3>');
+  for (const c of model.scenario.heavy_pair_confirmations ?? []) {
+    if (c.equipment_id === r.equipment_id) {
+      const targets = c.target_ids.map(id => targetNames[id] ?? id).join('、');
+      parts.push(`<p>按实战反馈，起始携带 ${c.starting_rounds} 枚可通过 ${c.window_seconds} 秒双重甲检查，适用于${esc(targets)}的同种或混合组合。具体击杀耗时和耗弹量未记录。</p>`);
+    }
+  }
   parts.push(`<p>反重分：<span data-effective-score="anti_heavy">${final(h)}</span>。直击或爆炸先达到重穿门槛（当前数据AP4），低于门槛默认0；附带火毒的穿甲与特殊轻甲弱点不能绕过门槛，用户明确确认的稳定反重手段单独保留。达到门槛后按两只20秒的实际用时与库存评分，穿甲本身不保证及格。已知样本取平均，覆盖${h.scored_targets??'—'}/${h.total_targets??'—'}类另列，不能代表所有重甲都能处理。以下为自动计算依据；人工校准只替换显示及计分值。</p>`);
   if(h.eligibility)parts.push(`<p>已知直击/爆炸最高AP：${esc(h.eligibility.max_penetration)}；${h.eligibility.state==='BELOW_THRESHOLD'?'低于重穿，常规反重为0':h.eligibility.state==='ELIGIBLE'?'具备参与反重计算的条件':'穿甲资料仍待补'}。</p>`);
   if(h.incidental_routes?.length)parts.push('<p>以下是仍能处理特定弱点的战例，仅作说明，不计反重分，也不用于整套反重过线。</p>',table(['目标','条件','每只耗弹'],h.incidental_routes.map(x=>[targetNames[x.target_id],x.condition,x.rounds])));

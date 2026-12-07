@@ -56,6 +56,19 @@
       "bile_titan",
       "impaler"
     ],
+    "heavy_pair_confirmations": [
+      {
+        "equipment_id": "g_60_anti_tank_seeker",
+        "source": "USER_GAMEPLAY_CONFIRMATION",
+        "starting_rounds": 3,
+        "window_seconds": 20,
+        "target_ids": [
+          "charger_behemoth",
+          "bile_titan",
+          "impaler"
+        ]
+      }
+    ],
     "aim_ms": 300,
     "weapon_switch_ms": 500,
     "heavy_aim_ms": 1500,
@@ -291639,7 +291652,7 @@
     "docs/ai/assessment-v2-mechanisms-20261028/gaps/mode-and-stock-bindings.json": "52135ad87d1b57c81796f4beb6834ed0a300af8281690a59a33d7590e9c638db",
     "shared/hd2-loadout/assessment-v2/medium-resolution.json": "902d53ac77972935cb8aa06768d2762ce94972d47105e7f00122a21798fd696b",
     "shared/hd2-loadout/assessment-v2/medium-resolution.mjs": "ec035411caffef811e1d81e4b6e1e05252ac3512a8283f41824ff89de4a10a57",
-    "shared/hd2-loadout/assessment-v2/engagement.mjs": "1f67433b8af2f88b35f267fc9cb676902fe0d34397da66503caf00894d65e17f",
+    "shared/hd2-loadout/assessment-v2/engagement.mjs": "5e1ec125a2514845e45911d4a8b6f31569057b81da7c2bbfbcfc1522ccc4de85",
     "shared/hd2-loadout/assessment-v2/mechanisms.mjs": "9ad118cf4286c0c38dd049f47779ad05840b52d2b34326524c11d75ad62f4bee",
     "shared/hd2-loadout/assessment-v2/coverage.mjs": "9aed2169f02b8dfd1f0c453eb9ae597ede80cd9ce44fa94314bee63167254859",
     "shared/hd2-loadout/assessment-v2/mounted.mjs": "aeeda2e3d0b336be0703b8bceec13784f57cf03ec59bb16f6176120e94a27dfa",

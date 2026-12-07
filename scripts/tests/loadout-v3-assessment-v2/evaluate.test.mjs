@@ -102,6 +102,32 @@ test('Scorcher incidental Impaler example retains blast evidence but cannot ente
   assert.deepEqual(heavyRoutes(scorcher, 'bile_titan', model), []);
 });
 
+test('G-60 qualifies for the standard heavy pairs on carried stock without assigning a flight time', () => {
+  const seeker = row('g_60_anti_tank_seeker');
+  const standard = {...model, scenario: {...model.scenario, supply: {...model.scenario.supply, public_boxes: 0}}};
+  const result = assessHeavyPairs([seeker], standard);
+  assert.equal(result.status, 'PASS');
+  assert.equal(result.cases.length, 6);
+  for (const pair of result.cases) {
+    assert.equal(pair.status, 'PASS');
+    assert.equal(pair.confirmation.source, 'USER_GAMEPLAY_CONFIRMATION');
+    assert.equal(pair.confirmation.equipment_id, seeker.equipment_id);
+    assert.equal(pair.elapsed_ms, null);
+    assert.equal(pair.plan, undefined);
+  }
+
+  const shortStock = structuredClone(seeker);
+  Object.assign(shortStock.facts.inventory, {capacity: 2, total: 2});
+  assert.equal(assessHeavyPairs([shortStock], standard).status, 'UNKNOWN');
+  const tighter = {...standard, scenario: {...standard.scenario, heavy_seconds: 19}};
+  assert.equal(assessHeavyPairs([seeker], tighter).status, 'UNKNOWN');
+  const extended = {...standard, scenario: {...standard.scenario, heavy_targets: [...standard.scenario.heavy_targets, 'other_heavy']}};
+  assert.equal(assessHeavyPairs([seeker], extended).status, 'UNKNOWN');
+
+  const withRifle = assessHeavyPairs([seeker, row('heavy_support_gr_8_recoilless_rifle')], standard);
+  assert.ok(withRifle.cases.every(c => c.status === 'PASS' && Number.isFinite(c.elapsed_ms) && !c.confirmation));
+});
+
 test('a perfect four-round Commando pair has no margin, even with a supply pack or vehicle', () => {
   const commando = row('support_mls_4x_commando');
   assert.equal(commando.facts.inventory.total, 4);

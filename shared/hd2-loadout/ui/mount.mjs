@@ -142,7 +142,17 @@ export function mount(root) {
     for(const d of DIMENSIONS){const e=value.dimensions?.[d];if(e)lines.push(`${CN[d]}：${Number.isFinite(e.score)?e.score.toFixed(1):'待补'}${e.threshold!=null?' / '+e.threshold:'（参考分）'} · ${DIM_STATUS[e.status]??e.status}`);}
     for(const [id,g] of Object.entries(value.gates??{}))lines.push(`${names[id]??id}：${{PASS:'通过',FAIL:'未通过',UNKNOWN:'待补资料'}[g.status]??g.status}${g.reason?' · '+g.reason:''}`);
     const heavyCases=value.gates?.heavy_pair?.cases;
-    if(heavyCases?.length&&heavyCases.every(c=>c.status==='PASS'))lines.push(`已建模双重甲组合 ${heavyCases.length} 组，最慢 ${(Math.max(...heavyCases.map(c=>c.elapsed_ms))/1000).toFixed(2)} 秒；各组从满状态独立测试。`);
+    const timed = heavyCases?.filter(c => c.status === 'PASS' && Number.isFinite(c.elapsed_ms)) ?? [];
+    if (timed.length) {
+      const slowest = Math.max(...timed.map(c => c.elapsed_ms)) / 1000;
+      lines.push(`按动作时序通过 ${timed.length} 组双重甲组合，其中最慢 ${slowest.toFixed(2)} 秒。`);
+    }
+    const confirmed = heavyCases?.filter(c => c.confirmation) ?? [];
+    if (confirmed.length) {
+      const equipment = byID();
+      const names = new Set(confirmed.map(({confirmation: c}) => equipment.get(c.equipment_id)?.name ?? c.equipment_id));
+      lines.push(`${[...names].join('、')}按实战确认通过 ${confirmed.length} 组双重甲组合，具体耗时未记录。`);
+    }
     const margins=heavyCases?.flatMap(c=>c.one_round_short??[])??[];
     if(margins.length)lines.push(`次抛少一发时，${margins.filter(c=>c.status==='PASS').length}/${margins.length} 条复测仍能在20秒内处理双重甲。`);
     const supply=value.dimensions?.sustain?.supply_adjustment;
