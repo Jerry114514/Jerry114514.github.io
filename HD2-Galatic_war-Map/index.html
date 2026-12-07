@@ -76,7 +76,6 @@
   </script>
   <link rel="stylesheet" href="./css/forecast.css?v=20261013b">
   <link rel="stylesheet" href="./css/ownership-changes.css?v=20261014a">
-  <link rel="stylesheet" href="../shared/hd2-loadout/styles.css?v=20261029a">
 </head>
 <body>
 
@@ -231,7 +230,9 @@
         <h2 class="block-title">战术搭配器</h2>
         <span class="block-meta" id="stratagem-meta"></span>
       </div>
-      <div data-hd2-loadout data-evaluator="assessment" data-presentation="black-box"><p>正在加载七格搭配器…</p></div>
+      <div data-hd2-loadout data-evaluator="assessment" data-presentation="black-box">
+        <p><span>战线显示后会在这里加载配装器。</span> <a href="../HD2_Wiki/loadout.html">打开独立战术搭配器</a></p>
+      </div>
     </section>
 
 <!-- ============================================================
@@ -3515,6 +3516,41 @@ let effectCnDescMap = {};        // 效果 ID -> 中文条目（hd2_variables，
       })
     : () => { $("block-changes").querySelector(".changes-content").textContent = "星图变化记录暂不可用"; };
 
+  function observeLoadout() {
+    const loadout = document.querySelector("[data-hd2-loadout]");
+    if (!loadout) return;
+    const fallback = loadout.firstElementChild;
+    function load() {
+      const hint = fallback.querySelector("span");
+      hint.textContent = "正在加载配装器…";
+      const unavailable = () => {
+        hint.textContent = "配装器暂时无法加载。";
+        loadout.replaceChildren(fallback);
+      };
+      // 样式和模块并行下载，样式就绪后再挂载控件。地址相对于页面，兼容发布版的 js/ 主程序。
+      const script = document.createElement("link");
+      script.rel = "modulepreload";
+      script.href = "../shared/hd2-loadout/ui/mount.mjs?v=20261029a";
+      const style = document.createElement("link");
+      style.rel = "stylesheet";
+      style.href = "../shared/hd2-loadout/styles.css?v=20261029a";
+      style.onload = () => import(script.href).catch(unavailable);
+      style.onerror = unavailable;
+      document.head.append(style, script);
+    }
+    if (!("IntersectionObserver" in window)) {
+      load();
+      return;
+    }
+    const observer = new IntersectionObserver(entries => {
+      if (entries.some(entry => entry.isIntersecting)) {
+        observer.disconnect();
+        load();
+      }
+    }, { rootMargin: "200px" });
+    observer.observe(loadout);
+  }
+
   async function refresh() {
     if (refreshing) return;
     refreshing = true;
@@ -3566,6 +3602,10 @@ let effectCnDescMap = {};        // 效果 ID -> 中文条目（hd2_variables，
       renderNews(data);
       // 栅格布局：必须在所有卡片渲染完成后再算（列宽取决于各行的卡片数）
       layoutPlanetGrids();
+      if (!lastSuccessAt) {
+        // 给首批战线卡片（或空状态）一帧完成绘制，再按最终布局判断配装器是否临近视口。
+        requestAnimationFrame(() => requestAnimationFrame(observeLoadout));
+      }
       lastSuccessAt = Date.now();
       $("pulse").classList.remove("stale");
     } catch (e) {
@@ -3851,22 +3891,5 @@ let effectCnDescMap = {};        // 效果 ID -> 中文条目（hd2_variables，
   }
   </script>
   <!--/home:app-->
-  <script type="module">
-    const loadout = document.querySelector("[data-hd2-loadout]");
-    const load = () => import("../shared/hd2-loadout/ui/mount.mjs?v=20261029a").catch(() => {
-      loadout.innerHTML = '<a href="../HD2_Wiki/loadout.html">打开独立战术搭配器</a>';
-    });
-    if ("IntersectionObserver" in window) {
-      const observer = new IntersectionObserver(entries => {
-        if (entries.some(entry => entry.isIntersecting)) {
-          observer.disconnect();
-          load();
-        }
-      }, { rootMargin: "200px" });
-      observer.observe(loadout);
-    } else {
-      load();
-    }
-  </script>
 </body>
 </html>
