@@ -36,6 +36,8 @@ on:
     paths:
       - 'HD2_Wiki/data/**'
       - 'HD2-Galatic_war-Map/tables/**'
+      - 'HD2-Galatic_war-Map/assets/planet-icons/**'
+      - 'scripts/build_galaxy_map_atlas.py'
       # index.html 不在 HD2_Wiki/data 或 tables 之下，但它内嵌了 BUILTIN_PLANET_CN 兜底表，
       # 改它（或改漏它）必须触发本工作流，否则「星球译名一致性」这一步永远等不到。
       - 'HD2-Galatic_war-Map/index.html'
@@ -70,6 +72,9 @@ jobs:
           python-version: '3.11'
 
       # 校验器只用标准库（零依赖），所以不需要 pip install
+      - name: 核对星球图集与原图
+        run: python scripts/build_galaxy_map_atlas.py --check
+
       - name: 运行数据校验器
         id: validate
         shell: bash

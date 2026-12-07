@@ -1,15 +1,32 @@
 # HD2 API 内容变更
 
-- 检测时间（UTC）：2026-12-06T23:51:51Z
-- 检测时间（UTC+8，北京时间）：2026-12-07 07:51:51
+- 检测时间（UTC）：2026-12-07T15:21:57Z
+- 检测时间（UTC+8，北京时间）：2026-12-07 23:21:57
 - 当前银河效果定义：315 条
 
-## 全局事件 📣
+## 变更：卡戎主星
 
-### `1501129` · SUCCESS
+### 新增的星球效果 ✅
 
-- 剩余 47 小时 54 分钟 · flag 2
+- `1248` — 炽灼部队
+- `1249` — 炽灼部队
 
-> The joint Helldiver and SEAF campaign against the Voteless is a resounding victory for Super Earth. Due to the unintended side effect of attracting Illuminate ire, the neural implants will be removed from all SEAF personnel. The Ministry of Truth will retain all implant data and continue development of neural implant technology.
-> 
-> SEAF morale is at an all-time high after the Helldivers fought so bravely to defend them. The CMC will remain a SEAF wellness facility in perpetuity. The Helldivers’ sacrifices will be honored with a mandatory bi-weekly Appreciation Vigil, where SEAF personnel are reminded that the Helldivers have it much harder than they do, and the Helldivers don’t complain.
+## 变更：井宿七
+
+### 新增的星球效果 ✅
+
+- `1248` — 炽灼部队
+- `1249` — 炽灼部队
+
+## 变更：X45
+
+### 新增的星球效果 ✅
+
+- `1360` — 生化人
+- `1361` — 生化人
+
+## 变更：K
+
+### 新增的星球效果 ✅
+
+- `1361` — 生化人

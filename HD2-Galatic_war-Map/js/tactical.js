@@ -26,6 +26,7 @@ window.Tactical = (function () {
     const wp = rawWp.waypoints || rawWp;
     const nbs = wp[String(index)] || [];
     if (!nbs.length) return [];              // 不可达星球不参与词条
+    if (!(campaigns || []).some(c => c.campaignType === "liberation" && c.planet.index === index)) return [];
 
     const planetBy = {};
     (planets || []).forEach(p => { planetBy[p.index] = p; });
@@ -34,9 +35,6 @@ window.Tactical = (function () {
     const isOurs = i => (planetBy[i] && planetBy[i].currentOwner) === "Humans";
     const defPlanets = new Set((campaigns || [])
       .filter(c => c.campaignType === "defense").map(c => c.planet.index));
-    const libPlanets = new Set((campaigns || [])
-      .filter(c => c.campaignType === "liberation").map(c => c.planet.index));
-    if (!libPlanets.has(index)) return [];   // 仅"我方正在解放"的星球显示目标词条
 
     const ownerCn = OWN_CN[self.currentOwner] || self.currentOwner || "敌方";
     const selfName = nameOf(index);
