@@ -726,6 +726,46 @@ async function loadPlanetIcon(url) {
     return { image: img, pixelRatio: w / 32 };
   } catch (_) { return null; }
 }
+// 图集保留各原图的 RGBA 像素和大小。只解码一次，按原宽度把每颗星球归一到 32 CSS px。
+async function fetchPlanetAtlas() {
+  const dir = "./assets/planet-icons/atlas/";
+  const { image, icons } = await mapJSON(dir + "index.json", { priority: "low" });
+  if (!/^planets-[0-9a-f]{16}\.png$/.test(image) || !icons) throw new Error("星球图集索引无效");
+  const response = await fetch(dir + image, { priority: "low" });
+  if (!response.ok) throw new Error("星球图集 HTTP " + response.status);
+  return { icons, blob: await response.blob() };
+}
+async function installPlanetAtlas(map, atlas, files) {
+  if (!atlas) return;
+  const url = URL.createObjectURL(atlas.blob);
+  try {
+    const image = await fetchImageBitmap(url, false);
+    const canvas = document.createElement("canvas");
+    canvas.width = image.naturalWidth;
+    canvas.height = image.naturalHeight;
+    const ctx = canvas.getContext("2d", { willReadFrequently: true });
+    ctx.drawImage(image, 0, 0);
+    const pixels = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+    let slice = performance.now();
+    for (const file of files) {
+      const rect = atlas.icons[file];
+      if (!Array.isArray(rect) || rect.length !== 4 || !rect.every(Number.isInteger)) continue;
+      const [x, y, width, height] = rect;
+      if (x < 0 || y < 0 || width < 1 || height < 1 || x + width > canvas.width || y + height > canvas.height) continue;
+      const data = new Uint8Array(width * height * 4);
+      for (let row = 0; row < height; row++) {
+        const start = ((y + row) * canvas.width + x) * 4;
+        data.set(pixels.subarray(start, start + width * 4), row * width * 4);
+      }
+      map.addImage(file, { width, height, data }, { pixelRatio: width / 32 });
+      if (performance.now() - slice > 8) {
+        await new Promise(requestAnimationFrame);
+        slice = performance.now();
+      }
+    }
+  } finally { URL.revokeObjectURL(url); }
+}
+
 async function pool(items, limit, worker) {
   let i = 0, active = 0;
   return new Promise((resolve) => {
@@ -1085,8 +1125,6 @@ const HOME = { center: [0, 0.0163], zoom: 8.6, pitch: 48, bearing: 0 };
 async function boot() {
   const bootUI = window.HD2Boot || null;
   if (bootUI) bootUI.attach($("boot"));
-  const nextPaint = () => new Promise(resolve =>
-    requestAnimationFrame(() => requestAnimationFrame(resolve)));
   const setMsg = (line, sub, stage) => {
     if (bootUI) {
       if (stage) bootUI.setStage(stage, 4);
@@ -1109,6 +1147,8 @@ async function boot() {
   };
   setMsg("正在建立银河链路…", "中文字体 · 战况数据 · 补给线", 1);
   paintBackdrop();
+  maplibregl.setWorkerUrl("./js/libs/maplibre/maplibre-gl-csp-worker.js");
+  maplibregl.prewarm();
   window.addEventListener("resize", () => { clearTimeout(window.__rt); window.__rt = setTimeout(paintBackdrop, 250); });
 
   // 本地生成的地图中文字形应使用同一字体；只让文字图层等字体。
@@ -1123,6 +1163,7 @@ async function boot() {
     return;
   }
   setMsg("正在同步星图资料…", "星球 · 星区 · 补给线", 2);
+  const atlasDownload = fetchPlanetAtlas().catch(() => null);
   // 星区/星球中文映射（tables/starmap.json；缺失时回退英文，不致命）
   // 官方 API 与 hd2dev 的星区拼写不一致，沿用 index.html 的别名表桥接
   const SECTOR_ALIASES = {
@@ -1853,13 +1894,10 @@ async function boot() {
 
   // ---- 5) 地图 ----
   setMsg("正在部署星图图层…", "MapLibre GL · WebGL · 首帧渲染", 4);
-  await nextPaint();
-  maplibregl.setWorkerUrl("./js/libs/maplibre/maplibre-gl-csp-worker.js");
 
   const planetLabel = ["coalesce", ["get", "nameCn"], ["get", "name"]];
   const factionLabel = ["get", "text"];
-  const initialLabels = labelsReady;
-  MAP = new maplibregl.Map({
+  const mapOptions = {
     container: "map",
     // CJK（汉字/假名/谚文）由 MapLibre 用 canvas 2D + TinySDF 本地取字形，
     // 不请求字形 PBF —— 因此中文字形无需下载，复用上面的 @font-face 思源黑体。
@@ -2069,7 +2107,7 @@ async function boot() {
         // 使图标与 hover/点击区严格一致；想整体缩放图标，只改 planet-core 的半径即可。
         { id: "planet-icon", type: "symbol", source: "planets",
           layout: {
-            "icon-image": ["get", "icon"],
+            "icon-image": "",
             "icon-size": ["interpolate", ["linear"], ["zoom"],
               4,  ["+", 0.275, ["*", 0.11, ["interp-players"]]],
               9,  ["+", 0.6325, ["*", 0.2475, ["interp-players"]]],
@@ -2085,7 +2123,7 @@ async function boot() {
         { id: "planet-label", type: "symbol", source: "planets",
           minzoom: 8.2,
           layout: {
-            "text-field": initialLabels ? planetLabel : "",
+            "text-field": planetLabel,
             "text-font": ["NotoSansRegular"],
             "text-size": ["interpolate", ["linear"], ["zoom"], 8.2, 10, 11, 12, 13, 14.5],
             "text-anchor": "top",
@@ -2101,7 +2139,7 @@ async function boot() {
         // 势力名（沿地图旋转）
         { id: "flabel", type: "symbol", source: "flabel",
           layout: {
-            "text-field": initialLabels ? factionLabel : "",
+            "text-field": factionLabel,
             "text-font": ["NotoSansRegular"],
             "text-size": ["interpolate", ["linear"], ["zoom"], 4, 13, 9, 23, 13, 52],
             "text-rotate": 0,
@@ -2182,6 +2220,19 @@ async function boot() {
     antialias: true,
     renderWorldCopies: false,
     fadeDuration: 120,
+  };
+  const mapStyle = mapOptions.style;
+  // 同一个相机先绘制可点的星球、领土和战线，再按原顺序加入其余图层。
+  const coreIds = new Set(["bg", "sector-fill", "sector-line", "supply-base", "attack-line", "planet-core",
+    ...SUPPLY_GRAD_LAYERS.map(layer => layer.id)]);
+  const coreLayers = mapStyle.layers.filter(layer => coreIds.has(layer.id));
+  const coreSources = new Set(coreLayers.map(layer => layer.source).filter(Boolean));
+  MAP = new maplibregl.Map({
+    ...mapOptions,
+    style: {
+      ...mapStyle, layers: coreLayers,
+      sources: Object.fromEntries(Object.entries(mapStyle.sources).filter(([id]) => coreSources.has(id))),
+    },
   });
 
   MAP.addControl(new maplibregl.NavigationControl({ visualizePitch: true, showCompass: true }), "bottom-right");
@@ -2199,8 +2250,37 @@ async function boot() {
     console.error("[星图] map load 事件超时未触发 —— 请检查图层样式表达式是否合法");
   }, 25000);
 
-  MAP.on("load", async () => {
-    mapLoaded = true; clearTimeout(loadGuard);
+  MAP.once("load", () => {
+    mapLoaded = true;
+    clearTimeout(loadGuard);
+    finishBoot();
+    // 先让浏览器呈现可交互的底图，加载详情不会替换地图实例或重置用户视角。
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      addDetailLayers().catch(e => console.warn("[星图] 叠加图层加载失败", e));
+    }));
+  });
+
+  async function addDetailLayers() {
+    for (const [id, source] of Object.entries(mapStyle.sources)) {
+      if (!coreSources.has(id)) MAP.addSource(id, source);
+    }
+    const showLabels = labelsReady;
+    let nextId;
+    for (let i = mapStyle.layers.length - 1; i >= 0; i--) {
+      let layer = mapStyle.layers[i];
+      if (!coreIds.has(layer.id)) {
+        if (!showLabels && (layer.id === "planet-label" || layer.id === "flabel")) {
+          layer = { ...layer, layout: { ...layer.layout, "text-field": "" } };
+        }
+        MAP.addLayer(layer, nextId);
+      }
+      nextId = layer.id;
+    }
+    syncDetailControls();
+    if (!showLabels) labelFontTask.then(() => {
+      MAP.setLayoutProperty("planet-label", "text-field", planetLabel);
+      MAP.setLayoutProperty("flabel", "text-field", factionLabel);
+    });
     // 反攻箭头图标（SDF，可着色）
     // 说明：attack-arrow 图层里 "icon-image":"arrow-head" 是**静态字符串**，
     // MapLibre 在 load 之前的样式校验阶段就会去解析它，所以必须让图片尽早可用。
@@ -2234,10 +2314,6 @@ async function boot() {
     } catch (e) { console.warn("[箭头] arrow-head 注册失败", e); }
     try { MAP.setPaintProperty("attack-arrow", "icon-color", "rgba(255,120,120,.95)"); } catch (_) {}
 
-    if (!initialLabels) labelFontTask.then(() => {
-      MAP.setLayoutProperty("planet-label", "text-field", planetLabel);
-      MAP.setLayoutProperty("flabel", "text-field", factionLabel);
-    });
     // 地图先开放操作。异步编码保留星空的透明通道，避免同步生成大段 PNG data URL。
     async function addStarfield() {
       try {
@@ -2276,8 +2352,13 @@ async function boot() {
         $("srcnote").textContent = "图标：未启用（纯色圆点渲染）";
         return;
       }
-      $("srcnote").textContent = "图标：正在分批部署 " + files.length + " 个星球图标…";
-      await pool(files, 6, async (file) => {
+      $("srcnote").textContent = "图标：正在部署 " + files.length + " 个星球图标…";
+      try { await installPlanetAtlas(MAP, await atlasDownload, files); }
+      catch (e) { console.warn("[图标] 图集不可用，改用单张图标", e); }
+      const remaining = files.filter(file => !MAP.hasImage(file));
+      ok = files.length - remaining.length;
+      MAP.setLayoutProperty("planet-icon", "icon-image", ["get", "icon"]);
+      await pool(remaining, 6, async (file) => {
         const res = await loadPlanetIcon(ICON_DIR + file);
         if (!res) { bad++; return; }
         try {
@@ -2295,13 +2376,10 @@ async function boot() {
       $("srcnote").textContent = "部分星球图标未能部署，已保留圆点显示";
     });
 
-    // 等待地图样式更新后的下一帧再退场；不等待全部星球图标。
-    await nextPaint();
-    finishBoot();
     if (window.requestIdleCallback) requestIdleCallback(addStarfield, { timeout: 800 });
     else requestAnimationFrame(() => requestAnimationFrame(addStarfield));
     initFXLayer(planetFC);
-  });
+  }
 
   /* ---- 星球效果图标浮层 ----
      把势力变种 / SEAF / DSS 等效果以小图标显示在星球旁边（参考 companion）。
@@ -2459,7 +2537,7 @@ async function boot() {
     schedule();
   }
 
-  bindUI(data, planets);
+  const syncDetailControls = bindUI(data, planets);
 }
 
 /* -------------------------------------------------------------- UI 交互 ---- */
@@ -3252,11 +3330,12 @@ window.__map = MAP;                        // 地图实例（自检用：图层/
     return ["in", ["get", "owner"], ["literal", list]];
   }
   function setLayerVis(id, on) {
-    try { MAP.setLayoutProperty(id, "visibility", on ? "visible" : "none"); } catch (_) {}
+    if (MAP.getLayer(id)) MAP.setLayoutProperty(id, "visibility", on ? "visible" : "none");
   }
   function applyFactionFilter() {
     const f = ownerFilterExpr();
     for (const id of ["planet-shadow", "planet-glow", "planet-glow-in", "planet-core", "planet-hot", "planet-def", "planet-tac", "planet-event", "planet-icon", "planet-label"]) {
+      if (!MAP.getLayer(id)) continue;
       try { MAP.setFilter(id, id === "planet-def" ? ["all", f, ["==", ["get", "isDef"], 1]]
                         : id === "planet-tac" ? ["all", f, [">", ["get", "tacCount"], 0]]
                         : id === "planet-event" ? ["all", f, ["==", ["get", "isEvent"], 1]]
@@ -3330,6 +3409,10 @@ window.__map = MAP;                        // 地图实例（自检用：图层/
     if (isMobile() && !document.body.classList.contains("aside-collapsed") && e.target.closest("#map"))
       setAside(true);
   }, { passive: true });
+  return () => {
+    if (ACTIVE_FACTIONS.size !== FACTION_KEYS.length) applyFactionFilter();
+    applyLayerToggles();
+  };
 }
 
 /* ---------------------------------------------------------------- 启动 ---- */

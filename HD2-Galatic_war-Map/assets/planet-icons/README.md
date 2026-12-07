@@ -2,6 +2,8 @@
 
 galaxy-map-v2.html 的星球图标本地缓存（MapLibre symbol 层用作 WebGL 纹理）。
 
+星图从 `atlas/index.json` 和其中指定的 PNG 图集读取原图像素。更新 PNG 或星球索引后，在仓库根目录运行 `python scripts/build_galaxy_map_atlas.py`（需 Pillow），随原图一起提交生成的索引和图集。未收入图集的星球仍可使用对应的 PNG。
+
 ## 来源与许可
 
 - **来源**：[helldivers.wiki.gg](https://helldivers.wiki.gg/) 的 `File:<星球名>_Planet_Icon.png`
