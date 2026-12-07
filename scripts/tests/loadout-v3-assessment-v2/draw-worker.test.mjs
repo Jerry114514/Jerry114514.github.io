@@ -10,7 +10,7 @@ globalThis.self=globalThis;
 globalThis.postMessage=value=>parentPort.postMessage(value);
 let generation=0;
 globalThis.fetch=async (url,options)=>{
-  parentPort.postMessage({type:'fetch',url:String(url),cache:options.cache});
+  parentPort.postMessage({type:'fetch',url:String(url),cache:options.cache,priority:options.priority});
   const data=JSON.parse(readFileSync(new URL(url),'utf8'));
   if(String(url).endsWith('/equipment.json')){
     if(workerData.neverPass)data.scenario.heavy_targets=['test_missing_target'];
@@ -36,11 +36,12 @@ function harness(options={}){
 
 test('real worker loads only current model, draws, replaces without scores and changes hash on reload',async()=>{
   const h=harness();try{
-    await h.wait(m=>m.type==='boot');h.post({type:'init',request_id:1});
+    await h.wait(m=>m.type==='boot');h.post({type:'init',request_id:1,priority:'low'});
     const ready=await h.wait(m=>m.type==='ready'&&m.request_id===1);
     assert.equal(ready.integration.assessment.ready,true);assert.equal(ready.catalog.equipment.length,201);
     assert.deepEqual(h.messages.filter(m=>m.type==='fetch').map(m=>m.url.split('/').pop()).sort(),['catalog.json','equipment.json']);
     assert.ok(h.messages.filter(m=>m.type==='fetch').every(m=>m.cache==='no-cache'));
+    assert.deepEqual(h.messages.filter(m=>m.type==='fetch').map(m=>m.priority),['low','low']);
     h.post({type:'start',request_id:2,model_hash:ready.model_hash,options:{mode:'assessment',seed:42}});
     const a=(await h.result(2)).value;assert.equal(a.status,'ASSESSMENT_PASS');
     h.post({type:'start',request_id:3,model_hash:ready.model_hash,options:{mode:'assessment',seed:42}});
@@ -52,6 +53,7 @@ test('real worker loads only current model, draws, replaces without scores and c
     assert.notEqual(replaced.loadout.primary,a.loadout.primary);
     h.post({type:'init',request_id:6});const newer=await h.wait(m=>m.type==='ready'&&m.request_id===6);
     assert.notEqual(newer.model_hash,ready.model_hash);
+    assert.deepEqual(h.messages.filter(m=>m.type==='fetch').map(m=>m.priority),['low','low','auto','auto']);
     h.post({type:'start',request_id:7,model_hash:ready.model_hash,options:{mode:'assessment'}});
     assert.match((await h.wait(m=>m.type==='error'&&m.request_id===7)).message,/版本/);
   }finally{await h.worker.terminate();}

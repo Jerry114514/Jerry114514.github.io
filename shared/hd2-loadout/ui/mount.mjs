@@ -77,11 +77,11 @@ export function mount(root) {
     root.querySelectorAll('[data-slot]').forEach(b => b.disabled = !catalog || loading || busy || b.dataset.act !== 'lock' && isLocked(b.dataset.slot));
     root.querySelectorAll('[data-equipment]').forEach(b=>b.disabled=loading);
   }
-  function reload() {
+  function reload(priority = 'auto') {
     initRequest=++request;busy=false;paused=false;loading=true;uiExplaining=false;certificate=null;gaps=null;catalog=undefined;profiles=undefined;hash=undefined;coverage=undefined;production=null;practical=null;assessment=null;
     if(find('dialog').open)find('dialog').close();
     say(blackBox?'正在加载装备…':'正在重新校验装备资料，原认证已作废。');renderCards();
-    worker.postMessage({type:'init',request_id:initRequest,black_box:blackBox});
+    worker.postMessage({type:'init',request_id:initRequest,black_box:blackBox,priority});
   }
   function isLocked(slot) { return slot.startsWith('stratagem:') ? locks.stratagems?.[Number(slot.split(':')[1])] : locks[slot]; }
   function idAt(slot) { return slot.startsWith('stratagem:') ? current.stratagems[Number(slot.split(':')[1])] : current[slot]; }
@@ -277,7 +277,7 @@ export function mount(root) {
   });
   find('search').addEventListener('input',renderPool);
   find('dialog').addEventListener('cancel',event=>{event.preventDefault();closeDialog();});
-  reload();
+  reload(root.dataset.loadPriority === 'low' ? 'low' : 'auto');
   return {destroy(){worker.terminate();root.dataset.mounted='';}};
 }
 for (const root of document.querySelectorAll('[data-hd2-loadout]')) mount(root);
