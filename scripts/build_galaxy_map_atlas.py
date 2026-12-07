@@ -13,19 +13,25 @@ ROOT = Path(__file__).resolve().parents[1] / "HD2-Galatic_war-Map/assets/planet-
 def layout():
     names = sorted(set(json.loads((ROOT / "index.json").read_bytes()).values()))
     sizes = {}
+    versions = {}
     signature = hashlib.sha256()
     for name in names:
+        if Path(name).name != name or "/" in name or "\\" in name or not name.endswith(".png"):
+            raise ValueError(f"Invalid icon filename: {name}")
         source = (ROOT / name).read_bytes()
         if source[:8] != b"\x89PNG\r\n\x1a\n" or source[12:16] != b"IHDR":
             raise ValueError(f"Invalid PNG: {name}")
         sizes[name] = struct.unpack(">II", source[16:24])
-        signature.update(name.encode() + b"\0" + hashlib.sha256(source).digest())
+        digest = hashlib.sha256(source)
+        versions[name] = digest.hexdigest()[:16]
+        signature.update(name.encode() + b"\0" + digest.digest())
     if not sizes:
         raise ValueError("Planet icon index is empty")
     cell = max(max(size) for size in sizes.values())
     columns = math.ceil(math.sqrt(len(names)))
     dimensions = (columns * cell, math.ceil(len(names) / columns) * cell)
-    regions = {name: [i % columns * cell, i // columns * cell, *sizes[name]] for i, name in enumerate(names)}
+    regions = {name: [i % columns * cell, i // columns * cell, *sizes[name], versions[name]]
+               for i, name in enumerate(names)}
     return dimensions, regions, signature.hexdigest()
 
 
@@ -51,7 +57,7 @@ def main():
     from PIL import Image
 
     texture = Image.new("RGBA", dimensions)
-    for name, (x, y, _, _) in regions.items():
+    for name, (x, y, _, _, _) in regions.items():
         with Image.open(ROOT / name) as icon:
             texture.paste(icon.convert("RGBA"), (x, y))
 

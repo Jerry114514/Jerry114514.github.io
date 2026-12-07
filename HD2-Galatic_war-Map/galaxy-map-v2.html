@@ -19,7 +19,11 @@ const mapCore = Promise.all([
   mapJSON("./tables/starmap.json").catch(() => null),
 ]);
 mapCore.catch(() => {}); // boot 接管前也能安全收到请求失败。
-const mapIconIndex = mapJSON("./assets/planet-icons/index.json").catch(() => ({}));
+const mapIconIndex = mapJSON("./assets/planet-icons/index.json", { cache: "no-cache" }).catch(() => ({}));
+const atlasDir = "./assets/planet-icons/atlas/";
+const atlasIndex = mapJSON(atlasDir + "index.json", { cache: "no-cache" }).catch(() => null);
+const planetParam = new URLSearchParams(location.search).get("planet");
+const linkedPlanetIndex = planetParam?.trim() ? Number(planetParam) : NaN;
 </script>
   <meta name="description" content="绝地潜兵2（Helldivers 2）银河星图：逐星还原的银河战争地图，含星球解放度、补给线、入侵战役连线、星球下属区域（城市 / 超大型工厂）与在线玩家热力。">
   <!-- SEO / 社交分享（2026-09-25 统一补齐：robots + Open Graph + Twitter Card + JSON-LD） -->
@@ -45,7 +49,7 @@ const mapIconIndex = mapJSON("./assets/planet-icons/index.json").catch(() => ({}
   ============================================================
   渲染层：MapLibre GL JS v4.7.1（WebGL），真实 3D 透视（pitch 48°）
   分层数据源，参考 helldiverscompanion 星图的图层结构
-  星球图标：本地缓存 assets/planet-icons/（fetch_planet_icons.py 落库，缺失回退纯色圆点）
+  星球图标：assets/planet-icons/ 的原图和 PNG 图集；缺图时保留阵营色圆点
   效果图标：本地 assets/effect-icons/（势力变种 / DSS 战术行动）
   中文字形：复用 HD2_Wiki 的思源黑体，经 localIdeographFontFamily 本地渲染（不下载 CJK 字形）
 
@@ -705,9 +709,12 @@ function pngSizeFromBuffer(buf) {
 
 // 单次请求完成尺寸读取与解码：返回 { image, pixelRatio }，pixelRatio 归一化到 32 CSS px。
 // 旧流程先 fetch PNG 头、再用 Image 请求同一路径；这里复用同一份 Blob，避免重复请求。
-async function loadPlanetIcon(url) {
+async function loadPlanetIcon(file, manifest, priority = "auto") {
   try {
-    const r = await fetch(url, { cache: "force-cache" });
+    const version = manifest?.icons?.[file]?.[4];
+    const versioned = /^[0-9a-f]{16}$/.test(version || "");
+    const url = ICON_DIR + encodeURIComponent(file) + (versioned ? "?v=" + version : "");
+    const r = await fetch(url, { cache: versioned ? "force-cache" : "no-cache", priority });
     if (!r.ok) return null;
     const buf = await r.arrayBuffer();
     const dim = pngSizeFromBuffer(buf);
@@ -727,11 +734,25 @@ async function loadPlanetIcon(url) {
   } catch (_) { return null; }
 }
 // 图集保留各原图的 RGBA 像素和大小。只解码一次，按原宽度把每颗星球归一到 32 CSS px。
+async function loadOverviewIcons(planets) {
+  const [index, manifest] = await Promise.all([mapIconIndex, atlasIndex]);
+  const selected = planets.find(p => p.index === linkedPlanetIndex) || planets.find(p => p.index === 0);
+  const busiest = [...planets].sort((a, b) => (b.players || 0) - (a.players || 0) || a.index - b.index);
+  const files = new Set();
+  for (const planet of [selected, ...busiest]) {
+    const file = planetIconFile(planet, index);
+    if (file) files.add(file);
+    if (files.size === 3) break;
+  }
+  return [...files].map(file => ({ file, image: loadPlanetIcon(file, manifest, "high") }));
+}
+
 async function fetchPlanetAtlas() {
-  const dir = "./assets/planet-icons/atlas/";
-  const { image, icons } = await mapJSON(dir + "index.json", { priority: "low" });
+  const manifest = await atlasIndex;
+  if (!manifest) return null;
+  const { image, icons } = manifest;
   if (!/^planets-[0-9a-f]{16}\.png$/.test(image) || !icons) throw new Error("星球图集索引无效");
-  const response = await fetch(dir + image, { priority: "low" });
+  const response = await fetch(atlasDir + image, { cache: "force-cache", priority: "low" });
   if (!response.ok) throw new Error("星球图集 HTTP " + response.status);
   return { icons, blob: await response.blob() };
 }
@@ -749,7 +770,7 @@ async function installPlanetAtlas(map, atlas, files) {
     let slice = performance.now();
     for (const file of files) {
       const rect = atlas.icons[file];
-      if (!Array.isArray(rect) || rect.length !== 4 || !rect.every(Number.isInteger)) continue;
+      if (!Array.isArray(rect) || rect.length < 4 || !rect.slice(0, 4).every(Number.isInteger)) continue;
       const [x, y, width, height] = rect;
       if (x < 0 || y < 0 || width < 1 || height < 1 || x + width > canvas.width || y + height > canvas.height) continue;
       const data = new Uint8Array(width * height * 4);
@@ -757,6 +778,8 @@ async function installPlanetAtlas(map, atlas, files) {
         const start = ((y + row) * canvas.width + x) * 4;
         data.set(pixels.subarray(start, start + width * 4), row * width * 4);
       }
+      // 同名小图可能跨越两次发布。最终纹理和尺寸以这份有内容哈希的图集为准。
+      if (map.hasImage(file)) map.removeImage(file);
       map.addImage(file, { width, height, data }, { pixelRatio: width / 32 });
       if (performance.now() - slice > 8) {
         await new Promise(requestAnimationFrame);
@@ -867,9 +890,12 @@ function ring(coords) { const r = coords.slice(); if (r.length) r.push(r[0]); re
 let ICON_INDEX = null;
 const iconIndexReady = mapIconIndex.then(index => { ICON_INDEX = index; });
 const ICON_DIR = "./assets/planet-icons/";
-function planetIconFile(name) {
-  const key = String(name || "").trim().toUpperCase();
-  return ICON_INDEX?.[key] || "";
+function envelopedByVoid(planet) {
+  return (planet?.activeEffects || []).includes(1376);
+}
+function planetIconFile(planet, index = ICON_INDEX) {
+  if (!planet || envelopedByVoid(planet)) return "";
+  return index?.[String(planet.name || "").trim().toUpperCase()] || "";
 }
 
 /* ------------------------------------------------------ 阵营图标（SVG） ---- */
@@ -1159,11 +1185,18 @@ async function boot() {
   try {
     [data, wpRaw, star] = await mapCore;
   } catch (e) {
+    maplibregl.clearPrewarmedResources();
     failBoot("数据加载失败", e.message || "请检查网络连接后刷新重试");
     return;
   }
   setMsg("正在同步星图资料…", "星球 · 星区 · 补给线", 2);
-  const atlasDownload = fetchPlanetAtlas().catch(() => null);
+  // 书签目标（默认超级地球）和最繁忙的战场先走小图；即使图集很慢也能先认出它们。
+  const overviewIcons = loadOverviewIcons(data.planets || []).catch(() => []);
+  // 让小图先占到带宽；即使某个小图或其索引停滞，大图集也会独立启动。
+  const firstPreview = overviewIcons.then(requests => requests.length ? Promise.race(requests.map(r => r.image)) : null);
+  const atlasDownload = Promise.race([firstPreview, new Promise(resolve => setTimeout(resolve, 150))])
+    .then(fetchPlanetAtlas).catch(() => null);
+  let allIconsEnabled = false;
   // 星区/星球中文映射（tables/starmap.json；缺失时回退英文，不致命）
   // 官方 API 与 hd2dev 的星区拼写不一致，沿用 index.html 的别名表桥接
   const SECTOR_ALIASES = {
@@ -1327,17 +1360,20 @@ async function boot() {
   const planetFC = fc(planets.map(p => {
     const libPct = p.maxHealth > 0 ? Math.max(0, Math.min(100, (1 - p.health / p.maxHealth) * 100)) : 0;
     const tac = (TACBY[p.index] || []).map(t => t.title);
+    const nameCn = PL_CN[String(p.name || "").toUpperCase()] || "";
+    const inVoid = envelopedByVoid(p);
     return {
       type: "Feature", geometry: pt(p.position.x, p.position.y),
       properties: {
         index: p.index, name: p.name || ("#" + p.index),
-        nameCn: PL_CN[String(p.name || "").toUpperCase()] || "",
+        nameCn: inVoid ? (nameCn || p.name || "#" + p.index) + " · 寂域" : nameCn,
+        ...(inVoid ? { void: 1 } : {}),
         owner: p.currentOwner || "None", ownerCn: OWN_CN[p.currentOwner] || (p.currentOwner || "未知"),
         color: OWNER_COLOR[p.currentOwner] || "#64748b",
         sector: p.sector || "", sectorCn: secCnByPlanet(p),
         players: p.players || 0, lib: +libPct.toFixed(1),
         tacCount: tac.length, tacTitle: tac.join(" / "),
-        icon: planetIconFile(p.name) || "",
+        icon: planetIconFile(p),
         // 有可显示效果图标（去重后）的星球，供浮动图标层使用
         fx: fxOf(p).length,
         isDef: (data.campaigns || []).some(c => c.campaignType === "defense" && c.planet && c.planet.index === p.index) ? 1 : 0,
@@ -2051,10 +2087,10 @@ async function boot() {
         // 故 icon-size 一律按本层半径换算，改这里即可同时放大图标与 hover 区。
         { id: "planet-core", type: "circle", source: "planets",
           paint: {
-            "circle-color": ["get", "color"],
+            "circle-color": ["case", ["has", "void"], "#20132e", ["get", "color"]],
             "circle-radius": PLANET_RADIUS_EXPR,
             "circle-opacity": dim(1),
-            "circle-stroke-color": "rgba(0,0,0,.55)",
+            "circle-stroke-color": ["case", ["has", "void"], "#d8a7ff", "rgba(0,0,0,.55)"],
             "circle-stroke-width": ["interpolate", ["linear"], ["zoom"], 4, .6, 9, 1.2, 13, 1.8],
             "circle-stroke-opacity": dim(1),
           } },
@@ -2223,7 +2259,7 @@ async function boot() {
   };
   const mapStyle = mapOptions.style;
   // 同一个相机先绘制可点的星球、领土和战线，再按原顺序加入其余图层。
-  const coreIds = new Set(["bg", "sector-fill", "sector-line", "supply-base", "attack-line", "planet-core",
+  const coreIds = new Set(["bg", "sector-fill", "sector-line", "supply-base", "attack-line", "planet-core", "planet-icon",
     ...SUPPLY_GRAD_LAYERS.map(layer => layer.id)]);
   const coreLayers = mapStyle.layers.filter(layer => coreIds.has(layer.id));
   const coreSources = new Set(coreLayers.map(layer => layer.source).filter(Boolean));
@@ -2254,7 +2290,18 @@ async function boot() {
     mapLoaded = true;
     clearTimeout(loadGuard);
     finishBoot();
-    // 先让浏览器呈现可交互的底图，加载详情不会替换地图实例或重置用户视角。
+    overviewIcons.then(requests => {
+      const visible = [];
+      return Promise.all(requests.map(async ({ file, image }) => {
+        const icon = await image;
+        if (!icon || allIconsEnabled) return;
+        if (!MAP.hasImage(file)) MAP.addImage(file, icon.image, { pixelRatio: icon.pixelRatio });
+        visible.push(file);
+        MAP.setLayoutProperty("planet-icon", "icon-image",
+          ["case", ["in", ["get", "icon"], ["literal", visible.slice()]], ["get", "icon"], ""]);
+      }));
+    }).catch(e => console.warn("[图标] 首批星球图标暂不可用", e));
+    // 详细图层沿用用户当前的相机和筛选。
     requestAnimationFrame(() => requestAnimationFrame(() => {
       addDetailLayers().catch(e => console.warn("[星图] 叠加图层加载失败", e));
     }));
@@ -2281,12 +2328,7 @@ async function boot() {
       MAP.setLayoutProperty("planet-label", "text-field", planetLabel);
       MAP.setLayoutProperty("flabel", "text-field", factionLabel);
     });
-    // 反攻箭头图标（SDF，可着色）
-    // 说明：attack-arrow 图层里 "icon-image":"arrow-head" 是**静态字符串**，
-    // MapLibre 在 load 之前的样式校验阶段就会去解析它，所以必须让图片尽早可用。
-    // 这里把 data-URI 的解码 promise 也纳入 await；若它最终没解码出宽度，
-    // 就用 canvas 画一个同样形状的三角形兜底 —— 保证箭头永远不会变成
-    // 「Image "arrow-head" could not be loaded」而整层不渲染。
+    // 入侵箭头用可着色的 SDF 图标；SVG 解码失败时使用同形状的画布图标。
     try {
       const HEAD = '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 18 18">' +
         '<path d="M2 3 L16 9 L2 15 L5.5 9 Z" fill="#fff"/></svg>';
@@ -2344,7 +2386,7 @@ async function boot() {
     (async () => {
       await iconIndexReady;
       if (!hasIconIndex && Object.keys(ICON_INDEX).length) {
-        for (const f of planetFC.features) f.properties.icon = planetIconFile(f.properties.name);
+        for (const f of planetFC.features) f.properties.icon = planetIconFile(BYIDX[f.properties.index]);
         MAP.getSource("planets").setData(planetFC);
       }
       const files = [...new Set(planetFC.features.map(f => f.properties.icon).filter(Boolean))];
@@ -2357,9 +2399,11 @@ async function boot() {
       catch (e) { console.warn("[图标] 图集不可用，改用单张图标", e); }
       const remaining = files.filter(file => !MAP.hasImage(file));
       ok = files.length - remaining.length;
+      allIconsEnabled = true;
       MAP.setLayoutProperty("planet-icon", "icon-image", ["get", "icon"]);
+      const manifest = await atlasIndex;
       await pool(remaining, 6, async (file) => {
-        const res = await loadPlanetIcon(ICON_DIR + file);
+        const res = await loadPlanetIcon(file, manifest);
         if (!res) { bad++; return; }
         try {
           if (!MAP.hasImage(file)) MAP.addImage(file, res.image, { pixelRatio: res.pixelRatio });
@@ -3158,6 +3202,9 @@ function bindUI(data, planets) {
         `<button type="button" class="btn" data-act="wheel">🎡 轮盘</button>` +
       `</div>`;
     }
+    if (envelopedByVoid(p)) {
+      el.querySelector(".names .nm").append(" · 已被寂域吞噬");
+    }
     el.classList.add("on");
     el.__pcIdx = index;                 // 区域行点击时用它兜底（PC_IDX 可能已被别的监听清空）
     bindRegionRows();
@@ -3248,28 +3295,6 @@ function bindUI(data, planets) {
   window.__rateOf = rateOf;                  // 速率推演（自检用）
   window.__pcSnap = PC_SNAP;                 // 观测快照（自检用）
 window.__map = MAP;                        // 地图实例（自检用：图层/数据源核对，如 attack 源只应含入侵连线）
-  // 深链：?planet=<星球序号> —— 维基「星球索引」页与星球资料页会用这个参数跳回星图。
-  //   boot() 是异步的，这里轮询等 BYIDX 就绪（最多 ~10 秒），到位后聚焦并弹出信息卡。
-  (function deepLink() {
-    /* ⚠ 2026-09-26 修（用户反馈：打开星图页会自动展开「超级地球」信息卡）：
-       旧代码 `Number(new URLSearchParams(location.search).get("planet"))` ——
-       **`get()` 在参数不存在时返回 `null`，而 `Number(null) === 0`**，
-       于是"没有深链"被当成"深链到 0 号星球"，而 0 号正是 SUPER EARTH：
-       每次打开星图都会自动聚焦并弹出超级地球的卡。
-       正确写法：先取原始值、判 `null`，再转数字。 */
-    const raw = new URLSearchParams(location.search).get("planet");
-    if (raw == null || raw.trim() === "") return;
-    const want = Number(raw);
-    if (!Number.isInteger(want) || want < 0) return;
-    let tries = 0;
-    const timer = setInterval(() => {
-      tries++;
-      if (BYIDX && BYIDX[want]) {
-        clearInterval(timer);
-        try { if (window.__focusPlanet) window.__focusPlanet(want); showPlanetCard(want); } catch (_) {}
-      } else if (tries > 40) { clearInterval(timer); }
-    }, 250);
-  })();
   // 点信息卡本身也打开轮盘
   (function bindCardClick() {
     const el = $("planet-card");
@@ -3330,7 +3355,9 @@ window.__map = MAP;                        // 地图实例（自检用：图层/
     return ["in", ["get", "owner"], ["literal", list]];
   }
   function setLayerVis(id, on) {
-    if (MAP.getLayer(id)) MAP.setLayoutProperty(id, "visibility", on ? "visible" : "none");
+    try {
+      if (MAP.getLayer(id)) MAP.setLayoutProperty(id, "visibility", on ? "visible" : "none");
+    } catch (_) { /* 其余图层仍可切换 */ }
   }
   function applyFactionFilter() {
     const f = ownerFilterExpr();
@@ -3390,6 +3417,14 @@ window.__map = MAP;                        // 地图实例（自检用：图层/
     document.body.classList.toggle("aside-collapsed", collapsed);
     requestAnimationFrame(() => { if (MAP) MAP.resize(); });
   };
+  // 书签可指向 0 号超级地球；缺少参数时留在全图。手机上收起抽屉，露出可点的详情卡。
+  if (Number.isInteger(linkedPlanetIndex) && linkedPlanetIndex >= 0 && BYIDX[linkedPlanetIndex]) {
+    MAP.once("load", () => {
+      if (isMobile()) setAside(true);
+      focusPlanet(linkedPlanetIndex);
+      showPlanetCard(linkedPlanetIndex);
+    });
+  }
   $("aside-collapse").addEventListener("click", () => setAside(true));
   $("aside-rail").addEventListener("click", () => setAside(false));
   // 移动端抽屉遮罩：点遮罩收起（与点地图收起同义，但遮罩本身不拦截地图拖动之外的区域）

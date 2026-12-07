@@ -2,7 +2,9 @@
 
 galaxy-map-v2.html 的星球图标本地缓存（MapLibre symbol 层用作 WebGL 纹理）。
 
-星图从 `atlas/index.json` 和其中指定的 PNG 图集读取原图像素。更新 PNG 或星球索引后，在仓库根目录运行 `python scripts/build_galaxy_map_atlas.py`（需 Pillow），随原图一起提交生成的索引和图集。未收入图集的星球仍可使用对应的 PNG。
+更新或新增基础外观时，替换对应 PNG，按需修改 `index.json`。从仓库根目录运行 `python scripts/build_galaxy_map_atlas.py`（需 Pillow），随原图一起提交 `atlas/index.json` 和生成的 PNG。CI 用 `--check` 校验图集和各原图的版本。每次进入星图，浏览器重新验证索引，并按内容版本复用图集和首批小图。图集暂不可用时，星图可以读取各星球的 PNG。
+
+星球的战况来自本次进入时读取的 `data.json`。例如 `activeEffects` 含 1376 时，星图以寂域标记显示该星球，保留详情入口。效果结束后，星图重新显示其基础外观。这类状态变化无需重新生成图集。
 
 ## 来源与许可
 
@@ -14,11 +16,7 @@ galaxy-map-v2.html 的星球图标本地缓存（MapLibre symbol 层用作 WebGL
 
 ## 生成方式
 
-由仓库根目录的 `fetch_planet_icons.py` 生成（幂等，可重跑补齐）：
-
-```sh
-python fetch_planet_icons.py
-```
+原始缩略图的采集脚本存档于 `scripts/archive/fetch_planet_icons.py`。
 
 - 文件名规则：`<大写星球名 空格换下划线>.png`（如 `ACAMAR_IV.png`）
 - `index.json`：`{ "ACAMAR IV": "ACAMAR_IV.png", ... }`（键为 data.json 中的大写原名）
