@@ -803,6 +803,13 @@
     }
     .sector-group.open .sector-chevron { transform: rotate(90deg); }
     .sector-name {
+      appearance: none;
+      background: none;
+      border: 0;
+      padding: 0;
+      color: inherit;
+      font-family: inherit;
+      cursor: inherit;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.05em;

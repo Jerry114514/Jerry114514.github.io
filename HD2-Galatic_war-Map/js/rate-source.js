@@ -122,7 +122,15 @@ window.HD2Recent = (function () {
 
     // 清单每次取新。同一批帧可由浏览器复用，换批或旧清单没有生成时间时重新取。
     const version = opts?.cacheByGeneration && genMs != null ? "?v=" + genMs : "";
-    const frame = file => jsonOrNull(base + "/" + file + version, version ? "default" : "no-store");
+    // 发布产物可附带这一代的整包。旧部署、缺件或批次不符时继续沿用逐文件路径。
+    let files = null;
+    if (version && /^home-frames\.[a-f0-9]{64}\.json$/.test(idx.homeBundle || "")) {
+      const pack = await jsonOrNull(base + "/" + idx.homeBundle, "default");
+      if (pack?.schema === 1 && pack.generatedAt === idx.generatedAt) files = pack.files;
+    }
+    const frame = file => Array.isArray(files?.[file]?.data)
+      ? files[file]
+      : jsonOrNull(base + "/" + file + version, version ? "default" : "no-store");
     const want = (opts && opts.planets) || (idx.planets || []);
     const jobs = want.map(async (i) => {
       const j = await frame("planet_" + i + ".json");
