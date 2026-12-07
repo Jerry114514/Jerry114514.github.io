@@ -1,5 +1,6 @@
 import {contributionScore} from './score-scale.mjs';
 import {isMeleeEquipment} from './score-exclusions.mjs';
+import {isExpendableSupport} from './resources.mjs';
 
 // User-selected role shares. Ability proportions estimate usage, not measured
 // shooting time. The resource plan also measures endurance between pickups.
@@ -60,7 +61,7 @@ export function aggregateRoutineScores(items,policy=DEFAULT_LOADOUT_ENDURANCE_PO
     score_units:'CURRENT_DISPLAY_SCALE'};
 }
 
-export const isHeldEnduranceWeapon=row=>!isMeleeEquipment(row)&&
+export const isHeldEnduranceWeapon=row=>!isMeleeEquipment(row)&&!isExpendableSupport(row)&&
   (['primary','secondary','support'].includes(row.category)||row.facts.holding?.support===true);
 
 export function throwableEnduranceAdditions(rows,model,policy=policyFor(model)) {
@@ -135,6 +136,7 @@ export function assessLoadoutEndurance(rows,model,{reserved_for_heavy=[],resourc
       ['orbital','eagle','deployable'].includes(row.category)?'RED_GREEN_ENDURANCE_ZERO':
       row.endurance.state==='SUPPLY_PROVIDER'?'FINAL_SCORE_FLOOR_HANDLED_AT_END':
       reserved.has(row.equipment_id)?'RESERVED_FOR_HEAVY':
+      isExpendableSupport(row)?'EXPENDABLE_CALL_IN_ADDITION':
       !isHeldEnduranceWeapon(row)?'NOT_A_HELD_ROUTINE_WEAPON':null;
     if(reason){excluded.push({equipment_id:row.equipment_id,reason});continue;}
     items.push({...baselineWeaponEndurance(row,model),role_scores:routineRoleScores(row,model,policy)});

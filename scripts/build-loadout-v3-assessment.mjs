@@ -16,6 +16,7 @@ import {bindUtility} from '../shared/hd2-loadout/assessment-v2/utility.mjs';
 import {bindMountedFeeds} from '../shared/hd2-loadout/assessment-v2/mounted.mjs';
 import {assessEquipmentEndurance,attachEnduranceScore} from '../shared/hd2-loadout/assessment-v2/endurance.mjs';
 import {equipmentHeavy,equipmentDemolition} from '../shared/hd2-loadout/assessment-v2/equipment-review.mjs';
+import {expendableProfile,applyExpendableScores} from '../shared/hd2-loadout/assessment-v2/expendable.mjs';
 import {REVIEW_SCALE} from '../shared/hd2-loadout/assessment-v2/score-scale.mjs';
 import {DEFAULT_LOADOUT_ENDURANCE_POLICY} from '../shared/hd2-loadout/assessment-v2/loadout-endurance.mjs';
 import {bindReviewedMechanisms} from '../shared/hd2-loadout/assessment-v2/mechanism-bindings.mjs';
@@ -215,6 +216,7 @@ const inputPaths = ['shared/hd2-loadout/assessment-v2/mechanism-bindings.mjs','d
   'shared/hd2-loadout/assessment-v2/coverage.mjs','shared/hd2-loadout/assessment-v2/mounted.mjs','shared/hd2-loadout/assessment-v2/endurance.mjs',
   'shared/hd2-loadout/assessment-v2/equipment-review.mjs','shared/hd2-loadout/assessment-v2/demolition.mjs',
   'shared/hd2-loadout/assessment-v2/heavy-eligibility.mjs',
+  'shared/hd2-loadout/assessment-v2/expendable.mjs',
   'shared/hd2-loadout/assessment-v2/manual-scores.mjs','shared/hd2-loadout/assessment-v2/manual-scores.json',
   'shared/hd2-loadout/assessment-v2/dimension-scores.mjs',
   'shared/hd2-loadout/assessment-v2/endurance-total.mjs',
@@ -235,6 +237,7 @@ for (const row of equipment) {
 }
 for(const row of equipment)attachEnduranceScore(row,byId.get(scenario.endurance_score.reference_id),result);
 for(const row of equipment) {
+  applyExpendableScores(row,expendableProfile(sourceById.get(row.equipment_id),row,scenario),scenario);
   row.automatic_assessments=assessAutomatic(row,result);
   for(const a of row.automatic_assessments)row.dimensions[a.role]={state:a.contribution.status==='KNOWN'?'ENGINEERING_ESTIMATE':'UNRESOLVED',
     score:a.contribution.value,contribution_kind:'AUXILIARY_ADDITION',reason:a.contribution.reason,scope:'AUTOMATIC_BACKPACK; NOT_HELD_GUN'};

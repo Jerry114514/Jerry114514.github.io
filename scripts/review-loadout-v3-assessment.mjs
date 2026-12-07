@@ -18,7 +18,7 @@ const examples = [
     stratagems: ['support_mg_43_machine_gun', 'backpack_b_1_supply_pack', 'eagle_airstrike', 'orbital_gas_strike']},
   {name: '互斥：无后座的弹药背包与补包', primary: 'ar_23_liberator', secondary: 'gp_20_ultimatum', grenade: 'g_6_frag',
     stratagems: ['heavy_support_gr_8_recoilless_rifle', 'backpack_b_1_supply_pack', 'eagle_airstrike', 'orbital_gas_strike']},
-  {name: '四发突击兵：同一库存完成双重甲', primary: 'ar_23a_liberator_carbine', secondary: 'gp_31_grenade_pistol', grenade: 'g_6_frag',
+  {name: '四发突击兵的双重甲余量', primary: 'ar_23a_liberator_carbine', secondary: 'gp_31_grenade_pistol', grenade: 'g_6_frag',
     stratagems: ['support_mls_4x_commando', 'backpack_b_1_supply_pack', 'eagle_airstrike', 'orbital_gas_strike']},
   {name: '续航分工：三叉戟、毒矛与通牒，未携带补给设备', primary: 'las_13_trident', secondary: 'gp_20_ultimatum', grenade: 'g_48_giga_grenade',
     stratagems: ['support_spear', 'orbital_gas_strike', 'deployable_gas_mines', 'deployable_flame_sentry']},
@@ -126,6 +126,7 @@ for (const r of results) {
   if (r.gates?.shared_resources?.first_wave_actions) rows.push(`轻中方案：${r.gates.shared_resources.plan_policy}；清杂用 ${r.gates.shared_resources.light_weapon}，反中用 ${r.gates.shared_resources.medium_weapons.join('、')}。共享弹药账已实际执行，此项仅验证方案能否付出资源，不再生成续航分；完成 ${r.gates.shared_resources.completed_actions}/${r.gates.shared_resources.actions_per_wave*r.gates.shared_resources.probe_limit_waves} 个有限弹药动作，探测上限为 ${r.gates.shared_resources.probe_limit_waves} 波；达到上限只代表至少能完成这些波次。`, '');
   if (r.role_plan) rows.push('通牒/千兆保留反重。矛枪的毒云已计入矛枪自身清杂能力，焦土自身评分不因携带矛枪而改变；整套仅做职责覆盖与共用库存检查。用户的实际分工作定性参考，不模拟跨武器补刀流程。', '');
   const titans = r.gates?.heavy_pair?.cases?.find(c => c.targets.every(t => t === 'bile_titan'));
+  if (titans?.reason === 'DISPOSABLE_PAIR_HAS_NO_VERIFIED_MARGIN') rows.push('双泰坦的满弹方案用尽了次抛弹药。少一发后，整套配装缺少能在20秒内完成的替代路线。', '');
   if (titans?.status === 'PASS' && titans.plan.every(p => p.weapon_id === 'g_123_thermite')) rows.push(
     `双泰坦路线：每只头部粘附${titans.plan[0].rounds}颗铝热，共${titans.plan.reduce((n, p) => n + p.rounds, 0)}颗；取用${titans.supplies_taken.length}次补给；当前工程时序${(titans.elapsed_ms / 1000).toFixed(1)}秒。投掷和取补给占用双手，已粘附的爆炸独立倒计时；只计头部爆伤，不借用燃烧叠加或额外部位。`, '');
   if (r.unresolved_strategic_equipment?.length) rows.push('尚缺关键机制字段的红绿：' + r.unresolved_strategic_equipment.map(id => model.equipment.find(e => e.equipment_id === id).name).join('、') + '。', '');

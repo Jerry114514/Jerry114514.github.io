@@ -1,4 +1,4 @@
-import {executeResourcePlan} from './resources.mjs';
+import {executeResourcePlan, expendableStockTrials, isExpendableSupport} from './resources.mjs';
 import {projectileService, ordinaryModes, mediumRequest, statusTargetRequest} from './projectile.mjs';
 import {repeatedBlastRoutes} from './blast-routes.mjs';
 import {heavyEligibility} from './heavy-eligibility.mjs';
@@ -96,7 +96,7 @@ export function assessMixedEndurance(rows, model, {require_role_floors = false, 
   const {scenario, targets, ap} = model;
   const weapons = resourceWeapons(rows), providers = supplyProviders(rows, scenario);
   const owners = new Set(weapons.map(w => w.equipment_id ?? w.id));
-  const shooters = rows.filter(row => owners.has(row.equipment_id) && row.capabilities.status === 'PROJECTILE_ESTIMATE');
+  const shooters = rows.filter(row => owners.has(row.equipment_id) && !isExpendableSupport(row) && row.capabilities.status === 'PROJECTILE_ESTIMATE');
   const chaffTargets = scenario.chaff.map(({id, count}) => ({target: targets[id], count}));
   const mediumTargets = scenario.medium.map(({id, count}) => ({target: targets[id], count}));
   const choices = shooters.map(row => ({row,
@@ -240,29 +240,51 @@ export function heavyRoutes(row, targetId, model, {incidental_only=false}={}) {
   return routes;
 }
 
+function fastestHeavyPair(routes, targets, weapons, providers, scenario) {
+  let best = null;
+  for (const first of routes[targets[0]]) for (const second of routes[targets[1]]) {
+    const pair = [{...first, target_id: 'first'}, {...second, target_id: 'second'}];
+    for (const order of [pair, [...pair].reverse()]) {
+      const plan = order.map(route => ({...route, switch_ms: scenario.weapon_switch_ms}));
+      const result = executeResourcePlan({weapons, providers, deadline_ms: scenario.heavy_seconds * 1000,
+        targets: {first: {hp: first.target_hp ?? 1}, second: {hp: second.target_hp ?? 1}}, steps: plan});
+      if (result.status === 'COMPLETED' && (!best || result.elapsed_ms < best.elapsed_ms)) best = {...result, plan};
+    }
+  }
+  return best;
+}
+
 export function assessHeavyPairs(rows, model) {
   const weapons = resourceWeapons(rows), available = new Set(weapons.map(w => w.equipment_id ?? w.id));
   const providers = supplyProviders(rows, model.scenario);
+  const stockTrials = expendableStockTrials(rows, weapons);
   const roster = model.scenario.heavy_targets;
   const routes = Object.fromEntries(roster.map(id => [id, rows.filter(r => available.has(r.equipment_id)).flatMap(row => heavyRoutes(row, id, model))]));
   const cases = [];
   for (let a = 0; a < roster.length; a++) for (let b = a; b < roster.length; b++) {
     const targets = [roster[a], roster[b]];
-    let best = null;
-    for (const first of routes[targets[0]]) for (const second of routes[targets[1]]) {
-      const pair = [{...first, target_id: 'first'}, {...second, target_id: 'second'}];
-      for (const order of [pair, [...pair].reverse()]) {
-        const plan = order.map(route => ({...route, switch_ms: model.scenario.weapon_switch_ms}));
-        const result = executeResourcePlan({weapons, providers, deadline_ms: model.scenario.heavy_seconds * 1000,
-          targets: {first: {hp: first.target_hp ?? 1}, second: {hp: second.target_hp ?? 1}}, steps: plan});
-        if (result.status === 'COMPLETED' && (!best || result.elapsed_ms < best.elapsed_ms)) best = {...result, plan};
-      }
-    }
-    cases.push(best ? {targets, status: 'PASS', elapsed_ms: best.elapsed_ms, supplies_taken: best.supplies_taken,
-      actions: best.state.trace, ammo_remaining: best.state.resources, plan: best.plan,
-      neutralized_at_ms: Object.fromEntries(Object.entries(best.state.targets).map(([id, t]) => [id, t.neutralized_at]))}
-      : {targets, status: 'UNKNOWN', reason: 'NO_COMPLETED_RELIABLE_PLAN',
+    const best = fastestHeavyPair(routes, targets, weapons, providers, model.scenario);
+    if (!best) {
+      cases.push({targets, status: 'UNKNOWN', reason: 'NO_COMPLETED_RELIABLE_PLAN',
         search_scope: 'PARTIAL_ROUTES; FAILED_SEARCH_IS_NOT_PROVEN_IMPOSSIBILITY'});
+      continue;
+    }
+    // Removing a round from a weapon the nominal plan never fires cannot
+    // invalidate that plan. For every one it does use, allow a different pair
+    // of routes, including a switch to another equipped weapon.
+    const checks = stockTrials.filter(t => best.plan.some(p => p.weapon_id === t.weapon_id)).map(trial => {
+      const retry = fastestHeavyPair(routes, targets, trial.weapons, providers, model.scenario);
+      return retry ? {weapon_id: trial.weapon_id, status: 'PASS', elapsed_ms: retry.elapsed_ms,
+        plan: retry.plan, supplies_taken: retry.supplies_taken}
+        : {weapon_id: trial.weapon_id, status: 'UNKNOWN'};
+    });
+    const reliable = checks.every(c => c.status === 'PASS');
+    cases.push({targets, status: reliable ? 'PASS' : 'UNKNOWN',
+      ...(!reliable ? {reason: 'DISPOSABLE_PAIR_HAS_NO_VERIFIED_MARGIN'} : {}),
+      ...(checks.length ? {one_round_short: checks} : {}),
+      elapsed_ms: best.elapsed_ms, supplies_taken: best.supplies_taken,
+      actions: best.state.trace, ammo_remaining: best.state.resources, plan: best.plan,
+      neutralized_at_ms: Object.fromEntries(Object.entries(best.state.targets).map(([id, t]) => [id, t.neutralized_at]))});
   }
   return {status: cases.every(c => c.status === 'PASS') ? 'PASS' : cases.some(c => c.status === 'FAIL') ? 'FAIL' : 'UNKNOWN',
     cases, routes, case_stock_reset: true, resource_model: 'FINITE_RESUPPLY_IN_WINDOW'};

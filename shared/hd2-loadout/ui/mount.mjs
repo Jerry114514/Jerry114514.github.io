@@ -143,6 +143,8 @@ export function mount(root) {
     for(const [id,g] of Object.entries(value.gates??{}))lines.push(`${names[id]??id}：${{PASS:'通过',FAIL:'未通过',UNKNOWN:'待补资料'}[g.status]??g.status}${g.reason?' · '+g.reason:''}`);
     const heavyCases=value.gates?.heavy_pair?.cases;
     if(heavyCases?.length&&heavyCases.every(c=>c.status==='PASS'))lines.push(`已建模双重甲组合 ${heavyCases.length} 组，最慢 ${(Math.max(...heavyCases.map(c=>c.elapsed_ms))/1000).toFixed(2)} 秒；各组从满状态独立测试。`);
+    const margins=heavyCases?.flatMap(c=>c.one_round_short??[])??[];
+    if(margins.length)lines.push(`次抛少一发时，${margins.filter(c=>c.status==='PASS').length}/${margins.length} 条复测仍能在20秒内处理双重甲。`);
     const supply=value.dimensions?.sustain?.supply_adjustment;
     if(supply)lines.push(`补给修正：续航 ${Number(supply.before_score??0).toFixed(1)} → ${value.dimensions.sustain.score.toFixed(1)}。`);
     if(value.completed!=null)lines.push(`本轮抽取 ${value.completed} 套；互斥 ${value.counts?.REJECTED_ILLEGAL??0}，资料不足或未达线 ${value.counts?.UNKNOWN??0}，明确未通过 ${value.counts?.ESTIMATED_FAIL??0}。`);

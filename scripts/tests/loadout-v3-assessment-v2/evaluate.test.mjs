@@ -102,17 +102,40 @@ test('Scorcher incidental Impaler example retains blast evidence but cannot ente
   assert.deepEqual(heavyRoutes(scorcher, 'bile_titan', model), []);
 });
 
-test('disposable Commando has four real rounds and cannot receive an extra weapon from supplies', () => {
+test('a perfect four-round Commando pair has no margin, even with a supply pack or vehicle', () => {
   const commando = row('support_mls_4x_commando');
   assert.equal(commando.facts.inventory.total, 4);
   assert.equal(commando.facts.inventory.reserve, 0);
-  const result = assessHeavyPairs([commando], model);
-  assert.equal(result.status, 'PASS');
-  for (const pair of result.cases) {
-    assert.deepEqual(pair.supplies_taken, []);
-    assert.ok(pair.elapsed_ms <= 20000);
+  for (const extra of [[], [row('backpack_b_1_supply_pack')], [row('vehicle_m_103_supply_fast_recon_vehicle')]]) {
+    const result = assessHeavyPairs([commando, ...extra], model);
+    assert.equal(result.status, 'UNKNOWN');
+    assert.equal(result.cases.length, 6);
+    for (const pair of result.cases) {
+      assert.equal(pair.reason, 'DISPOSABLE_PAIR_HAS_NO_VERIFIED_MARGIN');
+      assert.deepEqual(pair.plan.map(step => step.rounds), [2, 2]);
+      assert.deepEqual(pair.supplies_taken, []);
+      assert.equal(pair.ammo_remaining[loadedKey(commando.equipment_id)].value, 0);
+      assert.deepEqual(pair.one_round_short, [{weapon_id:commando.equipment_id, status:'UNKNOWN'}]);
+      assert.ok(pair.elapsed_ms <= 20000);
+    }
   }
   assert.equal(assessFiveHoles([commando], model).status, 'UNKNOWN');
+});
+
+test('a second usable source can rescue the shortfall within the original deadline', () => {
+  const commando = row('support_mls_4x_commando'), eat = row('support_eat_17_expendable_anti_tank');
+  assert.equal(assessHeavyPairs([eat], model).status, 'UNKNOWN');
+  const both = assessHeavyPairs([commando, eat], model);
+  assert.equal(both.status, 'PASS');
+  for (const pair of both.cases) {
+    const check = pair.one_round_short.find(c => c.weapon_id === commando.equipment_id);
+    assert.equal(check.status, 'PASS');
+    assert.deepEqual(new Set(check.plan.map(p => p.weapon_id)), new Set([commando.equipment_id, eat.equipment_id]));
+    assert.deepEqual(check.supplies_taken, []);
+    assert.ok(check.elapsed_ms > pair.elapsed_ms);
+  }
+  const tighter = {...model, scenario:{...model.scenario, heavy_seconds:3.55}};
+  assert.equal(assessHeavyPairs([commando, eat], tighter).status, 'UNKNOWN');
 });
 
 test('five holes can be funded across two finite inventories, one paid shot per hole', () => {

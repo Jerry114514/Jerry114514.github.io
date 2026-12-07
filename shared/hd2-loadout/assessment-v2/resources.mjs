@@ -9,6 +9,22 @@ export const ammoKey = id => `ammo:${id}`;
 export const loadedKey = id => `loaded:${id}`;
 export const supplyKey = id => `supply:${id}`;
 
+export function isExpendableSupport(row) {
+  // Bullet Storm uses a disposable feed but is classed as a regular support.
+  return row?.facts?.inventory?.disposable === true && row.equipment_id !== 'support_mgx_42_bullet_storm';
+}
+
+// Each trial starts one round short in exactly one expendable account. Keep
+// the launcher, its capacity and all other equipment on the original ledger.
+export function expendableStockTrials(rows, weapons) {
+  const ids = new Set(rows.filter(isExpendableSupport).map(row => row.equipment_id));
+  return weapons.filter(w => ids.has(w.equipment_id) && w.loaded + w.reserve > 0).map(weapon => ({
+    weapon_id: weapon.id,
+    weapons: weapons.map(w => w !== weapon ? w : w.loaded > 0
+      ? {...w, loaded: w.loaded - 1} : {...w, reserve: w.reserve - 1}),
+  }));
+}
+
 export function combatResources(weapons, providers, targets = {}) {
   const resources = {};
   for (const weapon of weapons) {

@@ -10,6 +10,7 @@ import {manualValue,contributionKind} from './manual-scores.mjs';
 import {originalScore,contributionScore} from './score-scale.mjs';
 import {assessLoadoutEndurance,applySupplyEnduranceFloor,isHeldEnduranceWeapon} from './loadout-endurance.mjs';
 import {isMeleeEquipment} from './score-exclusions.mjs';
+import {isExpendableSupport} from './resources.mjs';
 
 export function assessmentLegality(loadout, catalog, model, options) {
   const cards = legality(loadout, catalog, options);
@@ -21,9 +22,8 @@ export function assessmentLegality(loadout, catalog, model, options) {
 export function assessmentHoldingLegality(ids,catalog,model) {
   const catalogById = new Map(catalog.equipment.map(r => [r.id, r]));
   const modelById = new Map(model.equipment.map(r=>[r.equipment_id,r]));
-  // Bullet Storm is a regular support for selection, despite disposable ammo facts.
   const supports = ids.filter(id => (canOccupy(catalogById.get(id), 'weapon')||modelById.get(id)?.facts.holding?.support===true)
-    && (id==='support_mgx_42_bullet_storm'||modelById.get(id)?.facts.inventory?.disposable!==true));
+    && !isExpendableSupport(modelById.get(id)));
   const packs = ids.filter(id => canOccupy(catalogById.get(id), 'backpack')
     && id!=='backpack_b_100_portable_hellbomb');
   if(!withinExosuitLimit(ids))return {status:'FAIL',reason:'MULTIPLE_EXOSUITS'};
@@ -107,8 +107,9 @@ function evaluateCore(loadout, model, catalog, options, ranking) {
   const disabled = new Set(options.disabled_contributions ?? []);
   const rows = allRows.filter(r => !disabled.has(r.equipment_id));
   const reserved = new Set(options.role_plan?.reserved_for_heavy ?? []);
-  const ordinaryRows = rows.filter(r => !reserved.has(r.equipment_id));
-  const ordinary = ordinaryRows.filter(row => !row.strategic_profile&&!row.automatic_assessments?.length)
+  const availableRows = rows.filter(r => !reserved.has(r.equipment_id));
+  const ordinaryRows = availableRows.filter(r => !isExpendableSupport(r));
+  const ordinary = availableRows.filter(row => !row.strategic_profile&&!row.automatic_assessments?.length)
     .flatMap(row => Object.entries(row.dimensions).filter(([role]) => !(row.category === 'throwables' && role === 'chaff'))
       .map(([role, value]) => ({equipment_id: row.equipment_id, role, ...value})));
   const medium = combinedMedium(ordinaryRows, model);
@@ -153,12 +154,15 @@ function evaluateCore(loadout, model, catalog, options, ranking) {
   const enduranceAssessment=assessLoadoutEndurance(rows,model,{reserved_for_heavy:[...reserved],resource_plan:ordinaryPlan});
   for(const candidate of candidates){
     const row=byId.get(candidate.equipment_id),kind=row?contributionKind(row,candidate.role):candidate.default_kind;
-    if(candidate.role==='endurance'&&(row?.category==='throwables'||isMeleeEquipment(row)))continue;
-    if(candidate.role==='endurance'&&(row?.manual_calibration?.mode!=='additive'
-      ||row.endurance.state==='SUPPLY_PROVIDER'||isHeldEnduranceWeapon(row)))continue;
+    const expendable=isExpendableSupport(row);
+    if(candidate.role==='endurance'){
+      const directBonus=expendable ? !reserved.has(row.equipment_id)
+        : row?.manual_calibration?.mode==='additive' && row.endurance.state!=='SUPPLY_PROVIDER' && !isHeldEnduranceWeapon(row);
+      if(!directBonus||row.category==='throwables'||isMeleeEquipment(row))continue;
+    }
     if(kind==='AUXILIARY_ADDITION')additions.push({equipment_id:candidate.equipment_id,role:candidate.role,
       contribution:{...candidate.contribution,value:candidate.score,status:Number.isFinite(candidate.score)?'KNOWN':'UNKNOWN',
-        score_origin:candidate.score_origin,source:row?.manual_calibration?.mode==='additive'?'MANUAL_EQUIPMENT_ADDITION':candidate.contribution?.source}});
+        score_origin:candidate.score_origin,source:expendable?'EXPENDABLE_CALL_IN_ADDITION':row?.manual_calibration?.mode==='additive'?'MANUAL_EQUIPMENT_ADDITION':candidate.contribution?.source}});
     else baseScores.push(candidate);
   }
   baseScores.push({equipment_id:'plan:routine-endurance',role:'endurance',score:enduranceAssessment.score,
