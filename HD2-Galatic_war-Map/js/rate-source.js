@@ -91,9 +91,9 @@ window.HD2Recent = (function () {
     };
   }
 
-  async function jsonOrNull(url) {
+  async function jsonOrNull(url, cache = "no-store") {
     try {
-      const r = await fetch(url, { cache: "no-store" });
+      const r = await fetch(url, { cache });
       if (!r.ok) return null;
       return await r.json();
     } catch (_) {
@@ -120,14 +120,17 @@ window.HD2Recent = (function () {
       return false;
     }
 
+    // 清单每次取新。同一批帧可由浏览器复用，换批或旧清单没有生成时间时重新取。
+    const version = opts?.cacheByGeneration && genMs != null ? "?v=" + genMs : "";
+    const frame = file => jsonOrNull(base + "/" + file + version, version ? "default" : "no-store");
     const want = (opts && opts.planets) || (idx.planets || []);
     const jobs = want.map(async (i) => {
-      const j = await jsonOrNull(base + "/planet_" + i + ".json");
+      const j = await frame("planet_" + i + ".json");
       if (j && Array.isArray(j.data)) state.planets[i] = j.data;
     });
 
     jobs.push((async () => {
-      const j = await jsonOrNull(base + "/planet_regions.json");
+      const j = await frame("planet_regions.json");
       if (!j || !Array.isArray(j.data)) return;
       for (const frame of j.data) {
         for (const r of (frame.planetRegions || [])) {
@@ -138,7 +141,7 @@ window.HD2Recent = (function () {
     })());
 
     jobs.push((async () => {
-      const j = await jsonOrNull(base + "/assignments.json");
+      const j = await frame("assignments.json");
       if (!j || !Array.isArray(j.data)) return;
       state.assignmentFrames = j.data;
       state.mo = j.data.flatMap(f => (f.assignments || []).map(a => ({

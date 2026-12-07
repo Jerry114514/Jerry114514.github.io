@@ -61,6 +61,23 @@ try {
   check("load exposes raw assignment frames", () => assert.deepEqual(R.assignmentFrames(), [frame]));
   const actual = Date.now();
   const stamp = hours => new Date(actual - hours * 3600000).toISOString();
+  for (const generatedAt of [stamp(1), stamp(0), undefined]) {
+    const requests = [];
+    globalThis.fetch = async (url, { cache }) => {
+      requests.push([url, cache]);
+      const json = url.endsWith("/index.json") ? { generatedAt, planets: [7] } : { data: [] };
+      return { ok: true, json: async () => json };
+    };
+    await R.load({ base: "/recent", cacheByGeneration: true });
+    check("frame requests follow the manifest generation " + (generatedAt || "(legacy)"), () => {
+      assert.deepEqual(requests[0], ["/recent/index.json", "no-store"]);
+      const suffix = generatedAt ? "?v=" + Date.parse(generatedAt) : "";
+      for (const file of ["planet_7", "planet_regions", "assignments"]) {
+        assert.ok(requests.some(([url, cache]) =>
+          url === "/recent/" + file + ".json" + suffix && cache === (generatedAt ? "default" : "no-store")));
+      }
+    });
+  }
   const row = (hours, health) => ({ timestampUtc: stamp(hours), health, maxHealth: 1000, owner: 2,
     planetRegions: [{ planetIndex: 7, regionIndex: 1, health, maxHealth: 1000, owner: 2 }] });
   for (const [label, history, expected] of [
