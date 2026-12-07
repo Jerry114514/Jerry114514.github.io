@@ -89964,7 +89964,7 @@
               }
             ],
             "policy": {
-              "id": "routine-role-additive-weight-v4",
+              "id": "routine-and-mixed-waves-v5",
               "role_weights": {
                 "chaff": 0.5,
                 "close_defense": 0.35,
@@ -89975,8 +89975,12 @@
               "ceiling": 100,
               "pass_threshold": 50,
               "supply_final_floor": 100,
+              "wave_reference": {
+                "carried": 2,
+                "public": 3
+              },
               "scope": "DETERMINISTIC_RESOURCE_INDEX; NO_LLM; FINAL_SCORE_PARTICIPATES_IN_SIX_DIMENSION_GATE",
-              "parameters_status": "USER_SELECTED_ABILITY_PLUS_ENDURANCE_WEIGHTS_20261103"
+              "parameters_status": "USER_ROLE_WEIGHTS; MIXED_WAVE_REFERENCES_ARE_ENGINEERING_ESTIMATES"
             },
             "scope": "ROLE_WEIGHTED_GUN_MEANS_PLUS_THROWABLE_ENDURANCE; PUBLIC_BOX_BASELINES; PHYSICAL_GATES_UNCHANGED",
             "supply_scope": "SUPPLY_PACK_OR_VEHICLE_ADJUSTS_FINAL_SCORE_ONLY; PHYSICAL_LEDGER_REMAINS_FINITE"
@@ -90836,12 +90840,13 @@
         },
         "shared_resources": {
           "waves": 4,
+          "waves_before_supply": 4,
           "status": "PASS",
           "plan_result": "COMPLETED",
           "search_scope": "FIXED_PARTIAL_PLANS; FAILURE_IS_NOT_EXHAUSTIVE",
           "test_scope": "SHARED_LETHAL_PART_AMMUNITION_BUDGET; NOT_FULL_THREAT_OR_LOADOUT_CERTIFICATION",
           "score": null,
-          "score_scope": "RESOURCE_FEASIBILITY_ONLY; ENDURANCE_USES_TOTAL_AMMO_DAMAGE",
+          "score_scope": "FINITE_SHARED_WAVE_WITNESS",
           "light_weapon": "support_mg_43_machine_gun",
           "medium_weapon": "support_mg_43_machine_gun",
           "medium_weapons": [
@@ -92432,7 +92437,7 @@
           }
         ],
         "policy": {
-          "id": "routine-role-additive-weight-v4",
+          "id": "routine-and-mixed-waves-v5",
           "role_weights": {
             "chaff": 0.5,
             "close_defense": 0.35,
@@ -92443,8 +92448,12 @@
           "ceiling": 100,
           "pass_threshold": 50,
           "supply_final_floor": 100,
+          "wave_reference": {
+            "carried": 2,
+            "public": 3
+          },
           "scope": "DETERMINISTIC_RESOURCE_INDEX; NO_LLM; FINAL_SCORE_PARTICIPATES_IN_SIX_DIMENSION_GATE",
-          "parameters_status": "USER_SELECTED_ABILITY_PLUS_ENDURANCE_WEIGHTS_20261103"
+          "parameters_status": "USER_ROLE_WEIGHTS; MIXED_WAVE_REFERENCES_ARE_ENGINEERING_ESTIMATES"
         },
         "scope": "ROLE_WEIGHTED_GUN_MEANS_PLUS_THROWABLE_ENDURANCE; PUBLIC_BOX_BASELINES; PHYSICAL_GATES_UNCHANGED",
         "supply_scope": "SUPPLY_PACK_OR_VEHICLE_ADJUSTS_FINAL_SCORE_ONLY; PHYSICAL_LEDGER_REMAINS_FINITE"
@@ -93675,7 +93684,7 @@
               }
             ],
             "policy": {
-              "id": "routine-role-additive-weight-v4",
+              "id": "routine-and-mixed-waves-v5",
               "role_weights": {
                 "chaff": 0.5,
                 "close_defense": 0.35,
@@ -93686,8 +93695,12 @@
               "ceiling": 100,
               "pass_threshold": 50,
               "supply_final_floor": 100,
+              "wave_reference": {
+                "carried": 2,
+                "public": 3
+              },
               "scope": "DETERMINISTIC_RESOURCE_INDEX; NO_LLM; FINAL_SCORE_PARTICIPATES_IN_SIX_DIMENSION_GATE",
-              "parameters_status": "USER_SELECTED_ABILITY_PLUS_ENDURANCE_WEIGHTS_20261103"
+              "parameters_status": "USER_ROLE_WEIGHTS; MIXED_WAVE_REFERENCES_ARE_ENGINEERING_ESTIMATES"
             },
             "scope": "ROLE_WEIGHTED_GUN_MEANS_PLUS_THROWABLE_ENDURANCE; PUBLIC_BOX_BASELINES; PHYSICAL_GATES_UNCHANGED",
             "supply_scope": "SUPPLY_PACK_OR_VEHICLE_ADJUSTS_FINAL_SCORE_ONLY; PHYSICAL_LEDGER_REMAINS_FINITE"
@@ -94637,12 +94650,13 @@
         },
         "shared_resources": {
           "waves": 4,
+          "waves_before_supply": 1.25,
           "status": "PASS",
           "plan_result": "COMPLETED",
           "search_scope": "FIXED_PARTIAL_PLANS; FAILURE_IS_NOT_EXHAUSTIVE",
           "test_scope": "SHARED_LETHAL_PART_AMMUNITION_BUDGET; NOT_FULL_THREAT_OR_LOADOUT_CERTIFICATION",
           "score": null,
-          "score_scope": "RESOURCE_FEASIBILITY_ONLY; ENDURANCE_USES_TOTAL_AMMO_DAMAGE",
+          "score_scope": "FINITE_SHARED_WAVE_WITNESS",
           "light_weapon": "gp_31_grenade_pistol",
           "medium_weapon": "support_mg_43_machine_gun",
           "medium_weapons": [
@@ -95857,7 +95871,7 @@
           }
         ],
         "policy": {
-          "id": "routine-role-additive-weight-v4",
+          "id": "routine-and-mixed-waves-v5",
           "role_weights": {
             "chaff": 0.5,
             "close_defense": 0.35,
@@ -95868,8 +95882,12 @@
           "ceiling": 100,
           "pass_threshold": 50,
           "supply_final_floor": 100,
+          "wave_reference": {
+            "carried": 2,
+            "public": 3
+          },
           "scope": "DETERMINISTIC_RESOURCE_INDEX; NO_LLM; FINAL_SCORE_PARTICIPATES_IN_SIX_DIMENSION_GATE",
-          "parameters_status": "USER_SELECTED_ABILITY_PLUS_ENDURANCE_WEIGHTS_20261103"
+          "parameters_status": "USER_ROLE_WEIGHTS; MIXED_WAVE_REFERENCES_ARE_ENGINEERING_ESTIMATES"
         },
         "scope": "ROLE_WEIGHTED_GUN_MEANS_PLUS_THROWABLE_ENDURANCE; PUBLIC_BOX_BASELINES; PHYSICAL_GATES_UNCHANGED",
         "supply_scope": "SUPPLY_PACK_OR_VEHICLE_ADJUSTS_FINAL_SCORE_ONLY; PHYSICAL_LEDGER_REMAINS_FINITE"
@@ -97111,7 +97129,7 @@
               }
             ],
             "policy": {
-              "id": "routine-role-additive-weight-v4",
+              "id": "routine-and-mixed-waves-v5",
               "role_weights": {
                 "chaff": 0.5,
                 "close_defense": 0.35,
@@ -97122,8 +97140,12 @@
               "ceiling": 100,
               "pass_threshold": 50,
               "supply_final_floor": 100,
+              "wave_reference": {
+                "carried": 2,
+                "public": 3
+              },
               "scope": "DETERMINISTIC_RESOURCE_INDEX; NO_LLM; FINAL_SCORE_PARTICIPATES_IN_SIX_DIMENSION_GATE",
-              "parameters_status": "USER_SELECTED_ABILITY_PLUS_ENDURANCE_WEIGHTS_20261103"
+              "parameters_status": "USER_ROLE_WEIGHTS; MIXED_WAVE_REFERENCES_ARE_ENGINEERING_ESTIMATES"
             },
             "scope": "ROLE_WEIGHTED_GUN_MEANS_PLUS_THROWABLE_ENDURANCE; PUBLIC_BOX_BASELINES; PHYSICAL_GATES_UNCHANGED",
             "supply_scope": "SUPPLY_PACK_OR_VEHICLE_ADJUSTS_FINAL_SCORE_ONLY; PHYSICAL_LEDGER_REMAINS_FINITE"
@@ -98104,12 +98126,13 @@
         },
         "shared_resources": {
           "waves": 4,
+          "waves_before_supply": 1.25,
           "status": "PASS",
           "plan_result": "COMPLETED",
           "search_scope": "FIXED_PARTIAL_PLANS; FAILURE_IS_NOT_EXHAUSTIVE",
           "test_scope": "SHARED_LETHAL_PART_AMMUNITION_BUDGET; NOT_FULL_THREAT_OR_LOADOUT_CERTIFICATION",
           "score": null,
-          "score_scope": "RESOURCE_FEASIBILITY_ONLY; ENDURANCE_USES_TOTAL_AMMO_DAMAGE",
+          "score_scope": "FINITE_SHARED_WAVE_WITNESS",
           "light_weapon": "gp_31_grenade_pistol",
           "medium_weapon": "ar_23a_liberator_carbine",
           "medium_weapons": [
@@ -99332,7 +99355,7 @@
           }
         ],
         "policy": {
-          "id": "routine-role-additive-weight-v4",
+          "id": "routine-and-mixed-waves-v5",
           "role_weights": {
             "chaff": 0.5,
             "close_defense": 0.35,
@@ -99343,8 +99366,12 @@
           "ceiling": 100,
           "pass_threshold": 50,
           "supply_final_floor": 100,
+          "wave_reference": {
+            "carried": 2,
+            "public": 3
+          },
           "scope": "DETERMINISTIC_RESOURCE_INDEX; NO_LLM; FINAL_SCORE_PARTICIPATES_IN_SIX_DIMENSION_GATE",
-          "parameters_status": "USER_SELECTED_ABILITY_PLUS_ENDURANCE_WEIGHTS_20261103"
+          "parameters_status": "USER_ROLE_WEIGHTS; MIXED_WAVE_REFERENCES_ARE_ENGINEERING_ESTIMATES"
         },
         "scope": "ROLE_WEIGHTED_GUN_MEANS_PLUS_THROWABLE_ENDURANCE; PUBLIC_BOX_BASELINES; PHYSICAL_GATES_UNCHANGED",
         "supply_scope": "SUPPLY_PACK_OR_VEHICLE_ADJUSTS_FINAL_SCORE_ONLY; PHYSICAL_LEDGER_REMAINS_FINITE"
@@ -100411,9 +100438,9 @@
           "status": "PASS"
         },
         "endurance": {
-          "base_score": 65.54806267069405,
+          "base_score": 61.27446602288694,
           "selected_ordinary": "plan:routine-endurance",
-          "scope": "ROLE_WEIGHTED_GUN_MEANS_PLUS_THROWABLE_ENDURANCE; PUBLIC_BOX_BASELINES; PHYSICAL_GATES_UNCHANGED",
+          "scope": "ROLE_ESTIMATE_WITH_FINITE_SHARED_MIXED_WAVES",
           "auxiliary_bonus": 0,
           "strategic_bonus": 0,
           "grenade_bonus": 0,
@@ -100426,14 +100453,14 @@
               "original_value": 0
             }
           ],
-          "total_before_display": 65.54806267069405,
-          "score": 65.54806267069405,
+          "total_before_display": 61.27446602288694,
+          "score": 61.27446602288694,
           "lower_bound": false,
           "threshold": 50,
           "status": "PASS",
           "computation": {
-            "score": 65.54806267069405,
-            "known_lower_bound": 65.54806267069405,
+            "score": 61.27446602288694,
+            "known_lower_bound": 61.27446602288694,
             "roles": {
               "chaff": {
                 "weight": 0.5,
@@ -100547,7 +100574,7 @@
               }
             ],
             "lower_bound": false,
-            "formula": "MIN(100, SUM_ROLE(weight * (GUN_ROLE_MEAN + GRENADE_ROLE_ADDITION * GRENADE_ENDURANCE / 100)))",
+            "formula": "MEAN(ROLE_ESTIMATE, CARRIED_WAVE_SCORE, PUBLIC_BOX_WAVE_SCORE)",
             "score_units": "CURRENT_DISPLAY_SCALE",
             "routine_score": 61.93662574761713,
             "grenade_bonus": 3.611436923076923,
@@ -100593,7 +100620,7 @@
               }
             ],
             "policy": {
-              "id": "routine-role-additive-weight-v4",
+              "id": "routine-and-mixed-waves-v5",
               "role_weights": {
                 "chaff": 0.5,
                 "close_defense": 0.35,
@@ -100604,11 +100631,23 @@
               "ceiling": 100,
               "pass_threshold": 50,
               "supply_final_floor": 100,
+              "wave_reference": {
+                "carried": 2,
+                "public": 3
+              },
               "scope": "DETERMINISTIC_RESOURCE_INDEX; NO_LLM; FINAL_SCORE_PARTICIPATES_IN_SIX_DIMENSION_GATE",
-              "parameters_status": "USER_SELECTED_ABILITY_PLUS_ENDURANCE_WEIGHTS_20261103"
+              "parameters_status": "USER_ROLE_WEIGHTS; MIXED_WAVE_REFERENCES_ARE_ENGINEERING_ESTIMATES"
             },
-            "scope": "ROLE_WEIGHTED_GUN_MEANS_PLUS_THROWABLE_ENDURANCE; PUBLIC_BOX_BASELINES; PHYSICAL_GATES_UNCHANGED",
-            "supply_scope": "SUPPLY_PACK_OR_VEHICLE_ADJUSTS_FINAL_SCORE_ONLY; PHYSICAL_LEDGER_REMAINS_FINITE"
+            "scope": "ROLE_ESTIMATE_WITH_FINITE_SHARED_MIXED_WAVES",
+            "supply_scope": "SUPPLY_PACK_OR_VEHICLE_ADJUSTS_FINAL_SCORE_ONLY; PHYSICAL_LEDGER_REMAINS_FINITE",
+            "resource_adjustment": {
+              "role_estimate": 65.54806267069405,
+              "carried_waves": 2.230769230769231,
+              "public_waves": 4,
+              "probe_limit_waves": 4,
+              "carried_score": 52.727272727272734,
+              "public_score": 65.54806267069405
+            }
           },
           "supply_adjustment": null
         },
@@ -101493,12 +101532,13 @@
         },
         "shared_resources": {
           "waves": 4,
+          "waves_before_supply": 2.230769230769231,
           "status": "PASS",
           "plan_result": "COMPLETED",
           "search_scope": "FIXED_PARTIAL_PLANS; FAILURE_IS_NOT_EXHAUSTIVE",
           "test_scope": "SHARED_LETHAL_PART_AMMUNITION_BUDGET; NOT_FULL_THREAT_OR_LOADOUT_CERTIFICATION",
           "score": null,
-          "score_scope": "RESOURCE_FEASIBILITY_ONLY; ENDURANCE_USES_TOTAL_AMMO_DAMAGE",
+          "score_scope": "FINITE_SHARED_WAVE_WITNESS",
           "light_weapon": "support_spear",
           "medium_weapon": "las_13_trident",
           "medium_weapons": [
@@ -102564,8 +102604,8 @@
         "scope": "SCENARIO_COUNT_WEIGHTED_MEAN; TARGET_SPECIALIZATION_REQUIRES_SHARED_RESOURCE_PLAN"
       },
       "endurance_assessment": {
-        "score": 65.54806267069405,
-        "known_lower_bound": 65.54806267069405,
+        "score": 61.27446602288694,
+        "known_lower_bound": 61.27446602288694,
         "roles": {
           "chaff": {
             "weight": 0.5,
@@ -102679,7 +102719,7 @@
           }
         ],
         "lower_bound": false,
-        "formula": "MIN(100, SUM_ROLE(weight * (GUN_ROLE_MEAN + GRENADE_ROLE_ADDITION * GRENADE_ENDURANCE / 100)))",
+        "formula": "MEAN(ROLE_ESTIMATE, CARRIED_WAVE_SCORE, PUBLIC_BOX_WAVE_SCORE)",
         "score_units": "CURRENT_DISPLAY_SCALE",
         "routine_score": 61.93662574761713,
         "grenade_bonus": 3.611436923076923,
@@ -102725,7 +102765,7 @@
           }
         ],
         "policy": {
-          "id": "routine-role-additive-weight-v4",
+          "id": "routine-and-mixed-waves-v5",
           "role_weights": {
             "chaff": 0.5,
             "close_defense": 0.35,
@@ -102736,11 +102776,23 @@
           "ceiling": 100,
           "pass_threshold": 50,
           "supply_final_floor": 100,
+          "wave_reference": {
+            "carried": 2,
+            "public": 3
+          },
           "scope": "DETERMINISTIC_RESOURCE_INDEX; NO_LLM; FINAL_SCORE_PARTICIPATES_IN_SIX_DIMENSION_GATE",
-          "parameters_status": "USER_SELECTED_ABILITY_PLUS_ENDURANCE_WEIGHTS_20261103"
+          "parameters_status": "USER_ROLE_WEIGHTS; MIXED_WAVE_REFERENCES_ARE_ENGINEERING_ESTIMATES"
         },
-        "scope": "ROLE_WEIGHTED_GUN_MEANS_PLUS_THROWABLE_ENDURANCE; PUBLIC_BOX_BASELINES; PHYSICAL_GATES_UNCHANGED",
-        "supply_scope": "SUPPLY_PACK_OR_VEHICLE_ADJUSTS_FINAL_SCORE_ONLY; PHYSICAL_LEDGER_REMAINS_FINITE"
+        "scope": "ROLE_ESTIMATE_WITH_FINITE_SHARED_MIXED_WAVES",
+        "supply_scope": "SUPPLY_PACK_OR_VEHICLE_ADJUSTS_FINAL_SCORE_ONLY; PHYSICAL_LEDGER_REMAINS_FINITE",
+        "resource_adjustment": {
+          "role_estimate": 65.54806267069405,
+          "carried_waves": 2.230769230769231,
+          "public_waves": 4,
+          "probe_limit_waves": 4,
+          "carried_score": 52.727272727272734,
+          "public_score": 65.54806267069405
+        }
       },
       "throwable_endurance": [
         {
@@ -103742,7 +103794,7 @@
               }
             ],
             "policy": {
-              "id": "routine-role-additive-weight-v4",
+              "id": "routine-and-mixed-waves-v5",
               "role_weights": {
                 "chaff": 0.5,
                 "close_defense": 0.35,
@@ -103753,8 +103805,12 @@
               "ceiling": 100,
               "pass_threshold": 50,
               "supply_final_floor": 100,
+              "wave_reference": {
+                "carried": 2,
+                "public": 3
+              },
               "scope": "DETERMINISTIC_RESOURCE_INDEX; NO_LLM; FINAL_SCORE_PARTICIPATES_IN_SIX_DIMENSION_GATE",
-              "parameters_status": "USER_SELECTED_ABILITY_PLUS_ENDURANCE_WEIGHTS_20261103"
+              "parameters_status": "USER_ROLE_WEIGHTS; MIXED_WAVE_REFERENCES_ARE_ENGINEERING_ESTIMATES"
             },
             "scope": "ROLE_WEIGHTED_GUN_MEANS_PLUS_THROWABLE_ENDURANCE; PUBLIC_BOX_BASELINES; PHYSICAL_GATES_UNCHANGED",
             "supply_scope": "SUPPLY_PACK_OR_VEHICLE_ADJUSTS_FINAL_SCORE_ONLY; PHYSICAL_LEDGER_REMAINS_FINITE"
@@ -104669,12 +104725,13 @@
         },
         "shared_resources": {
           "waves": 4,
+          "waves_before_supply": 2.230769230769231,
           "status": "PASS",
           "plan_result": "COMPLETED",
           "search_scope": "FIXED_PARTIAL_PLANS; FAILURE_IS_NOT_EXHAUSTIVE",
           "test_scope": "SHARED_LETHAL_PART_AMMUNITION_BUDGET; NOT_FULL_THREAT_OR_LOADOUT_CERTIFICATION",
           "score": null,
-          "score_scope": "RESOURCE_FEASIBILITY_ONLY; ENDURANCE_USES_TOTAL_AMMO_DAMAGE",
+          "score_scope": "FINITE_SHARED_WAVE_WITNESS",
           "light_weapon": "support_spear",
           "medium_weapon": "las_13_trident",
           "medium_weapons": [
@@ -105909,7 +105966,7 @@
           }
         ],
         "policy": {
-          "id": "routine-role-additive-weight-v4",
+          "id": "routine-and-mixed-waves-v5",
           "role_weights": {
             "chaff": 0.5,
             "close_defense": 0.35,
@@ -105920,8 +105977,12 @@
           "ceiling": 100,
           "pass_threshold": 50,
           "supply_final_floor": 100,
+          "wave_reference": {
+            "carried": 2,
+            "public": 3
+          },
           "scope": "DETERMINISTIC_RESOURCE_INDEX; NO_LLM; FINAL_SCORE_PARTICIPATES_IN_SIX_DIMENSION_GATE",
-          "parameters_status": "USER_SELECTED_ABILITY_PLUS_ENDURANCE_WEIGHTS_20261103"
+          "parameters_status": "USER_ROLE_WEIGHTS; MIXED_WAVE_REFERENCES_ARE_ENGINEERING_ESTIMATES"
         },
         "scope": "ROLE_WEIGHTED_GUN_MEANS_PLUS_THROWABLE_ENDURANCE; PUBLIC_BOX_BASELINES; PHYSICAL_GATES_UNCHANGED",
         "supply_scope": "SUPPLY_PACK_OR_VEHICLE_ADJUSTS_FINAL_SCORE_ONLY; PHYSICAL_LEDGER_REMAINS_FINITE"
@@ -106749,7 +106810,7 @@
               }
             ],
             "policy": {
-              "id": "routine-role-additive-weight-v4",
+              "id": "routine-and-mixed-waves-v5",
               "role_weights": {
                 "chaff": 0.5,
                 "close_defense": 0.35,
@@ -106760,8 +106821,12 @@
               "ceiling": 100,
               "pass_threshold": 50,
               "supply_final_floor": 100,
+              "wave_reference": {
+                "carried": 2,
+                "public": 3
+              },
               "scope": "DETERMINISTIC_RESOURCE_INDEX; NO_LLM; FINAL_SCORE_PARTICIPATES_IN_SIX_DIMENSION_GATE",
-              "parameters_status": "USER_SELECTED_ABILITY_PLUS_ENDURANCE_WEIGHTS_20261103"
+              "parameters_status": "USER_ROLE_WEIGHTS; MIXED_WAVE_REFERENCES_ARE_ENGINEERING_ESTIMATES"
             },
             "scope": "ROLE_WEIGHTED_GUN_MEANS_PLUS_THROWABLE_ENDURANCE; PUBLIC_BOX_BASELINES; PHYSICAL_GATES_UNCHANGED",
             "supply_scope": "SUPPLY_PACK_OR_VEHICLE_ADJUSTS_FINAL_SCORE_ONLY; PHYSICAL_LEDGER_REMAINS_FINITE"
@@ -107676,12 +107741,13 @@
         },
         "shared_resources": {
           "waves": 4,
+          "waves_before_supply": 1.6111111111111112,
           "status": "PASS",
           "plan_result": "COMPLETED",
           "search_scope": "FIXED_PARTIAL_PLANS; FAILURE_IS_NOT_EXHAUSTIVE",
           "test_scope": "SHARED_LETHAL_PART_AMMUNITION_BUDGET; NOT_FULL_THREAT_OR_LOADOUT_CERTIFICATION",
           "score": null,
-          "score_scope": "RESOURCE_FEASIBILITY_ONLY; ENDURANCE_USES_TOTAL_AMMO_DAMAGE",
+          "score_scope": "FINITE_SHARED_WAVE_WITNESS",
           "light_weapon": "plas_1_scorcher",
           "medium_weapon": "plas_1_scorcher",
           "medium_weapons": [
@@ -109239,7 +109305,7 @@
           }
         ],
         "policy": {
-          "id": "routine-role-additive-weight-v4",
+          "id": "routine-and-mixed-waves-v5",
           "role_weights": {
             "chaff": 0.5,
             "close_defense": 0.35,
@@ -109250,8 +109316,12 @@
           "ceiling": 100,
           "pass_threshold": 50,
           "supply_final_floor": 100,
+          "wave_reference": {
+            "carried": 2,
+            "public": 3
+          },
           "scope": "DETERMINISTIC_RESOURCE_INDEX; NO_LLM; FINAL_SCORE_PARTICIPATES_IN_SIX_DIMENSION_GATE",
-          "parameters_status": "USER_SELECTED_ABILITY_PLUS_ENDURANCE_WEIGHTS_20261103"
+          "parameters_status": "USER_ROLE_WEIGHTS; MIXED_WAVE_REFERENCES_ARE_ENGINEERING_ESTIMATES"
         },
         "scope": "ROLE_WEIGHTED_GUN_MEANS_PLUS_THROWABLE_ENDURANCE; PUBLIC_BOX_BASELINES; PHYSICAL_GATES_UNCHANGED",
         "supply_scope": "SUPPLY_PACK_OR_VEHICLE_ADJUSTS_FINAL_SCORE_ONLY; PHYSICAL_LEDGER_REMAINS_FINITE"
@@ -109731,7 +109801,7 @@
               }
             ],
             "policy": {
-              "id": "routine-role-additive-weight-v4",
+              "id": "routine-and-mixed-waves-v5",
               "role_weights": {
                 "chaff": 0.5,
                 "close_defense": 0.35,
@@ -109742,8 +109812,12 @@
               "ceiling": 100,
               "pass_threshold": 50,
               "supply_final_floor": 100,
+              "wave_reference": {
+                "carried": 2,
+                "public": 3
+              },
               "scope": "DETERMINISTIC_RESOURCE_INDEX; NO_LLM; FINAL_SCORE_PARTICIPATES_IN_SIX_DIMENSION_GATE",
-              "parameters_status": "USER_SELECTED_ABILITY_PLUS_ENDURANCE_WEIGHTS_20261103"
+              "parameters_status": "USER_ROLE_WEIGHTS; MIXED_WAVE_REFERENCES_ARE_ENGINEERING_ESTIMATES"
             },
             "scope": "ROLE_WEIGHTED_GUN_MEANS_PLUS_THROWABLE_ENDURANCE; PUBLIC_BOX_BASELINES; PHYSICAL_GATES_UNCHANGED",
             "supply_scope": "SUPPLY_PACK_OR_VEHICLE_ADJUSTS_FINAL_SCORE_ONLY; PHYSICAL_LEDGER_REMAINS_FINITE"
@@ -110645,12 +110719,13 @@
         },
         "shared_resources": {
           "waves": 4,
+          "waves_before_supply": 1.6111111111111112,
           "status": "PASS",
           "plan_result": "COMPLETED",
           "search_scope": "FIXED_PARTIAL_PLANS; FAILURE_IS_NOT_EXHAUSTIVE",
           "test_scope": "SHARED_LETHAL_PART_AMMUNITION_BUDGET; NOT_FULL_THREAT_OR_LOADOUT_CERTIFICATION",
           "score": null,
-          "score_scope": "RESOURCE_FEASIBILITY_ONLY; ENDURANCE_USES_TOTAL_AMMO_DAMAGE",
+          "score_scope": "FINITE_SHARED_WAVE_WITNESS",
           "light_weapon": "plas_1_scorcher",
           "medium_weapon": "plas_1_scorcher",
           "medium_weapons": [
@@ -112200,7 +112275,7 @@
           }
         ],
         "policy": {
-          "id": "routine-role-additive-weight-v4",
+          "id": "routine-and-mixed-waves-v5",
           "role_weights": {
             "chaff": 0.5,
             "close_defense": 0.35,
@@ -112211,8 +112286,12 @@
           "ceiling": 100,
           "pass_threshold": 50,
           "supply_final_floor": 100,
+          "wave_reference": {
+            "carried": 2,
+            "public": 3
+          },
           "scope": "DETERMINISTIC_RESOURCE_INDEX; NO_LLM; FINAL_SCORE_PARTICIPATES_IN_SIX_DIMENSION_GATE",
-          "parameters_status": "USER_SELECTED_ABILITY_PLUS_ENDURANCE_WEIGHTS_20261103"
+          "parameters_status": "USER_ROLE_WEIGHTS; MIXED_WAVE_REFERENCES_ARE_ENGINEERING_ESTIMATES"
         },
         "scope": "ROLE_WEIGHTED_GUN_MEANS_PLUS_THROWABLE_ENDURANCE; PUBLIC_BOX_BASELINES; PHYSICAL_GATES_UNCHANGED",
         "supply_scope": "SUPPLY_PACK_OR_VEHICLE_ADJUSTS_FINAL_SCORE_ONLY; PHYSICAL_LEDGER_REMAINS_FINITE"

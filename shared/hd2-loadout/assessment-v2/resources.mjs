@@ -107,13 +107,13 @@ export function executeResourcePlan({weapons, providers, steps, deadline_ms = Nu
   };
   const byId = new Map(weapons.map(w => [w.id, w]));
   const taken = [], unresolvedRefills = new Set(), stepShots = [], completedStepEffects = [];
-  let lastRequiredAt = 0, completed = 0, previous = null;
+  let lastRequiredAt = 0, completed = 0, previous = null, stepsBeforeSupply = null;
   // Issued actions and their detached effects are different progress measures.
   // Report only effects committed by shots actually fired, without advancing a
   // failed execution or crediting any future, unissued part of its plan.
   const effectProgress = () => {
     const committed = stepShots.length ? lastRequiredAt : null;
-    return {committed_effect_until_ms: committed,
+    return {steps_before_first_supply: stepsBeforeSupply ?? completed, committed_effect_until_ms: committed,
       pending_effect_until_ms: committed !== null && committed > state.time ? committed : null,
       completed_effect_steps: completedStepEffects.filter(at => at <= state.time && at <= deadline_ms).length,
       completed_step_effect_at_ms: [...completedStepEffects]};
@@ -179,6 +179,7 @@ export function executeResourcePlan({weapons, providers, steps, deadline_ms = Nu
               {index, equipment_id: weapon.id});
           }
           for (const id of received.unresolved_refills) unresolvedRefills.add(id);
+          stepsBeforeSupply ??= completed;
           state = received.state; taken.push({provider_id: received.provider_id, at_ms: received.completed_at_ms});
         }
         if (state.resources[loadedKey(weapon.id)].value === 0) {

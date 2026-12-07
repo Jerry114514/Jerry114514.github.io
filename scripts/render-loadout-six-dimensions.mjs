@@ -213,11 +213,12 @@ function routineEnduranceReview(model,results) {
   const name=id=>model.equipment.find(r=>r.equipment_id===id)?.name??id??'待定';
   const percent=n=>Number.isFinite(n)?(n*100).toFixed(1)+'%':'待补';
   const rows=results.filter(r=>r.endurance_assessment);
-  return '<section id="loadout-endurance-review"><h2>整套常驻续航：按职责能力分＋续航分加权</h2>'
+  return '<section id="loadout-endurance-review"><h2>整套续航与有限弹药</h2>'
     +'<p>每项职责只纳入该项能力分A大于0的常驻武器；权重＝(A＋单件续航E)÷Σ(A＋E)，枪械职责续航＝Σ(权重×E)。原始显示分先相加再归一化，不再混合五五开权重。该项能力为0的武器不占分母；全空或全枪续航0时得0。各项再加上手雷该项加值×手雷续航分/100。整套常态续航＝清杂续航×50%＋近防续航×35%＋反中续航×15%，最高100分。能力分使用完整的当前显示值，不在60处截断；低续航武器参与该职责越多，对平均分的下调越明显。这是按能力推定分工，不是实测用弹比例。</p>'
     +'<p>常驻武器的人工续航值参与上述加权，整件加值模式也不额外直接加一次续航。近战、手雷、红绿、载具、自动背包及明确预留反重的武器不进入常驻平均；手雷按各职责加值×手雷续航分/100补充续航。补包或补车将最终续航补到至少100，两者不重复加分；真实有限弹药、互斥、20秒双重甲、五洞和近防安全仍单独检查。三项职责续航不分别设60分线，整套最终续航须达到50，其余五维须达到60。</p>'
-    +'<p class="note">下表是当前保存数据的计算结果。修改人工评分后刷新页面可查看重算结果。<a href="/docs/loadout-v3-endurance-algorithm.md">查看公式与边界说明</a></p>'
-    +table(['示例配装','清杂续航（50%）','近防续航（35%）','反中续航（15%）','常态汇总','最终续航'],rows.map(r=>[
+    +'<p>没有补包或补车时，取职责估分、首次取箱前的波数分和含一盒公共补给的波数分的平均值。两段波数分别以 2 波和 3 波对应 50 分。四波封顶只提供下限。缺少可靠路线或全部常驻枪续航已人工指定时保留职责估分。</p>'
+    +'<p class="note">修改人工评分后刷新页面可查看重算结果。<a href="/docs/loadout-v3-endurance-algorithm.md">查看公式与边界说明</a></p>'
+    +table(['示例配装','清杂续航（50%）','近防续航（35%）','反中续航（15%）','整套基础分','最终续航'],rows.map(r=>[
       r.name,...['chaff','close_defense','anti_medium'].map(role=>score(r.endurance_assessment.roles[role].score)),
       score(r.endurance_assessment.score),score(r.dimensions.endurance.score)]))
     +rows.map(r=>'<details><summary>'+esc(r.name)+'：计算明细</summary>'
@@ -227,6 +228,7 @@ function routineEnduranceReview(model,results) {
       +table(['手雷','续航分','清杂加值／折算','近防加值／折算','反中加值／折算','合成补充'],r.endurance_assessment.grenade_items.map(g=>[
         name(g.equipment_id),score(g.endurance_score),...['chaff','close_defense','anti_medium'].map(role=>score(g.roles[role].ability)+' / '+score(g.roles[role].bonus)),score(g.value)]))
       +`<p>枪械合成${score(r.endurance_assessment.routine_score)}＋手雷补充${score(r.endurance_assessment.grenade_bonus)}，常态合成最高100分。</p>`
+      +(r.endurance_assessment.resource_adjustment ? `<p>首次取箱前完成 ${score(r.endurance_assessment.resource_adjustment.carried_waves)} 波，含公共补给共完成 ${score(r.endurance_assessment.resource_adjustment.public_waves)} 波。</p>` : '')
       +(r.dimensions.endurance.supply_adjustment?'<p>携带补包或补车，末尾将最终续航补到至少100分。':'<p>未触发补包/补车最终分修正。')+'未知能力或续航不从分母中静默删去；真实有限资源单独检查，不按这个分数发放弹药。</p></details>').join('')+'</section>';
 }
 export function renderSixDimensions(model,records,laserSensitivity=[],results=[]) {

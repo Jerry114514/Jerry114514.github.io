@@ -72,7 +72,7 @@
       "status": "ENGINEERING_DISPLAY_SCALE"
     },
     "loadout_endurance": {
-      "id": "routine-role-additive-weight-v4",
+      "id": "routine-and-mixed-waves-v5",
       "role_weights": {
         "chaff": 0.5,
         "close_defense": 0.35,
@@ -83,8 +83,12 @@
       "ceiling": 100,
       "pass_threshold": 50,
       "supply_final_floor": 100,
+      "wave_reference": {
+        "carried": 2,
+        "public": 3
+      },
       "scope": "DETERMINISTIC_RESOURCE_INDEX; NO_LLM; FINAL_SCORE_PARTICIPATES_IN_SIX_DIMENSION_GATE",
-      "parameters_status": "USER_SELECTED_ABILITY_PLUS_ENDURANCE_WEIGHTS_20261103"
+      "parameters_status": "USER_ROLE_WEIGHTS; MIXED_WAVE_REFERENCES_ARE_ENGINEERING_ESTIMATES"
     },
     "throwable_endurance": {
       "basis": "WEIGHTED_CARRIED_PLUS_FINITE_REPLENISHED_USES",
@@ -291264,7 +291268,7 @@
     "shared/hd2-loadout/assessment-v2/utility.mjs": "e71f0e7d13595e9a72665677a186def170e84b7f3568a0d954e97a6f6d5bccb6",
     "shared/hd2-loadout/assessment-v2/integration-inputs.json": "4199c7b9ddd12d65ba3d211fbdb8d5a1e0568999a28f869bf57916eda57924c0",
     "shared/hd2-loadout/assessment-v2/cloud.mjs": "5497cf930d8ed181ad7ff0a4908a34f9d2f30e62980f41396d93ad2d3d59b1fb",
-    "shared/hd2-loadout/assessment-v2/resources.mjs": "e6929c005d686fa3154af7f5cc5aa5e1c7c54f3e41b6abab532a65a39d9115ad",
+    "shared/hd2-loadout/assessment-v2/resources.mjs": "b2482097b6c5a4f914b02961720f26e9d170b2fceaf5578ac7791e2152c6016f",
     "shared/hd2-loadout/assessment-v2/blast-routes.json": "daf2673df39e13263178ce39320e607511b607c9c9ace6d17d5dec9bcd505e77",
     "shared/hd2-loadout/assessment-v2/blast-routes.mjs": "d85bf15dd74fad7d3983cb6aff9e037ebb054583f6d737566af9334071ad5748",
     "shared/hd2-loadout/assessment-v2/medium-routes.json": "1351134417010fac0f92aca9f21190b741e2565c875c1c5562a8e1739c0c6153",
@@ -291275,7 +291279,7 @@
     "docs/ai/assessment-v2-mechanisms-20261028/gaps/mode-and-stock-bindings.json": "52135ad87d1b57c81796f4beb6834ed0a300af8281690a59a33d7590e9c638db",
     "shared/hd2-loadout/assessment-v2/medium-resolution.json": "902d53ac77972935cb8aa06768d2762ce94972d47105e7f00122a21798fd696b",
     "shared/hd2-loadout/assessment-v2/medium-resolution.mjs": "ec035411caffef811e1d81e4b6e1e05252ac3512a8283f41824ff89de4a10a57",
-    "shared/hd2-loadout/assessment-v2/engagement.mjs": "91ffe42f86941537d17f1879543af37aeb799fe8b2e1a2fad84aca735fcf16aa",
+    "shared/hd2-loadout/assessment-v2/engagement.mjs": "5b171fe457b95f4be86088b20cc315d4959bb19d031d04de5a44c3b4ed50c59b",
     "shared/hd2-loadout/assessment-v2/mechanisms.mjs": "9ad118cf4286c0c38dd049f47779ad05840b52d2b34326524c11d75ad62f4bee",
     "shared/hd2-loadout/assessment-v2/coverage.mjs": "9aed2169f02b8dfd1f0c453eb9ae597ede80cd9ce44fa94314bee63167254859",
     "shared/hd2-loadout/assessment-v2/mounted.mjs": "aeeda2e3d0b336be0703b8bceec13784f57cf03ec59bb16f6176120e94a27dfa",
@@ -291287,7 +291291,7 @@
     "shared/hd2-loadout/assessment-v2/manual-scores.json": "3bbe8e21bf214b38faab006fdaddc41a4905aff6c12a479d0847724bb475e34b",
     "shared/hd2-loadout/assessment-v2/dimension-scores.mjs": "8d3fe37edce631369decda46667105498d30b12911819d7e890e105225c85776",
     "shared/hd2-loadout/assessment-v2/endurance-total.mjs": "e7ce041decf361dc16c6e6c4d953c32f6dd61e86ba9719f1fbfe2bf66e6944cc",
-    "shared/hd2-loadout/assessment-v2/loadout-endurance.mjs": "da3367882944e34ff2c3456af47bb5bf1e69788b32ae70a4438834666aab9b79",
+    "shared/hd2-loadout/assessment-v2/loadout-endurance.mjs": "56bbcf8697453344b6f4dc41c968e49a920f41a7ed4f50d73a706ea9d6db0299",
     "shared/hd2-loadout/assessment-v2/score-exclusions.mjs": "adc12116308a68959366e5c8606bc74909b1558d390b301e70f114cd791914bf",
     "shared/hd2-loadout/calibration/practical/endurance-capacity.mjs": "d3f6de602380e5cb550c0c42192d03818b70c8ec57b1b9daec91d5fda706eb5b",
     "shared/hd2-loadout/calibration/practical/attack-mode-core.mjs": "61ccd280d5d10f0ca9c014d2672f7b1757d0cde8e68f8cc3459e4e646a1bdd79",

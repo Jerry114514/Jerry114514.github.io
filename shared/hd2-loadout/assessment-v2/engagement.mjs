@@ -155,10 +155,11 @@ export function assessMixedEndurance(rows, model, {require_role_floors = false, 
     // Report when committed damage resolves, not just when throwing stopped.
     const elapsed = Math.max(result.elapsed_ms ?? result.state.time, result.committed_effect_until_ms ?? 0);
     if (!best || waves > best.waves || waves === best.waves && elapsed < best.elapsed_ms) {
-      best = {waves, status: waves >= 1 ? 'PASS' : 'UNKNOWN', plan_result: result.status,
+      best = {waves, waves_before_supply: result.steps_before_first_supply / wave.length,
+        status: waves >= 1 ? 'PASS' : 'UNKNOWN', plan_result: result.status,
         search_scope: 'FIXED_PARTIAL_PLANS; FAILURE_IS_NOT_EXHAUSTIVE',
         test_scope: 'SHARED_LETHAL_PART_AMMUNITION_BUDGET; NOT_FULL_THREAT_OR_LOADOUT_CERTIFICATION',
-        score: null, score_scope:'RESOURCE_FEASIBILITY_ONLY; ENDURANCE_USES_TOTAL_AMMO_DAMAGE',
+        score: null, score_scope:'FINITE_SHARED_WAVE_WITNESS',
         light_weapon: light.row.equipment_id,
         medium_weapon: medium.ids.length === 1 ? medium.ids[0] : null, medium_weapons: medium.ids,
         plan_policy: medium.policy, role_floor_constrained: require_role_floors, chaff_score_floor,

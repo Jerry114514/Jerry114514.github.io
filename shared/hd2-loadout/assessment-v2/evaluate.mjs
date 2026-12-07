@@ -150,7 +150,7 @@ function evaluateCore(loadout, model, catalog, options, ranking) {
       state:v.score_origin==='MANUAL_CALIBRATED'?'MANUAL_CALIBRATED':Number.isFinite(v.score)?'ENGINEERING_ESTIMATE':'UNRESOLVED',
       default_kind:contributionKind(r,role)})))];
   const baseScores=[],additions=[];
-  const enduranceAssessment=assessLoadoutEndurance(rows,model,{reserved_for_heavy:[...reserved]});
+  const enduranceAssessment=assessLoadoutEndurance(rows,model,{reserved_for_heavy:[...reserved],resource_plan:ordinaryPlan});
   for(const candidate of candidates){
     const row=byId.get(candidate.equipment_id),kind=row?contributionKind(row,candidate.role):candidate.default_kind;
     if(candidate.role==='endurance'&&(row?.category==='throwables'||isMeleeEquipment(row)))continue;
