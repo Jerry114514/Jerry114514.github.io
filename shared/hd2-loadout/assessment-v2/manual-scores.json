@@ -812,6 +812,15 @@
       "note": "",
       "updated_at": "2026-11-03T08:02:10.401Z",
       "score_scale_id": "review-65-as-60"
+    },
+    "support_mg_206_heavy_machine_gun": {
+      "scores": {
+        "anti_heavy": 45
+      },
+      "mode": "auto",
+      "note": "按实战反馈将 MG-206 的反重贡献定为 45 分。需要其他装备再提供 15 分才能达到整套 60 分反重及格线。",
+      "updated_at": "2026-12-07T16:45:29.242Z",
+      "score_scale_id": "review-65-as-60"
     }
   },
   "history": [
@@ -3403,6 +3412,60 @@
         "anti_medium": 71.93142857142857,
         "anti_heavy": 0,
         "endurance": 100,
+        "demolition": 0
+      }
+    },
+    {
+      "at": "2026-12-07T16:39:33.280Z",
+      "equipment_id": "support_mg_206_heavy_machine_gun",
+      "before": null,
+      "after": {
+        "scores": {
+          "anti_heavy": 55
+        },
+        "mode": "auto",
+        "note": "下调 MG-206 在配装中的反重贡献，整套仍需其他装备补足 5 分才能达到反重及格线。",
+        "updated_at": "2026-12-07T16:39:33.280Z",
+        "score_scale_id": "review-65-as-60"
+      },
+      "score_scale_id": "review-65-as-60",
+      "calculated_scores": {
+        "chaff": 49.7723076923077,
+        "close_defense": 28.809230769230773,
+        "anti_medium": 60.74285714285715,
+        "anti_heavy": 75.69142857142857,
+        "endurance": 57.70153846153846,
+        "demolition": 0
+      }
+    },
+    {
+      "at": "2026-12-07T16:45:29.242Z",
+      "equipment_id": "support_mg_206_heavy_machine_gun",
+      "before": {
+        "scores": {
+          "anti_heavy": 55
+        },
+        "mode": "auto",
+        "note": "下调 MG-206 在配装中的反重贡献，整套仍需其他装备补足 5 分才能达到反重及格线。",
+        "updated_at": "2026-12-07T16:39:33.280Z",
+        "score_scale_id": "review-65-as-60"
+      },
+      "after": {
+        "scores": {
+          "anti_heavy": 45
+        },
+        "mode": "auto",
+        "note": "按实战反馈将 MG-206 的反重贡献定为 45 分。需要其他装备再提供 15 分才能达到整套 60 分反重及格线。",
+        "updated_at": "2026-12-07T16:45:29.242Z",
+        "score_scale_id": "review-65-as-60"
+      },
+      "score_scale_id": "review-65-as-60",
+      "calculated_scores": {
+        "chaff": 49.7723076923077,
+        "close_defense": 28.809230769230773,
+        "anti_medium": 60.74285714285715,
+        "anti_heavy": 75.69142857142857,
+        "endurance": 57.70153846153846,
         "demolition": 0
       }
     }

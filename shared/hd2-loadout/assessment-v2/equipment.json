@@ -251338,7 +251338,7 @@
           "basis": "USER_MINIMUM_HEAVY_PENETRATION; DIRECT_OR_EXPLOSION; STATUS_AP_DOES_NOT_QUALIFY",
           "scope": "ELIGIBILITY_ONLY; NOT_A_DAMAGE_TIME_OR_INVENTORY_GUARANTEE"
         },
-        "score": 78.73,
+        "score": 45,
         "score_basis": "HEAVY_PENETRATION_GATE_THEN_KNOWN_TWO_KILL_PERFORMANCE; NO_COVERAGE_DIVISOR",
         "score_lower_bound": false,
         "scored_targets": 3,
@@ -251347,7 +251347,9 @@
         "conditional_only": false,
         "covered_targets": 3,
         "passed_pairs": 3,
-        "scope": "TWO_IDENTICAL_TARGETS_IN_20S; EACH_CASE_FULL_STOCK_RESET; THREE_TARGET_SAMPLE_ONLY"
+        "scope": "TWO_IDENTICAL_TARGETS_IN_20S; EACH_CASE_FULL_STOCK_RESET; THREE_TARGET_SAMPLE_ONLY",
+        "calculated_score": 78.73,
+        "score_origin": "MANUAL_CALIBRATED"
       },
       "demolition_assessment": {
         "state": "KNOWN_ZERO",
@@ -251378,6 +251380,15 @@
         "anti_heavy": 78.73,
         "endurance": 62.51,
         "demolition": 0
+      },
+      "manual_calibration": {
+        "scores": {
+          "anti_heavy": 45
+        },
+        "mode": "auto",
+        "note": "按实战反馈将 MG-206 的反重贡献定为 45 分。需要其他装备再提供 15 分才能达到整套 60 分反重及格线。",
+        "updated_at": "2026-12-07T16:45:29.242Z",
+        "score_scale_id": "review-65-as-60"
       }
     },
     {
@@ -291620,7 +291631,7 @@
     "shared/hd2-loadout/assessment-v2/heavy-eligibility.mjs": "d2356f2b4430bc657ebb6bc63cee28a9d38550d4087b8b4987f3b4b8e5484754",
     "shared/hd2-loadout/assessment-v2/expendable.mjs": "7192eb186e4b0f071f880b013a3162e1376d541e0cd717e61e5c786553669c37",
     "shared/hd2-loadout/assessment-v2/manual-scores.mjs": "a02ac3aa3467983ed01c188f029ba4f259a006630e269e6b7bc1efac44325796",
-    "shared/hd2-loadout/assessment-v2/manual-scores.json": "3bbe8e21bf214b38faab006fdaddc41a4905aff6c12a479d0847724bb475e34b",
+    "shared/hd2-loadout/assessment-v2/manual-scores.json": "5c29963a95f7a870958a9f71b916af310136ab96a0965dd9e1972e82a50d9672",
     "shared/hd2-loadout/assessment-v2/dimension-scores.mjs": "8d3fe37edce631369decda46667105498d30b12911819d7e890e105225c85776",
     "shared/hd2-loadout/assessment-v2/endurance-total.mjs": "e7ce041decf361dc16c6e6c4d953c32f6dd61e86ba9719f1fbfe2bf66e6944cc",
     "shared/hd2-loadout/assessment-v2/loadout-endurance.mjs": "405c39f9ef73fd4b74b5e5c0cf1cd3da1646dc29311b2c75618a0e70a118c5f8",
@@ -291635,8 +291646,8 @@
   "manual_calibration": {
     "schema": 1,
     "path": "shared/hd2-loadout/assessment-v2/manual-scores.json",
-    "edited_equipment": 75,
-    "history_entries": 96,
+    "edited_equipment": 76,
+    "history_entries": 98,
     "scope": "SCORE_AND_CONTRIBUTION_MODE_ONLY; NO_DAMAGE_INVENTORY_LEGALITY_OR_PHYSICAL_GATE_OVERRIDE"
   }
 }

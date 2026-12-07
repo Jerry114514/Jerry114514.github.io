@@ -12,8 +12,8 @@
   "manual_calibration": {
     "schema": 1,
     "path": "shared/hd2-loadout/assessment-v2/manual-scores.json",
-    "edited_equipment": 75,
-    "history_entries": 96,
+    "edited_equipment": 76,
+    "history_entries": 98,
     "scope": "SCORE_AND_CONTRIBUTION_MODE_ONLY; NO_DAMAGE_INVENTORY_LEGALITY_OR_PHYSICAL_GATE_OVERRIDE"
   },
   "manual_scores": [
@@ -1209,6 +1209,24 @@
       "mode": "auto",
       "note": "",
       "updated_at": "2026-10-28T10:08:37.837Z",
+      "score_scale_id": "review-65-as-60"
+    },
+    {
+      "equipment_id": "support_mg_206_heavy_machine_gun",
+      "calculated_scores": {
+        "chaff": 53.92,
+        "close_defense": 31.21,
+        "anti_medium": 65.65,
+        "anti_heavy": 78.73,
+        "endurance": 62.51,
+        "demolition": 0
+      },
+      "scores": {
+        "anti_heavy": 45
+      },
+      "mode": "auto",
+      "note": "按实战反馈将 MG-206 的反重贡献定为 45 分。需要其他装备再提供 15 分才能达到整套 60 分反重及格线。",
+      "updated_at": "2026-12-07T16:45:29.242Z",
       "score_scale_id": "review-65-as-60"
     },
     {
@@ -63908,7 +63926,7 @@
         "basis": "USER_MINIMUM_HEAVY_PENETRATION; DIRECT_OR_EXPLOSION; STATUS_AP_DOES_NOT_QUALIFY",
         "scope": "ELIGIBILITY_ONLY; NOT_A_DAMAGE_TIME_OR_INVENTORY_GUARANTEE"
       },
-      "score": 78.73,
+      "score": 45,
       "score_basis": "HEAVY_PENETRATION_GATE_THEN_KNOWN_TWO_KILL_PERFORMANCE; NO_COVERAGE_DIVISOR",
       "score_lower_bound": false,
       "scored_targets": 3,
@@ -63917,7 +63935,9 @@
       "conditional_only": false,
       "covered_targets": 3,
       "passed_pairs": 3,
-      "scope": "TWO_IDENTICAL_TARGETS_IN_20S; EACH_CASE_FULL_STOCK_RESET; THREE_TARGET_SAMPLE_ONLY"
+      "scope": "TWO_IDENTICAL_TARGETS_IN_20S; EACH_CASE_FULL_STOCK_RESET; THREE_TARGET_SAMPLE_ONLY",
+      "calculated_score": 78.73,
+      "score_origin": "MANUAL_CALIBRATED"
     },
     {
       "equipment_id": "support_mg_43_machine_gun",
