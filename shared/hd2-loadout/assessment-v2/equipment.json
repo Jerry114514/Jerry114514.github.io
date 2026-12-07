@@ -70928,8 +70928,8 @@
         "anti_medium": {
           "mode_id": "throw:G-48_GIGA_GRENADE_E",
           "ratio": 0.78425078329514,
-          "score": 36.9,
-          "state": "ENGINEERING_ESTIMATE",
+          "score": 38,
+          "state": "MANUAL_CALIBRATED",
           "candidates": [
             {
               "mode_id": "throw:G-48_GIGA_GRENADE_E",
@@ -70938,7 +70938,10 @@
             }
           ],
           "primary_index_factor": 1,
-          "reference_index_factor": 1.25
+          "reference_index_factor": 1.25,
+          "calculated_score": 36.9,
+          "score_origin": "MANUAL_CALIBRATED",
+          "calculated_state": "ENGINEERING_ESTIMATE"
         }
       },
       "grenade_chaff": {
@@ -71552,7 +71555,7 @@
           "basis": "SINGLE_COMPONENT_FORCE; DIRECT_OR_EXPLOSION_40_SUFFICIENT; NO_CROSS_HIT_SUM",
           "scope": "STRUCTURE_ELIGIBILITY; STOCK_AND_TIMING_SEPARATE"
         },
-        "score": 38.4,
+        "score": 40,
         "score_lower_bound": false,
         "score_basis": "S_FIRST_CYCLE_HOLES_DIVIDED_BY_5; NO_LARGE_CD_REFILL; NO_SPEED_BONUS",
         "max_demolition_force": 40,
@@ -71659,7 +71662,9 @@
         "scope": "FIVE_DISTINCT_ORDINARY_HOLES; ONE_PAID_ACTION_PER_HOLE; NO_TRAVEL_DEADLINE",
         "caveats": [
           "INSIDE_ANY_30_FROM_ARCHIVED_MISSIONS_EQUIVALENCE; CURRENT_BUG_HOLE_PAGE_OMITS_THIS_BRANCH"
-        ]
+        ],
+        "calculated_score": 38.4,
+        "score_origin": "MANUAL_CALIBRATED"
       },
       "automatic_assessments": [],
       "calculated_scores": {
@@ -71669,6 +71674,16 @@
         "anti_heavy": 102.21,
         "endurance": 56.55,
         "demolition": 38.4
+      },
+      "manual_calibration": {
+        "scores": {
+          "anti_medium": 38,
+          "demolition": 40
+        },
+        "mode": "auto",
+        "note": "小幅提高千兆级榴弹的反中和拆迁贡献，清杂沿用随补给变化的自动加值。",
+        "updated_at": "2026-12-07T16:58:40.689Z",
+        "score_scale_id": "review-65-as-60"
       }
     },
     {
@@ -74883,7 +74898,7 @@
           "basis": "USER_MINIMUM_HEAVY_PENETRATION; DIRECT_OR_EXPLOSION; STATUS_AP_DOES_NOT_QUALIFY",
           "scope": "ELIGIBILITY_ONLY; NOT_A_DAMAGE_TIME_OR_INVENTORY_GUARANTEE"
         },
-        "score": null,
+        "score": 102.21,
         "score_basis": "HEAVY_PENETRATION_GATE_THEN_KNOWN_TWO_KILL_PERFORMANCE; NO_COVERAGE_DIVISOR",
         "score_lower_bound": false,
         "scored_targets": 0,
@@ -74892,7 +74907,9 @@
         "conditional_only": false,
         "covered_targets": 0,
         "passed_pairs": 0,
-        "scope": "TWO_IDENTICAL_TARGETS_IN_20S; EACH_CASE_FULL_STOCK_RESET; THREE_TARGET_SAMPLE_ONLY"
+        "scope": "TWO_IDENTICAL_TARGETS_IN_20S; EACH_CASE_FULL_STOCK_RESET; THREE_TARGET_SAMPLE_ONLY",
+        "calculated_score": null,
+        "score_origin": "MANUAL_CALIBRATED"
       },
       "demolition_assessment": {
         "state": "EXECUTED_INVENTORY",
@@ -75045,11 +75062,12 @@
       "manual_calibration": {
         "scores": {
           "chaff": 5,
-          "demolition": 30
+          "demolition": 30,
+          "anti_heavy": 102.21
         },
         "mode": "auto",
-        "note": "",
-        "updated_at": "2026-10-28T09:26:35.393Z",
+        "note": "按实战反馈，单件反重评分与 G-48 千兆级榴弹对齐。",
+        "updated_at": "2026-12-07T16:58:40.689Z",
         "score_scale_id": "review-65-as-60"
       }
     },
@@ -291631,7 +291649,7 @@
     "shared/hd2-loadout/assessment-v2/heavy-eligibility.mjs": "d2356f2b4430bc657ebb6bc63cee28a9d38550d4087b8b4987f3b4b8e5484754",
     "shared/hd2-loadout/assessment-v2/expendable.mjs": "7192eb186e4b0f071f880b013a3162e1376d541e0cd717e61e5c786553669c37",
     "shared/hd2-loadout/assessment-v2/manual-scores.mjs": "a02ac3aa3467983ed01c188f029ba4f259a006630e269e6b7bc1efac44325796",
-    "shared/hd2-loadout/assessment-v2/manual-scores.json": "5c29963a95f7a870958a9f71b916af310136ab96a0965dd9e1972e82a50d9672",
+    "shared/hd2-loadout/assessment-v2/manual-scores.json": "eee0def2e845e994e0d8e2a56e23922c89ff6c8df8f90214db0cd0c749ce95f0",
     "shared/hd2-loadout/assessment-v2/dimension-scores.mjs": "8d3fe37edce631369decda46667105498d30b12911819d7e890e105225c85776",
     "shared/hd2-loadout/assessment-v2/endurance-total.mjs": "e7ce041decf361dc16c6e6c4d953c32f6dd61e86ba9719f1fbfe2bf66e6944cc",
     "shared/hd2-loadout/assessment-v2/loadout-endurance.mjs": "405c39f9ef73fd4b74b5e5c0cf1cd3da1646dc29311b2c75618a0e70a118c5f8",
@@ -291646,8 +291664,8 @@
   "manual_calibration": {
     "schema": 1,
     "path": "shared/hd2-loadout/assessment-v2/manual-scores.json",
-    "edited_equipment": 76,
-    "history_entries": 98,
+    "edited_equipment": 77,
+    "history_entries": 100,
     "scope": "SCORE_AND_CONTRIBUTION_MODE_ONLY; NO_DAMAGE_INVENTORY_LEGALITY_OR_PHYSICAL_GATE_OVERRIDE"
   }
 }

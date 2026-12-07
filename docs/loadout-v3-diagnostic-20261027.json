@@ -12,8 +12,8 @@
   "manual_calibration": {
     "schema": 1,
     "path": "shared/hd2-loadout/assessment-v2/manual-scores.json",
-    "edited_equipment": 76,
-    "history_entries": 98,
+    "edited_equipment": 77,
+    "history_entries": 100,
     "scope": "SCORE_AND_CONTRIBUTION_MODE_ONLY; NO_DAMAGE_INVENTORY_LEGALITY_OR_PHYSICAL_GATE_OVERRIDE"
   },
   "manual_scores": [
@@ -560,6 +560,25 @@
       "score_scale_id": "review-65-as-60"
     },
     {
+      "equipment_id": "g_48_giga_grenade",
+      "calculated_scores": {
+        "chaff": 3.92,
+        "close_defense": 0,
+        "anti_medium": 36.9,
+        "anti_heavy": 102.21,
+        "endurance": 56.55,
+        "demolition": 38.4
+      },
+      "scores": {
+        "anti_medium": 38,
+        "demolition": 40
+      },
+      "mode": "auto",
+      "note": "小幅提高千兆级榴弹的反中和拆迁贡献，清杂沿用随补给变化的自动加值。",
+      "updated_at": "2026-12-07T16:58:40.689Z",
+      "score_scale_id": "review-65-as-60"
+    },
+    {
       "equipment_id": "g_50_seeker",
       "calculated_scores": {
         "chaff": null,
@@ -590,11 +609,12 @@
       },
       "scores": {
         "chaff": 5,
-        "demolition": 30
+        "demolition": 30,
+        "anti_heavy": 102.21
       },
       "mode": "auto",
-      "note": "",
-      "updated_at": "2026-10-28T09:26:35.393Z",
+      "note": "按实战反馈，单件反重评分与 G-48 千兆级榴弹对齐。",
+      "updated_at": "2026-12-07T16:58:40.689Z",
       "score_scale_id": "review-65-as-60"
     },
     {
@@ -56012,7 +56032,7 @@
         "basis": "USER_MINIMUM_HEAVY_PENETRATION; DIRECT_OR_EXPLOSION; STATUS_AP_DOES_NOT_QUALIFY",
         "scope": "ELIGIBILITY_ONLY; NOT_A_DAMAGE_TIME_OR_INVENTORY_GUARANTEE"
       },
-      "score": null,
+      "score": 102.21,
       "score_basis": "HEAVY_PENETRATION_GATE_THEN_KNOWN_TWO_KILL_PERFORMANCE; NO_COVERAGE_DIVISOR",
       "score_lower_bound": false,
       "scored_targets": 0,
@@ -56021,7 +56041,9 @@
       "conditional_only": false,
       "covered_targets": 0,
       "passed_pairs": 0,
-      "scope": "TWO_IDENTICAL_TARGETS_IN_20S; EACH_CASE_FULL_STOCK_RESET; THREE_TARGET_SAMPLE_ONLY"
+      "scope": "TWO_IDENTICAL_TARGETS_IN_20S; EACH_CASE_FULL_STOCK_RESET; THREE_TARGET_SAMPLE_ONLY",
+      "calculated_score": null,
+      "score_origin": "MANUAL_CALIBRATED"
     },
     {
       "equipment_id": "g_6_frag",
@@ -70711,7 +70733,7 @@
         "basis": "SINGLE_COMPONENT_FORCE; DIRECT_OR_EXPLOSION_40_SUFFICIENT; NO_CROSS_HIT_SUM",
         "scope": "STRUCTURE_ELIGIBILITY; STOCK_AND_TIMING_SEPARATE"
       },
-      "score": 38.4,
+      "score": 40,
       "score_lower_bound": false,
       "score_basis": "S_FIRST_CYCLE_HOLES_DIVIDED_BY_5; NO_LARGE_CD_REFILL; NO_SPEED_BONUS",
       "max_demolition_force": 40,
@@ -70818,7 +70840,9 @@
       "scope": "FIVE_DISTINCT_ORDINARY_HOLES; ONE_PAID_ACTION_PER_HOLE; NO_TRAVEL_DEADLINE",
       "caveats": [
         "INSIDE_ANY_30_FROM_ARCHIVED_MISSIONS_EQUIVALENCE; CURRENT_BUG_HOLE_PAGE_OMITS_THIS_BRANCH"
-      ]
+      ],
+      "calculated_score": 38.4,
+      "score_origin": "MANUAL_CALIBRATED"
     },
     {
       "equipment_id": "g_4_gas",
@@ -80952,7 +80976,7 @@
       "demolition_with_executed_inventory": 63,
       "demolition_known_zero": 135,
       "weapons_with_endurance_trials": 129,
-      "with_heavy_score": 187,
+      "with_heavy_score": 188,
       "with_endurance_score": 191,
       "with_demolition_score": 200,
       "with_implementation_work": 105
@@ -100703,7 +100727,7 @@
           "status": "PASS"
         },
         "endurance": {
-          "base_score": 61.27446602288694,
+          "base_score": 61.48005371519463,
           "selected_ordinary": "plan:routine-endurance",
           "scope": "ROLE_ESTIMATE_WITH_FINITE_SHARED_MIXED_WAVES",
           "auxiliary_bonus": 0,
@@ -100718,14 +100742,14 @@
               "original_value": 0
             }
           ],
-          "total_before_display": 61.27446602288694,
-          "score": 61.27446602288694,
+          "total_before_display": 61.48005371519463,
+          "score": 61.48005371519463,
           "lower_bound": false,
           "threshold": 50,
           "status": "PASS",
           "computation": {
-            "score": 61.27446602288694,
-            "known_lower_bound": 61.27446602288694,
+            "score": 61.48005371519463,
+            "known_lower_bound": 61.48005371519463,
             "roles": {
               "chaff": {
                 "weight": 0.5,
@@ -100753,7 +100777,7 @@
               },
               "anti_medium": {
                 "weight": 0.15,
-                "score": 70.37760174086876,
+                "score": 72.43347866394568,
                 "ability_total": 231.13142857142856,
                 "endurance_total": 130.6276923076923,
                 "weight_total": 361.75912087912087,
@@ -100761,7 +100785,7 @@
                 "missing_abilities": [],
                 "missing_endurance": [],
                 "routine_score": 52.59747866394567,
-                "grenade_bonus": 17.78012307692308
+                "grenade_bonus": 19.836000000000002
               }
             },
             "items": [
@@ -100842,7 +100866,7 @@
             "formula": "MEAN(ROLE_ESTIMATE, CARRIED_WAVE_SCORE, PUBLIC_BOX_WAVE_SCORE)",
             "score_units": "CURRENT_DISPLAY_SCALE",
             "routine_score": 61.93662574761713,
-            "grenade_bonus": 3.611436923076923,
+            "grenade_bonus": 3.9198184615384615,
             "grenade_items": [
               {
                 "equipment_id": "g_48_giga_grenade",
@@ -100857,11 +100881,11 @@
                     "bonus": 0
                   },
                   "anti_medium": {
-                    "ability": 34.06153846153846,
-                    "bonus": 17.78012307692308
+                    "ability": 38,
+                    "bonus": 19.836000000000002
                   }
                 },
-                "value": 3.611436923076923,
+                "value": 3.9198184615384615,
                 "lower_bound": false,
                 "scope": "DISPLAY_ROLE_ADDITION_TIMES_PUBLIC_BOX_ENDURANCE_OVER_100; NO_FREE_AMMO"
               }
@@ -100906,12 +100930,12 @@
             "scope": "ROLE_ESTIMATE_WITH_FINITE_SHARED_MIXED_WAVES",
             "supply_scope": "SUPPLY_PACK_OR_VEHICLE_ADJUSTS_FINAL_SCORE_ONLY; PHYSICAL_LEDGER_REMAINS_FINITE",
             "resource_adjustment": {
-              "role_estimate": 65.54806267069405,
+              "role_estimate": 65.85644420915558,
               "carried_waves": 2.230769230769231,
               "public_waves": 4,
               "probe_limit_waves": 4,
               "carried_score": 52.727272727272734,
-              "public_score": 65.54806267069405
+              "public_score": 65.85644420915558
             }
           },
           "supply_adjustment": null
@@ -100922,8 +100946,8 @@
           "scope": "USER_SUM_FINAL_ITEM_SCORES; JOINT_PHYSICAL_GATE_IS_SEPARATE",
           "aggregation": "SUM",
           "ordinary_contributions": [],
-          "auxiliary_bonus": 158.74,
-          "strategic_bonus": 158.74,
+          "auxiliary_bonus": 163.29384615384615,
+          "strategic_bonus": 163.29384615384615,
           "grenade_bonus": 0,
           "contributions": [
             {
@@ -100940,9 +100964,10 @@
             },
             {
               "equipment_id": "g_48_giga_grenade",
-              "value": 35.44615384615385,
+              "value": 40,
               "status": "KNOWN",
-              "original_value": 38.4
+              "score_origin": "MANUAL_CALIBRATED",
+              "original_value": 40
             },
             {
               "equipment_id": "support_spear",
@@ -100970,8 +100995,8 @@
               "original_value": 0
             }
           ],
-          "total_before_display": 158.74,
-          "score": 158.74,
+          "total_before_display": 163.29384615384615,
+          "score": 163.29384615384615,
           "lower_bound": true,
           "threshold": 60,
           "status": "PASS"
@@ -102869,8 +102894,8 @@
         "scope": "SCENARIO_COUNT_WEIGHTED_MEAN; TARGET_SPECIALIZATION_REQUIRES_SHARED_RESOURCE_PLAN"
       },
       "endurance_assessment": {
-        "score": 61.27446602288694,
-        "known_lower_bound": 61.27446602288694,
+        "score": 61.48005371519463,
+        "known_lower_bound": 61.48005371519463,
         "roles": {
           "chaff": {
             "weight": 0.5,
@@ -102898,7 +102923,7 @@
           },
           "anti_medium": {
             "weight": 0.15,
-            "score": 70.37760174086876,
+            "score": 72.43347866394568,
             "ability_total": 231.13142857142856,
             "endurance_total": 130.6276923076923,
             "weight_total": 361.75912087912087,
@@ -102906,7 +102931,7 @@
             "missing_abilities": [],
             "missing_endurance": [],
             "routine_score": 52.59747866394567,
-            "grenade_bonus": 17.78012307692308
+            "grenade_bonus": 19.836000000000002
           }
         },
         "items": [
@@ -102987,7 +103012,7 @@
         "formula": "MEAN(ROLE_ESTIMATE, CARRIED_WAVE_SCORE, PUBLIC_BOX_WAVE_SCORE)",
         "score_units": "CURRENT_DISPLAY_SCALE",
         "routine_score": 61.93662574761713,
-        "grenade_bonus": 3.611436923076923,
+        "grenade_bonus": 3.9198184615384615,
         "grenade_items": [
           {
             "equipment_id": "g_48_giga_grenade",
@@ -103002,11 +103027,11 @@
                 "bonus": 0
               },
               "anti_medium": {
-                "ability": 34.06153846153846,
-                "bonus": 17.78012307692308
+                "ability": 38,
+                "bonus": 19.836000000000002
               }
             },
-            "value": 3.611436923076923,
+            "value": 3.9198184615384615,
             "lower_bound": false,
             "scope": "DISPLAY_ROLE_ADDITION_TIMES_PUBLIC_BOX_ENDURANCE_OVER_100; NO_FREE_AMMO"
           }
@@ -103051,12 +103076,12 @@
         "scope": "ROLE_ESTIMATE_WITH_FINITE_SHARED_MIXED_WAVES",
         "supply_scope": "SUPPLY_PACK_OR_VEHICLE_ADJUSTS_FINAL_SCORE_ONLY; PHYSICAL_LEDGER_REMAINS_FINITE",
         "resource_adjustment": {
-          "role_estimate": 65.54806267069405,
+          "role_estimate": 65.85644420915558,
           "carried_waves": 2.230769230769231,
           "public_waves": 4,
           "probe_limit_waves": 4,
           "carried_score": 52.727272727272734,
-          "public_score": 65.54806267069405
+          "public_score": 65.85644420915558
         }
       },
       "throwable_endurance": [
@@ -103877,7 +103902,7 @@
           "status": "PASS"
         },
         "endurance": {
-          "base_score": 65.54806267069405,
+          "base_score": 65.85644420915558,
           "selected_ordinary": "plan:routine-endurance",
           "scope": "ROLE_WEIGHTED_GUN_MEANS_PLUS_THROWABLE_ENDURANCE; PUBLIC_BOX_BASELINES; PHYSICAL_GATES_UNCHANGED",
           "auxiliary_bonus": 0,
@@ -103892,14 +103917,14 @@
               "original_value": 0
             }
           ],
-          "total_before_display": 65.54806267069405,
+          "total_before_display": 65.85644420915558,
           "score": 100,
           "lower_bound": false,
           "threshold": 50,
           "status": "PASS",
           "computation": {
-            "score": 65.54806267069405,
-            "known_lower_bound": 65.54806267069405,
+            "score": 65.85644420915558,
+            "known_lower_bound": 65.85644420915558,
             "roles": {
               "chaff": {
                 "weight": 0.5,
@@ -103927,7 +103952,7 @@
               },
               "anti_medium": {
                 "weight": 0.15,
-                "score": 70.37760174086876,
+                "score": 72.43347866394568,
                 "ability_total": 231.13142857142856,
                 "endurance_total": 130.6276923076923,
                 "weight_total": 361.75912087912087,
@@ -103935,7 +103960,7 @@
                 "missing_abilities": [],
                 "missing_endurance": [],
                 "routine_score": 52.59747866394567,
-                "grenade_bonus": 17.78012307692308
+                "grenade_bonus": 19.836000000000002
               }
             },
             "items": [
@@ -104016,7 +104041,7 @@
             "formula": "MIN(100, SUM_ROLE(weight * (GUN_ROLE_MEAN + GRENADE_ROLE_ADDITION * GRENADE_ENDURANCE / 100)))",
             "score_units": "CURRENT_DISPLAY_SCALE",
             "routine_score": 61.93662574761713,
-            "grenade_bonus": 3.611436923076923,
+            "grenade_bonus": 3.9198184615384615,
             "grenade_items": [
               {
                 "equipment_id": "g_48_giga_grenade",
@@ -104031,11 +104056,11 @@
                     "bonus": 0
                   },
                   "anti_medium": {
-                    "ability": 34.06153846153846,
-                    "bonus": 17.78012307692308
+                    "ability": 38,
+                    "bonus": 19.836000000000002
                   }
                 },
-                "value": 3.611436923076923,
+                "value": 3.9198184615384615,
                 "lower_bound": false,
                 "scope": "DISPLAY_ROLE_ADDITION_TIMES_PUBLIC_BOX_ENDURANCE_OVER_100; NO_FREE_AMMO"
               }
@@ -104085,8 +104110,8 @@
             "equipment_ids": [
               "backpack_b_1_supply_pack"
             ],
-            "before_score": 65.54806267069405,
-            "added_score": 34.45193732930595,
+            "before_score": 65.85644420915558,
+            "added_score": 34.14355579084442,
             "scope": "USER_FINAL_SCORE_FLOOR_ONCE; DOES_NOT_CHANGE_AMMO_OR_PHYSICAL_GATES"
           }
         },
@@ -104096,8 +104121,8 @@
           "scope": "USER_SUM_FINAL_ITEM_SCORES; JOINT_PHYSICAL_GATE_IS_SEPARATE",
           "aggregation": "SUM",
           "ordinary_contributions": [],
-          "auxiliary_bonus": 156.5246153846154,
-          "strategic_bonus": 156.5246153846154,
+          "auxiliary_bonus": 161.07846153846154,
+          "strategic_bonus": 161.07846153846154,
           "grenade_bonus": 0,
           "contributions": [
             {
@@ -104114,9 +104139,10 @@
             },
             {
               "equipment_id": "g_48_giga_grenade",
-              "value": 35.44615384615385,
+              "value": 40,
               "status": "KNOWN",
-              "original_value": 38.4
+              "score_origin": "MANUAL_CALIBRATED",
+              "original_value": 40
             },
             {
               "equipment_id": "support_spear",
@@ -104144,8 +104170,8 @@
               "original_value": 0
             }
           ],
-          "total_before_display": 156.5246153846154,
-          "score": 156.5246153846154,
+          "total_before_display": 161.07846153846154,
+          "score": 161.07846153846154,
           "lower_bound": true,
           "threshold": 60,
           "status": "PASS"
@@ -106070,8 +106096,8 @@
         "scope": "SCENARIO_COUNT_WEIGHTED_MEAN; TARGET_SPECIALIZATION_REQUIRES_SHARED_RESOURCE_PLAN"
       },
       "endurance_assessment": {
-        "score": 65.54806267069405,
-        "known_lower_bound": 65.54806267069405,
+        "score": 65.85644420915558,
+        "known_lower_bound": 65.85644420915558,
         "roles": {
           "chaff": {
             "weight": 0.5,
@@ -106099,7 +106125,7 @@
           },
           "anti_medium": {
             "weight": 0.15,
-            "score": 70.37760174086876,
+            "score": 72.43347866394568,
             "ability_total": 231.13142857142856,
             "endurance_total": 130.6276923076923,
             "weight_total": 361.75912087912087,
@@ -106107,7 +106133,7 @@
             "missing_abilities": [],
             "missing_endurance": [],
             "routine_score": 52.59747866394567,
-            "grenade_bonus": 17.78012307692308
+            "grenade_bonus": 19.836000000000002
           }
         },
         "items": [
@@ -106188,7 +106214,7 @@
         "formula": "MIN(100, SUM_ROLE(weight * (GUN_ROLE_MEAN + GRENADE_ROLE_ADDITION * GRENADE_ENDURANCE / 100)))",
         "score_units": "CURRENT_DISPLAY_SCALE",
         "routine_score": 61.93662574761713,
-        "grenade_bonus": 3.611436923076923,
+        "grenade_bonus": 3.9198184615384615,
         "grenade_items": [
           {
             "equipment_id": "g_48_giga_grenade",
@@ -106203,11 +106229,11 @@
                 "bonus": 0
               },
               "anti_medium": {
-                "ability": 34.06153846153846,
-                "bonus": 17.78012307692308
+                "ability": 38,
+                "bonus": 19.836000000000002
               }
             },
-            "value": 3.611436923076923,
+            "value": 3.9198184615384615,
             "lower_bound": false,
             "scope": "DISPLAY_ROLE_ADDITION_TIMES_PUBLIC_BOX_ENDURANCE_OVER_100; NO_FREE_AMMO"
           }
@@ -107112,8 +107138,8 @@
           "scope": "USER_SUM_FINAL_ITEM_SCORES; JOINT_PHYSICAL_GATE_IS_SEPARATE",
           "aggregation": "SUM",
           "ordinary_contributions": [],
-          "auxiliary_bonus": 156.5246153846154,
-          "strategic_bonus": 156.5246153846154,
+          "auxiliary_bonus": 161.07846153846154,
+          "strategic_bonus": 161.07846153846154,
           "grenade_bonus": 0,
           "contributions": [
             {
@@ -107130,9 +107156,10 @@
             },
             {
               "equipment_id": "g_48_giga_grenade",
-              "value": 35.44615384615385,
+              "value": 40,
               "status": "KNOWN",
-              "original_value": 38.4
+              "score_origin": "MANUAL_CALIBRATED",
+              "original_value": 40
             },
             {
               "equipment_id": "support_spear",
@@ -107160,8 +107187,8 @@
               "original_value": 0
             }
           ],
-          "total_before_display": 156.5246153846154,
-          "score": 156.5246153846154,
+          "total_before_display": 161.07846153846154,
+          "score": 161.07846153846154,
           "lower_bound": true,
           "threshold": 60,
           "status": "PASS"
@@ -110103,8 +110130,8 @@
           "scope": "USER_SUM_FINAL_ITEM_SCORES; JOINT_PHYSICAL_GATE_IS_SEPARATE",
           "aggregation": "SUM",
           "ordinary_contributions": [],
-          "auxiliary_bonus": 156.5246153846154,
-          "strategic_bonus": 156.5246153846154,
+          "auxiliary_bonus": 161.07846153846154,
+          "strategic_bonus": 161.07846153846154,
           "grenade_bonus": 0,
           "contributions": [
             {
@@ -110121,9 +110148,10 @@
             },
             {
               "equipment_id": "g_48_giga_grenade",
-              "value": 35.44615384615385,
+              "value": 40,
               "status": "KNOWN",
-              "original_value": 38.4
+              "score_origin": "MANUAL_CALIBRATED",
+              "original_value": 40
             },
             {
               "equipment_id": "support_spear",
@@ -110138,8 +110166,8 @@
               "original_value": 0
             }
           ],
-          "total_before_display": 156.5246153846154,
-          "score": 156.5246153846154,
+          "total_before_display": 161.07846153846154,
+          "score": 161.07846153846154,
           "lower_bound": true,
           "threshold": 60,
           "status": "PASS"

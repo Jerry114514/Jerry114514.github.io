@@ -173,11 +173,12 @@
     "g_60_anti_tank_seeker": {
       "scores": {
         "chaff": 5,
-        "demolition": 30
+        "demolition": 30,
+        "anti_heavy": 102.21
       },
       "mode": "auto",
-      "note": "",
-      "updated_at": "2026-10-28T09:26:35.393Z",
+      "note": "按实战反馈，单件反重评分与 G-48 千兆级榴弹对齐。",
+      "updated_at": "2026-12-07T16:58:40.689Z",
       "score_scale_id": "review-65-as-60"
     },
     "g_8_immolation": {
@@ -820,6 +821,16 @@
       "mode": "auto",
       "note": "按实战反馈将 MG-206 的反重贡献定为 45 分。需要其他装备再提供 15 分才能达到整套 60 分反重及格线。",
       "updated_at": "2026-12-07T16:45:29.242Z",
+      "score_scale_id": "review-65-as-60"
+    },
+    "g_48_giga_grenade": {
+      "scores": {
+        "anti_medium": 38,
+        "demolition": 40
+      },
+      "mode": "auto",
+      "note": "小幅提高千兆级榴弹的反中和拆迁贡献，清杂沿用随补给变化的自动加值。",
+      "updated_at": "2026-12-07T16:58:40.689Z",
       "score_scale_id": "review-65-as-60"
     }
   },
@@ -3467,6 +3478,64 @@
         "anti_heavy": 75.69142857142857,
         "endurance": 57.70153846153846,
         "demolition": 0
+      }
+    },
+    {
+      "at": "2026-12-07T16:58:40.689Z",
+      "equipment_id": "g_60_anti_tank_seeker",
+      "before": {
+        "scores": {
+          "chaff": 5,
+          "demolition": 30
+        },
+        "mode": "auto",
+        "note": "",
+        "updated_at": "2026-10-28T09:26:35.393Z",
+        "score_scale_id": "review-65-as-60"
+      },
+      "after": {
+        "scores": {
+          "chaff": 5,
+          "demolition": 30,
+          "anti_heavy": 102.21
+        },
+        "mode": "auto",
+        "note": "按实战反馈，单件反重评分与 G-48 千兆级榴弹对齐。",
+        "updated_at": "2026-12-07T16:58:40.689Z",
+        "score_scale_id": "review-65-as-60"
+      },
+      "score_scale_id": "review-65-as-60",
+      "calculated_scores": {
+        "chaff": null,
+        "close_defense": null,
+        "anti_medium": null,
+        "anti_heavy": null,
+        "endurance": 56.42769230769231,
+        "demolition": 55.38461538461539
+      }
+    },
+    {
+      "at": "2026-12-07T16:58:40.689Z",
+      "equipment_id": "g_48_giga_grenade",
+      "before": null,
+      "after": {
+        "scores": {
+          "anti_medium": 38,
+          "demolition": 40
+        },
+        "mode": "auto",
+        "note": "小幅提高千兆级榴弹的反中和拆迁贡献，清杂沿用随补给变化的自动加值。",
+        "updated_at": "2026-12-07T16:58:40.689Z",
+        "score_scale_id": "review-65-as-60"
+      },
+      "score_scale_id": "review-65-as-60",
+      "calculated_scores": {
+        "chaff": 3.6184615384615384,
+        "close_defense": 0,
+        "anti_medium": 34.06153846153846,
+        "anti_heavy": 102.21,
+        "endurance": 52.2,
+        "demolition": 35.44615384615385
       }
     }
   ]
