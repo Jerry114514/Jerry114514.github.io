@@ -1,6 +1,28 @@
 {
- "mo_brief": null,
+ "mo_brief": {
+  "id32": 3705693027,
+  "title": "重要指令",
+  "original": "Hold one of the three designated planets in order to defend its citizens, and establish a vital stronghold of Managed Democracy against this surprise Automaton invasion.",
+  "translated": "守住三颗指定行星中的一颗，保卫当地的公民，为管理式民主建立一个关键的据点，抵御这场突如其来的机器人入侵。",
+  "text_source": "official_zh",
+  "engine": "arrowhead-official",
+  "mt": false,
+  "translated_at": "2026-12-08T15:58:18Z"
+ },
  "items": [
+  {
+   "id": 4013,
+   "published_at": "2026-12-08T10:04:33Z",
+   "source": "dispatch",
+   "original": "NEW MAJOR ORDER\n\nThree worlds are under attack from Automaton fleets demonstrating new combat capabilities. Saving all three planets from this callous assault will be impossible.\n\nHelldivers: secure BEKVAM III, MARFARK, or VERNEN WELLS. Through your actions, you must choose which planet to attempt to save. The tragic, unlawful loss of the remaining two must be accepted. Choose judiciously.",
+   "translated": "新重要指令\n\n三个星球正遭到机器人舰队的攻击，而且对方展示出了新型战斗能力。想要在这场残酷无情的袭击中拯救所有三个星球是不可能的。\n\n绝地潜兵请注意：守住贝克温III、玛尔法克或者佛农井。用行动做出抉择，你必须选择尝试拯救哪一个星球。必须接受剩余两颗星球沦陷的苦果。请明智地做出选择。",
+   "text_source": "official_zh",
+   "engine": "arrowhead-official",
+   "mt": false,
+   "published_war_seconds": 88783406,
+   "official_message": "<i=3>新重要指令</i>\n\n三个星球正遭到<i=1>机器人</i>舰队的攻击，而且对方展示出了<i=1>新型战斗能力</i>。想要在这场残酷无情的袭击中拯救所有三个星球是不可能的。\n\n绝地潜兵请注意：守住<i=1>贝克温III</i>、<i=1>玛尔法克</i>或者<i=1>佛农井</i>。用行动做出抉择，<i=1>你必须选择尝试拯救哪一个星球</i>。必须接受剩余两颗星球沦陷的苦果。请明智地做出选择。",
+   "translated_at": "2026-12-08T15:58:18Z"
+  },
   {
    "id": 4012,
    "published_at": "2026-12-06T23:46:30Z",
@@ -117,19 +139,6 @@
    "published_war_seconds": 87356143,
    "official_message": "<i=3>新重要指令</i>\n\n无票者持续激增，需要将大量SEAF送往行星地表，因此，神经植入物的生产需求飙升。为了降低该项目的经济影响，绝地潜兵奉命<i=1>消灭135,000,000名新兵、2,000,000座移动工厂、250,000,000只终结族以及25,000,000只胆汁喷涌虫</i>。",
    "translated_at": "2026-11-22T01:13:47Z"
-  },
-  {
-   "id": 4003,
-   "published_at": "2026-11-21T15:39:27Z",
-   "source": "dispatch",
-   "original": "SYSTEM OUTAGE UPDATE\nSome Helldivers may have noticed a recent service error in the Major Order Communication Display. The issue has since been resolved (details below).\n[SYSTEM ERROR REPORT #8.03.529]\nCause: Stray bullet hit central data relay.\nDiscussion: Truth Enforcer in-field execution had dissident facing the wrong wall.\nResolution: Electronics replaced. Family of dissident fined for damages. \n[END REPORT]",
-   "translated": "系统故障更新\n部分绝地潜兵可能已注意到，重要指令通讯显示屏近期出现服务错误。该问题现已解决（详情见下）。\n[系统错误报告 #8.03.529]\n原因：流弹击中中央数据中继器。\n讨论：真理执行者现场处决时，让异见分子面错了墙。\n处理：电子元件已更换。异见分子家属因损坏设备被处以罚款。\n[报告结束]",
-   "text_source": "machine_translation",
-   "engine": "deepseek-chat",
-   "mt": true,
-   "published_war_seconds": 87334943,
-   "official_message": "<i=3>SYSTEM OUTAGE UPDATE</i>\nSome Helldivers may have noticed a recent service error in the Major Order Communication Display. The issue has since been resolved (details below).\n<i=3>[SYSTEM ERROR REPORT #8.03.529]</i>\n<i=1>Cause:</i> Stray bullet hit central data relay.\n<i=1>Discussion:</i> Truth Enforcer in-field execution had dissident facing the wrong wall.\n<i=1>Resolution:</i> Electronics replaced. Family of dissident fined for damages. \n<i=3>[END REPORT]<i=3>",
-   "translated_at": "2026-11-21T21:08:07Z"
   }
  ],
  "strategic": {
@@ -139,11 +148,11 @@
   "dispatch_id": 3971,
   "planet_en": null,
   "published": null,
-  "computed_at": "2026-12-08T04:43:58Z",
+  "computed_at": "2026-12-08T15:58:19Z",
   "planet_index": null
  },
  "text_source": "arrowhead_official",
- "mo_state": "none",
+ "mo_state": "active",
  "global_events": [
   {
    "event_id": 1501129,
@@ -156,15 +165,81 @@
    "expires_at_war_seconds": 88832772,
    "text_source": "official_zh",
    "mt": false
+  },
+  {
+   "event_id": 1501130,
+   "id32": 2464583787,
+   "title": "",
+   "message": "",
+   "plain_text": "",
+   "message_id32": 0,
+   "assignment_id32": 0,
+   "expires_at_war_seconds": 88956076,
+   "text_source": "official_untranslated",
+   "mt": false
+  },
+  {
+   "event_id": 1501131,
+   "id32": 3705693027,
+   "title": "钢铁围攻",
+   "message": "三个核心星球上的<i=1>特大城市</i>正遭到<i=1>机器人</i>舰队的攻击，而且对方展示出了<i=1>新型战斗能力</i>。SEAF预备队已不堪重负。轨道后勤部门指出：想要在这场毫无理由，而且无法预见的袭击中拯救所有三个星球是不可能的。\n\n绝地潜兵：立即出动，保卫<i=1>贝克温III</i>、<i=1>玛尔法克</i>或<i=1>佛农井</i>。用行动做出抉择，<i=1>你必须选择尝试拯救哪一个星球</i>。必须接受剩余两颗星球沦陷的苦果。请明智地做出选择。\n\n我方能否守住核心领土，以及阻止机器人实现其尚未可知的目标，全都取决于能否在这场不讲武德的袭击中至少保住一个据点。",
+   "plain_text": "三个核心星球上的特大城市正遭到机器人舰队的攻击，而且对方展示出了新型战斗能力。SEAF预备队已不堪重负。轨道后勤部门指出：想要在这场毫无理由，而且无法预见的袭击中拯救所有三个星球是不可能的。\n\n绝地潜兵：立即出动，保卫贝克温III、玛尔法克或佛农井。用行动做出抉择，你必须选择尝试拯救哪一个星球。必须接受剩余两颗星球沦陷的苦果。请明智地做出选择。\n\n我方能否守住核心领土，以及阻止机器人实现其尚未可知的目标，全都取决于能否在这场不讲武德的袭击中至少保住一个据点。",
+   "message_id32": 3752700650,
+   "assignment_id32": 3705693027,
+   "expires_at_war_seconds": 88956201,
+   "text_source": "official_zh",
+   "mt": false
   }
  ],
  "source_status": {
   "source": "arrowhead_official",
   "language": "zh-Hans",
-  "source_version": "2026-12-08T04:43:57Z",
+  "source_version": "2026-12-08T15:58:17Z",
   "war_id": 801,
-  "war_time_seconds": 88764230,
-  "last_success_at": "2026-12-08T04:43:57Z",
+  "war_time_seconds": 88804630,
+  "last_success_at": "2026-12-08T15:58:17Z",
   "stale": false
+ },
+ "tasks": {
+  "id32": 3705693027,
+  "source": "arrowhead_official",
+  "source_version": "2026-12-08T15:58:17Z",
+  "retrieved_at": "2026-12-08T15:58:17Z",
+  "progress_semantics": "progress[i] 为该任务当前计数（2026-10-24 官方接口实测核对）",
+  "items": [
+   {
+    "index": 0,
+    "type": 13,
+    "type_en": "Control",
+    "action": "坚守",
+    "faction_id": null,
+    "faction_name": null,
+    "goal": 1,
+    "progress": 1,
+    "requirement": null
+   },
+   {
+    "index": 1,
+    "type": 13,
+    "type_en": "Control",
+    "action": "坚守",
+    "faction_id": null,
+    "faction_name": null,
+    "goal": 1,
+    "progress": 1,
+    "requirement": null
+   },
+   {
+    "index": 2,
+    "type": 13,
+    "type_en": "Control",
+    "action": "坚守",
+    "faction_id": null,
+    "faction_name": null,
+    "goal": 1,
+    "progress": 1,
+    "requirement": null
+   }
+  ]
  }
 }
