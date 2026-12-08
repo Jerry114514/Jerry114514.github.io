@@ -4,7 +4,7 @@
     "source": "https://api.live.prod.thehelldiversgame.com/api/Episode/801/",
     "terminology": "HD2_Wiki/data/wiki/zh/terms.json",
     "note": "新增战役时按 <episode id32> / <phase id32> 追加条目即可；术语沿用站内既有译法（Cyborg→生化人、Automaton→机器人、Helldivers→绝地潜兵、Super Earth→超级地球、Ministry of Truth→真理部、Stratagem→战略配备、季度选举）。；**2026-09-23 新增兜底**：上游新战役刚上线时 `episodes[].id32` 可能暂时缺失（§18.5 实测过线上 `id` 为空），此时按 id32 索引必然落空 → 中文化层可改用键 `title:<英文标题大写>`（如 `title:ARMORED EAGLE`）兜底，`fetch_site_data.py` 的 `_zh_by_id_or_title()` 会先查 id32、再查标题；`data.json` 同时写 `id_missing` 便于发现上游异常。术语沿用 `terms.json`（本次用到：TD-110 Maelstrom → TD-110 “风暴漩涡”坦克、MARFARK → 玛尔法克、PHACT BAY → 丈人一湾、FRV → 快速侦察载具、Cyborg → 生化人）。；**机翻标记**：`episodes.<键>.mt: true` = 整场由机器新建；`phases.<键>.mt: true` = 该阶段名/简报为机器翻译，**人工校对后请删除该标记**。本流水线（私密仓 `Translate Campaign`）**官中可覆盖 `mt:true` 机器字段，绝不覆盖人工字段；机翻仍只补空字段**。；文本主源为 Arrowhead 官方 zh-Hans Episode API；仅官中缺失字段才调用 DeepSeek。",
-    "updated_at": "2026-12-04",
+    "updated_at": "2026-12-08",
     "source_language": "zh-Hans",
     "official_zh": true
   },
@@ -337,6 +337,16 @@
         "1358360646": {
           "title": "反馈信号",
           "briefing": "最高指挥部做出了艰难但必要的决定，推迟解放被无票者占据的星球。\n\n在天大将军一VII和艾列尔特III的战斗之后，光能者继续非法利用植入物信号，引导无票者攻击SEAF队伍。移除植入物的手术只能在CMC进行，而且，除非前线的局势稳定下来，SEAF就无法撤离。\n\n为了维持SEAF的推进，绝地潜兵奉命击杀112,500,000个无票者、10,000,000个肉瘤体，以及击退#amount4次光能者攻击。"
+        }
+      }
+    },
+    "3915187141": {
+      "title": "坚决之盾",
+      "description": "机器人舰队发起了一场令人震惊的大规模袭击，正在向联邦中央宙域推进。绝地潜兵必须保卫核心行星分区，拯救选民，让他们不要被机器人做成生化人附肢，阻止机器人实现最终目标。",
+      "phases": {
+        "3705693027": {
+          "title": "钢铁围攻",
+          "briefing": "三个核心星球上的特大城市正遭到机器人舰队的攻击，而且对方展示出了新型战斗能力。SEAF预备队已不堪重负。轨道后勤部门指出：想要在这场毫无理由，而且无法预见的袭击中拯救所有三个星球是不可能的。\n\n绝地潜兵：立即出动，保卫贝克温III、玛尔法克或佛农井。用行动做出抉择，你必须选择尝试拯救哪一个星球。必须接受剩余两颗星球沦陷的苦果。请明智地做出选择。\n\n我方能否守住核心领土，以及阻止机器人实现其尚未可知的目标，全都取决于能否在这场不讲武德的袭击中至少保住一个据点。"
         }
       }
     }
