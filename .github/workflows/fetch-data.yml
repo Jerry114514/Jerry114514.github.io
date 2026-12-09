@@ -135,6 +135,9 @@ jobs:
           # 新战役横幅（scripts/fetch_site_data.py 落盘的 assets/campaign/banner_*.webp）
           # 必须一起提交，否则 data.json 里的 banner_image_local 在线上会 404
           git add HD2-Galatic_war-Map/assets/campaign
+          # companion 前端媒体表缓存（scripts/fetch_site_data.py 自动发现后落盘）：
+          # 战役封面 id -> /news/<name>.webp 的映射，随每次发布变化，缓存避免每次抓 6MB chunk。
+          git add HD2-Galatic_war-Map/data/companion_media_table.json
           # 战役奖励类型表（scripts/fetch_reward_types.py 落盘）：新战役出现新 mixId 时会被重写。
           # 必须一起提交，否则每轮都会重抓一次上游 bundle（白耗流量），页面也拿不到明文。
           git add HD2-Galatic_war-Map/data/reward_types.json

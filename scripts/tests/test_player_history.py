@@ -81,7 +81,9 @@ class PlayerHistoryTests(unittest.TestCase):
                  patch.object(data,"_load_snapshot",return_value={}), \
                  patch.object(data,"_save_snapshot"):
                 data.main()
-            fetch.assert_called_once()
+            stats_calls = [c for c in fetch.call_args_list
+                           if c.args and c.args[0] == data.EXTENDED_API_URL]
+            self.assertEqual(len(stats_calls), 1)
             result=json.loads(target.read_text(encoding="utf-8"))
             history=json.loads((target.parent/"data/history/player_distribution.json").read_text(encoding="utf-8"))
             self.assertEqual(len(history["history"]),3)
