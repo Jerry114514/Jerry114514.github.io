@@ -18,6 +18,7 @@ import time
 import tempfile
 import urllib.request
 import urllib.error
+import urllib.parse
 from datetime import datetime, timedelta
 
 if sys.stdout.encoding and sys.stdout.encoding.lower() not in ("utf-8", "utf8"):
@@ -533,6 +534,32 @@ def fetch_official():
             "planet_events": st.get("planetEvents") or []}
 
 
+def _episode_list(obj):
+    """官方 Episode 接口返回 {"episodes": [...]}；兼容裸 list / 其它单 list 容器。"""
+    if isinstance(obj, list):
+        return [e for e in obj if isinstance(e, dict)]
+    if isinstance(obj, dict):
+        for key in ("episodes", "Episodes", "data"):
+            value = obj.get(key)
+            if isinstance(value, list):
+                return [e for e in value if isinstance(e, dict)]
+        for value in obj.values():
+            if isinstance(value, list):
+                return [e for e in value if isinstance(e, dict)]
+    return []
+
+
+def fetch_official_episodes():
+    """官方战役（Episode）API：GET /api/Episode/801/。
+
+    战役选择的权威来源：按 startWarTime 取最新、status==0 为进行中。
+    封面图 id 在 bannerImageId32，各阶段简报图在 phases[].introMediaId32。
+    注意：该接口强制要求 Accept-Language，缺失会 400（HEADERS_OFFICIAL 已带）。
+    """
+    obj = fetch_json(f"{OFFICIAL_API}/api/Episode/{WAR_ID}/", HEADERS_OFFICIAL, 25)
+    return _episode_list(obj)
+
+
 # ---------------- companion 源 ----------------
 def _clean_war_stats(raw):
     """warStats 清洗：galaxy_stats 原样；planets_stats 过滤 planetIndex<0 的哨兵假数据"""
@@ -936,6 +963,186 @@ CAMPAIGN_ASSET_DIR = os.path.abspath(os.path.join(
     SITE_ROOT, "HD2-Galatic_war-Map",
     "assets", "campaign"))
 
+# ---------------- companion 前端媒体表（自动发现；脚本地址随每次发布变化） ----------------
+# companion 的 SvelteKit 构建每次发布都会改 chunk 名，所以不能只靠硬编码的
+# EPISODE_BANNERS：新战役「RESOLUTE SHIELD」的 banner id 497070483 就没进表，
+# 只能回退渐变。这里在抓取时从站点自动定位媒体表（entry -> chunks，含
+# `wh:[700,340]` 的那个 chunk，表项形如 spores3:Us(`spores3`,2778882223)），
+# 解析 id32 -> /news/<name>.webp，并把结果缓存进仓库：命中缓存时零网络；
+# 只有出现「表里没有的媒体 id」且缓存超过 TTL 才重新发现。
+COMPANION_HOME = "https://helldiverscompanion.com/"
+MEDIA_TABLE_CACHE = os.path.abspath(os.path.join(
+    SITE_ROOT, "HD2-Galatic_war-Map", "data", "companion_media_table.json"))
+MEDIA_TABLE_TTL = 3600
+
+_MEDIA_TABLE = None
+_MEDIA_TABLE_CHECKED = 0
+_MEDIA_TABLE_LOADED = False
+_MEDIA_TABLE_REFRESH_TRIED = False
+_MEDIA_WARNED = set()
+
+_JS_REF_RE = re.compile(
+    r"""["'`]((?:https?://[^"'`\s]+/)?(?:\.{0,2}/)?(?:_app/immutable/)?(?:entry|chunks|nodes)/[A-Za-z0-9._-]+\.js)["'`]""")
+_MEDIA_ENTRY_RE = re.compile(
+    r"""([A-Za-z0-9_$]+):\s*([A-Za-z0-9_$]+)\(\s*[`"']([^`"']+)[`"']\s*,\s*(\d{4,})\s*\)""")
+
+
+def _fetch_text(url, timeout=25):
+    req = urllib.request.Request(url, headers={
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+                      "(KHTML, like Gecko) Chrome/126.0 Safari/537.36",
+        "Accept": "text/html,application/javascript,*/*;q=0.8",
+    })
+    with urllib.request.urlopen(req, timeout=timeout) as resp:
+        return resp.read().decode("utf-8", "replace")
+
+
+def _script_refs(base_url, text):
+    """从 HTML/JS 文本里提取 companion 的 entry/chunks/nodes 脚本 URL。"""
+    refs = []
+    for match in _JS_REF_RE.finditer(text):
+        url = urllib.parse.urljoin(base_url, match.group(1))
+        if "/_app/immutable/" not in url or not url.endswith(".js"):
+            continue
+        if url not in refs:
+            refs.append(url)
+    return refs
+
+
+def parse_companion_media_table(text):
+    """解析 companion chunk 里的 (name, id32) 媒体表；不是媒体表返回 {}。
+
+    表项形如 `spores3:Us(`spores3`,2778882223)`，name 可能是反引号/引号字符串。
+    只有出现 wh:[700,340] 的 chunk 才含这张表，避免误匹配其它 (name, number) 调用。
+    """
+    if "wh:[700,340]" not in text and "wh:[700, 340]" not in text:
+        return {}
+    ids = {}
+    for match in _MEDIA_ENTRY_RE.finditer(text):
+        try:
+            media_id = int(match.group(4))
+        except ValueError:
+            continue
+        if media_id > 0:
+            ids.setdefault(media_id, match.group(3))
+    return ids
+
+
+def discover_companion_media_table(timeout=25, max_scripts=24, max_bytes=24 * 1024 * 1024):
+    """从 companion 站点自动发现媒体表，返回 (ids, source_url)。
+
+    SvelteKit 结构：首页内联 import entry/start.js 与 entry/app.js；app.js 的
+    __vite__mapDeps 列出 ../chunks/*.js，含媒体表的 chunk 必然带 `wh:[700,340]`。
+    抓不到返回 ({}, "")，不影响主流程（前端回退阵营渐变）。
+    """
+    home = _fetch_text(COMPANION_HOME, timeout)
+    queue = _script_refs(COMPANION_HOME, home)
+    seen = set()
+    ids = {}
+    source = ""
+    scanned = 0
+    total = 0
+    while queue and scanned < max_scripts and total < max_bytes:
+        url = queue.pop(0)
+        if url in seen:
+            continue
+        seen.add(url)
+        try:
+            text = _fetch_text(url, timeout)
+        except Exception as e:
+            print(f"  [WARN] 媒体表脚本抓取失败 {url.rsplit('/', 1)[-1]}: "
+                  f"{type(e).__name__}: {e}")
+            continue
+        scanned += 1
+        total += len(text)
+        found = parse_companion_media_table(text)
+        if found:
+            ids.update(found)
+            source = url
+            print(f"  [MEDIA] 在 {url.rsplit('/', 1)[-1]} 发现 {len(found)} 条战役媒体映射")
+            break
+        for ref in _script_refs(url, text):
+            if ref not in seen:
+                queue.append(ref)
+    return ids, source
+
+
+def _load_media_table():
+    global _MEDIA_TABLE, _MEDIA_TABLE_CHECKED, _MEDIA_TABLE_LOADED
+    if _MEDIA_TABLE_LOADED:
+        return
+    _MEDIA_TABLE_LOADED = True
+    try:
+        with open(MEDIA_TABLE_CACHE, encoding="utf-8") as f:
+            cached = json.load(f)
+        raw_ids = cached.get("ids") if isinstance(cached, dict) else None
+        _MEDIA_TABLE = {int(k): str(v) for k, v in (raw_ids or {}).items()
+                        if str(k).isdigit() and v}
+        _MEDIA_TABLE_CHECKED = int(cached.get("checked_at") or 0)
+    except Exception:
+        _MEDIA_TABLE = {}
+        _MEDIA_TABLE_CHECKED = 0
+
+
+def _media_name(media_id):
+    """动态媒体表查询（只读内存/缓存，不联网）。"""
+    _load_media_table()
+    try:
+        return (_MEDIA_TABLE or {}).get(int(media_id))
+    except (TypeError, ValueError):
+        return None
+
+
+def _ensure_media_table_for(media_ids):
+    """遇到表里没有的媒体 id 时触发一次自动发现（每进程最多一次，TTL 内不重复抓）。"""
+    global _MEDIA_TABLE, _MEDIA_TABLE_CHECKED, _MEDIA_TABLE_REFRESH_TRIED
+    _load_media_table()
+    wanted = []
+    for media_id in media_ids or []:
+        try:
+            key = int(media_id)
+        except (TypeError, ValueError):
+            continue
+        if key > 0 and key not in wanted:
+            wanted.append(key)
+    missing = [key for key in wanted
+               if key not in EPISODE_BANNERS and key not in LOCAL_CAMPAIGN_BANNERS
+               and key not in (_MEDIA_TABLE or {})]
+    if not missing:
+        return
+    if _MEDIA_TABLE_REFRESH_TRIED:
+        return
+    now = int(time.time())
+    if _MEDIA_TABLE_CHECKED and now - _MEDIA_TABLE_CHECKED < MEDIA_TABLE_TTL:
+        print(f"  [MEDIA] 媒体 id {missing} 未收录；缓存 {now - _MEDIA_TABLE_CHECKED}s 前刚刷新，稍后再试")
+        return
+    _MEDIA_TABLE_REFRESH_TRIED = True
+    print(f"  [MEDIA] 媒体 id {missing} 未收录，尝试从 companion 前端自动发现媒体表…")
+    found, source = {}, ""
+    try:
+        found, source = discover_companion_media_table()
+    except Exception as e:
+        print(f"  [WARN] 媒体表自动发现失败: {type(e).__name__}: {e}")
+    merged = dict(_MEDIA_TABLE or {})
+    added = 0
+    for key, name in found.items():
+        if key not in merged:
+            merged[key] = name
+            added += 1
+    _MEDIA_TABLE = merged
+    _MEDIA_TABLE_CHECKED = now
+    try:
+        write_json_atomic(MEDIA_TABLE_CACHE, {
+            "checked_at": now,
+            "source": source,
+            "count": len(merged),
+            "ids": {str(k): v for k, v in sorted(merged.items())},
+        })
+    except Exception as e:
+        print(f"  [WARN] 媒体表缓存写入失败: {type(e).__name__}: {e}")
+    print(f"  [MEDIA] 媒体表刷新完成：新增 {added} 条，共 {len(merged)} 条")
+
+
 # 位图魔数（校验下载结果真的是图片，防 Cloudflare 拦截页/HTML 错误页落盘）
 _IMG_MAGIC = ((b"\x89PNG\r\n\x1a\n", "png"), (b"RIFF", "webp"),
               (b"\xff\xd8\xff", "jpeg"), (b"GIF8", "gif"), (b"<svg", "svg"), (b"<?xml", "svg"))
@@ -951,8 +1158,8 @@ def _image_kind(blob):
 def campaign_banner_of(media_id):
     """media id32 -> {"name","path","url"}；未收录返回 None（前端回退阵营渐变）。
 
-    两张表：EPISODE_BANNERS = companion /news/<name>.webp 可下载的；
-    LOCAL_CAMPAIGN_BANNERS = 图片随仓库提交、只有本地文件（url/path 为 None）。
+    三级表：EPISODE_BANNERS（硬编码已知）/ LOCAL_CAMPAIGN_BANNERS（随仓库提交）/
+    动态发现的 companion 媒体表（缓存在 data/companion_media_table.json）。
     """
     try:
         key = int(media_id)
@@ -965,8 +1172,13 @@ def campaign_banner_of(media_id):
     name = LOCAL_CAMPAIGN_BANNERS.get(key)
     if name:
         return {"name": name, "path": None, "url": None, "local": True}
-    if key:
-        print(f"  [WARN] 战役媒体 id {key} 未收录（companion 表与本地表都没有），前端回退阵营渐变")
+    name = _media_name(key)
+    if name:
+        return {"name": name, "path": f"/news/{name}.webp",
+                "url": f"{CAMPAIGN_BANNER_BASE}/{name}.webp"}
+    if key and key not in _MEDIA_WARNED:
+        _MEDIA_WARNED.add(key)
+        print(f"  [WARN] 战役媒体 id {key} 未收录（companion 动态表/静态表/本地表都没有），前端回退阵营渐变")
     return None
 
 
@@ -1020,16 +1232,19 @@ def download_campaign_banner(banner, retries=3, delay=2.0, timeout=25):
     return None
 
 
-def build_active_campaign(companion, zh=None):
-    """从 companion live API 组装「进行中的战役」。拿不到时返回 None（调用方保留旧值）。
+def build_active_campaign(companion, zh=None, official_episodes=None):
+    """组装「进行中的战役」。官方 Episode API 优先，companion live 作为回退。
 
     - 战役：优先 status==0（进行中）；没有则退回 startWarTime 最新的一场
     - 当前阶段：episodesStatus.latestPhaseId32 命中优先，否则最后一个 status==0 的阶段
     - 阶段状态：0=进行中（黄）/ 2=成功（绿）/ 3=失败（红），与 companion 站点一致
+    - 图片：先用 bannerImageId32/阶段 introMediaId32 触发 companion 前端媒体表自动发现
     """
-    if not companion:
-        return None
-    raw_eps = [e for e in (companion.get("episodes") or []) if isinstance(e, dict) and e.get("title")]
+    official_eps = [e for e in (official_episodes or [])
+                    if isinstance(e, dict) and e.get("title")]
+    companion = companion if isinstance(companion, dict) else {}
+    raw_eps = official_eps or [e for e in (companion.get("episodes") or [])
+                               if isinstance(e, dict) and e.get("title")]
     if not raw_eps:
         return None
 
@@ -1041,6 +1256,14 @@ def build_active_campaign(companion, zh=None):
     running = [e for e in raw_eps if e.get("status") == 0]
     pool = running or raw_eps
     ep = sorted(pool, key=lambda e: e.get("startWarTime") or 0)[-1]
+
+    media_ids = [ep.get("bannerImageId32")]
+    media_ids += [p.get("introMediaId32") for p in (ep.get("phases") or [])
+                  if isinstance(p, dict)]
+    try:
+        _ensure_media_table_for(media_ids)
+    except Exception as e:
+        print(f"  [WARN] 战役媒体表自动发现失败: {type(e).__name__}: {e}")
 
     latest_phase = None
     for s in (companion.get("episodesStatus") or []):
@@ -1137,7 +1360,8 @@ def build_active_campaign(companion, zh=None):
         "banner_image_path": (banner or {}).get("path"),
         # data.json 与 index.html 同在 HD2-Galatic_war-Map/ 下，故用 "./assets/..." 相对路径
         "banner_image_local": ("./" + banner_local) if banner_local else None,
-        "source": "helldiverscompanion.com live API · episodes",
+        "source": ("官方 Episode API · companion 媒体表自动发现" if official_eps
+                   else "helldiverscompanion.com live API · episodes"),
         "computed_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
     }
 
@@ -1695,10 +1919,18 @@ def main():
     else:
         print("  [HISTORY] 无可用玩家统计帧")
 
-    # 「进行中的战役」：companion episodes（status==0 那场）+ HD2-Galatic_war-Map/data/campaign_zh.json
+    # 「进行中的战役」：官方 Episode API 优先（status==0 那场），companion episodes 回退；
+    # 中文层来自 HD2-Galatic_war-Map/data/campaign_zh.json
     try:
-        _ensure_reward_types(companion)
-        camp = build_active_campaign(companion, _load_campaign_zh())
+        official_episodes = None
+        try:
+            official_episodes = fetch_official_episodes()
+            print(f"  [CAMPAIGN] 官方 Episode API: {len(official_episodes)} 场")
+        except Exception as e:
+            print(f"  [WARN] 官方 Episode API 失败（回退 companion episodes）: "
+                  f"{type(e).__name__}: {e}")
+        _ensure_reward_types(companion or {"episodes": official_episodes or []})
+        camp = build_active_campaign(companion, _load_campaign_zh(), official_episodes)
         if camp:
             cur = camp["phases"][camp["current_phase_index"]]
             result["active_campaign"] = camp
