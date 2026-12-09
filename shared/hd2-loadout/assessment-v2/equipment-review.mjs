@@ -1,5 +1,5 @@
 import {heavyRoutes,resourceWeapons,supplyProviders} from './engagement.mjs';
-import {executeResourcePlan} from './resources.mjs';
+import {executeResourcePlan,expendableStockTrials} from './resources.mjs';
 import {assessStrategic} from './strategic.mjs';
 import {demolitionRoutes,demolitionResources,demolitionCapability} from './demolition.mjs';
 import {heavyCapacityScore,demolitionCapacityScore} from './dimension-scores.mjs';
@@ -25,31 +25,47 @@ export function equipmentHeavy(row,model) {
       scope:'MAIN_HP_CAPACITY_PLUS_CD_AND_K; NOT_A_STABLE_TARGETING_OR_TWO_KILL_PROOF'};
   }
   const weapons=resourceWeapons([row]);
+  const stockTrials=expendableStockTrials([row],weapons);
   const cases=model.scenario.heavy_targets.map(id=>{
     const routes=heavyRoutes(row,id,model);
     const outcomes=routes.filter(route=>weapons.some(w=>w.id===route.weapon_id)).map(route=>{
       const targets={one:{hp:route.target_hp??1},two:{hp:route.target_hp??1}};
       const steps=['one','two'].map(target_id=>({...route,target_id,switch_ms:model.scenario.weapon_switch_ms}));
-      const run=providers=>executeResourcePlan({weapons,providers,steps,targets,deadline_ms:model.scenario.heavy_seconds*1000});
+      const run=(stock,providers)=>executeResourcePlan({weapons:stock,providers,steps,targets,deadline_ms:model.scenario.heavy_seconds*1000});
       const providers=supplyProviders([row],model.scenario);
-      const initial=run([]),pub=run(providers);
+      const initial=run(weapons,[]),pub=run(weapons,providers);
       const mode=(row.facts.service_modes??row.facts.modes).find(m=>m.mode_id===route.mode_id);
       const closeContinuous=mode?.continuous&&(/FUEL_UNIT|UNDERBARREL_FIRST_CANISTER|CANDIDATE_1.4S_BEAM/.test(mode.service_conversion??''));
       const factor=closeContinuous?model.scenario.heavy_scoring.close_continuous_factor??1:1;
       const adjust=score=>({...score,bare_score:score.score,score:Number.isFinite(score.score)?Math.round(score.score*factor*100)/100:null,
         route_factor:factor,route_condition:closeContinuous?'CLOSE_RANGE_CONTINUOUS_HAND_OCCUPANCY; ENGINEERING_CONDITION_FACTOR':'BOUND_STANDARD_ROUTE'});
-      const scoreTrial=(p,limited)=>{
-        const result=limited.status==='COMPLETED'?limited:executeResourcePlan({weapons,providers:p,steps,targets});
+      const scoreTrial=(stock,p,limited)=>{
+        const result=limited.status==='COMPLETED'?limited:executeResourcePlan({weapons:stock,providers:p,steps,targets});
         if(result.status==='COMPLETED')return {...heavyCapacityScore({completed:2,elapsed_ms:result.elapsed_ms,
           window_ms:model.scenario.heavy_seconds*1000}),pair_time_ms:result.elapsed_ms,completed:2};
         if(result.status!=='INSUFFICIENT')return {score:null,reason:result.reason};
-        const one=executeResourcePlan({weapons,providers:p,steps:[steps[0]],targets:{one:targets.one}});
+        const one=executeResourcePlan({weapons:stock,providers:p,steps:[steps[0]],targets:{one:targets.one}});
         if(one.status!=='COMPLETED'&&one.status!=='INSUFFICIENT')return {score:null,reason:one.reason};
         return {...heavyCapacityScore({completed:one.status==='COMPLETED'?1:0,elapsed_ms:one.elapsed_ms,
           window_ms:model.scenario.heavy_seconds*1000}),completed:one.status==='COMPLETED'?1:0,pair_failure:result.reason};
       };
+      const stockTrial=stockTrials.find(t=>t.weapon_id===route.weapon_id);
+      const scoreStock=(p,limited)=>{
+        const full=scoreTrial(weapons,p,limited);
+        if(!stockTrial)return adjust(full);
+        const reduced=run(stockTrial.weapons,p);
+        const short=scoreTrial(stockTrial.weapons,p,reduced);
+        const killsInWindow=(stock,trial)=>{
+          if(trial.status==='COMPLETED')return 2;
+          const one=executeResourcePlan({weapons:stock,providers:p,steps:[steps[0]],targets:{one:targets.one},
+            deadline_ms:model.scenario.heavy_seconds*1000});
+          return one.status==='COMPLETED'?1:one.status==='INSUFFICIENT'?0:null;
+        };
+        return {...adjust(full),full_stock:{...full,window_status:limited.status,kills_in_window:killsInWindow(weapons,limited)},
+          one_round_short:{...short,window_status:reduced.status,kills_in_window:killsInWindow(stockTrial.weapons,reduced)}};
+      };
       return {route,initial:summarize(initial),public:summarize(pub),
-        scoring:{initial:adjust(scoreTrial([],initial)),public:adjust(scoreTrial(providers,pub))}};
+        scoring:{initial:scoreStock([],initial),public:scoreStock(providers,pub)}};
     }).sort((a,b)=>(b.scoring.public.score??-1)-(a.scoring.public.score??-1)||a.public.elapsed_ms-b.public.elapsed_ms);
     return {target_id:id,state:outcomes.length?'EXECUTED_ROUTE':'NO_BOUND_ROUTE',best:outcomes[0]??null};
   });
@@ -60,7 +76,10 @@ export function equipmentHeavy(row,model) {
     score_lower_bound:false,scored_targets:known.length,total_targets:cases.length,
     coverage_status:known.length===cases.length?'COMPLETE_SAMPLE':'PARTIAL_SAMPLE',
     conditional_only:known.length>0&&cases.filter(c=>c.best).every(c=>c.best.scoring.public.route_factor<1),
-    covered_targets:cases.filter(c=>c.best).length,passed_pairs:cases.filter(c=>c.best?.public.status==='COMPLETED').length,
+    covered_targets:cases.filter(c=>c.best).length,passed_pairs:cases.filter(c=>c.best?.public.status==='COMPLETED'
+      &&(!c.best.scoring.public.one_round_short||c.best.scoring.public.one_round_short.window_status==='COMPLETED')).length,
+    ...(cases.some(c=>c.best?.scoring.public.one_round_short)?{stock_policy:'FULL_AND_ONE_ROUND_SHORT',
+      full_stock_passed_pairs:cases.filter(c=>c.best?.public.status==='COMPLETED').length}:{}),
     scope:'TWO_IDENTICAL_TARGETS_IN_20S; EACH_CASE_FULL_STOCK_RESET; THREE_TARGET_SAMPLE_ONLY'};
 }
 

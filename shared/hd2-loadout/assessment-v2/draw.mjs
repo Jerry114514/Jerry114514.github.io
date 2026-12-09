@@ -1,8 +1,9 @@
 import {SLOTS, equipmentIDs, withinExosuitLimit, withinReconVehicleLimit, withinTankLimit} from '../engine/common.mjs';
-import {pools, propose, spaceSize, enumerate, replaceAt} from '../engine/sampling.mjs';
+import {pools, spaceSize, enumerate, replaceAt} from '../engine/sampling.mjs';
 import {seeded, sample, uniformInt} from '../engine/rng.mjs';
 import {assessmentLegality, assessmentHoldingLegality, evaluateAssessment, previewAssessment} from './evaluate.mjs';
 import {REPAIR_POLICY,repairMeasure,contributionLoss,weakestContributions,candidateWeight,preferredTrials,bottleneckTrials} from './repair.mjs';
+import {recentItemCounts, proposeWithVariety, repairSampleIndex} from './variety.mjs';
 
 export const EVIDENCE_GRADE = 'assessment_estimate';
 // Only small spaces are enumerated, to terminate impossible locked draws.
@@ -36,6 +37,7 @@ export function beginAssessmentDraw(model, catalog, options = {}) {
   if(prepared.status!=='READY'){task.result=prepared;return task;}
   // Fixed holding conflicts cannot be repaired by drawing the free slots.
   const fixed=[...SLOTS.map(s=>prepared.locks[s]),...prepared.locks.stratagems].filter(Boolean);
+  task.recent = recentItemCounts(mode === 'pure' ? [] : options.recent_loadouts, fixed);
   const fixedLegality=assessmentHoldingLegality(fixed,catalog,model);
   if(fixedLegality.status==='FAIL'){
     task.result={status:'INVALID_LOCKS',reason:fixedLegality.reason};return task;
@@ -113,13 +115,8 @@ export function stepAssessmentDraw(task, evaluate=evaluateAssessment, preview=ev
         const available=[...choice.ids];
         const count=selected.some(s=>s.slot===choice.slot)?REPAIR_POLICY.candidates_per_slot:1;
         for(let n=0;n<count&&available.length;n++) {
-          let index;
-          if(n===0)index=uniformInt(available.length,task.rng);
-          else {
-            const weights=available.map(id=>candidateWeight(task.modelById.get(id),parent.measure));
-            let pick=(task.rng()/0x100000000)*weights.reduce((a,b)=>a+b,0);index=weights.length-1;
-            for(let i=0;i<weights.length;i++){pick-=weights[i];if(pick<0){index=i;break;}}
-          }
+          const hint = n === 0 ? null : id => candidateWeight(task.modelById.get(id), parent.measure);
+          const index = repairSampleIndex(available, task.rng, task.recent, hint);
           const [id]=available.splice(index,1);
           parent.queue.push(replaceAt(parent.loadout,choice.slot,id));
         }
@@ -160,7 +157,7 @@ export function stepAssessmentDraw(task, evaluate=evaluateAssessment, preview=ev
     return task.result={status:task.mode==='pure'?'NO_LEGAL_LOADOUT':'NO_ACCEPTABLE_LOADOUT',
       completed:task.completed,counts:task.counts,seed:task.seed,exhaustive:true};
   }
-  const loadout=task.candidates?.[task.completed] ?? propose(task.prepared,task.rng);
+  const loadout=task.candidates?.[task.completed] ?? proposeWithVariety(task.prepared,task.rng,task.recent);
   task.search_stats.whole_draws++;
   const value=evaluateCandidate(task,loadout,evaluate);
   if(task.result)return task.result;

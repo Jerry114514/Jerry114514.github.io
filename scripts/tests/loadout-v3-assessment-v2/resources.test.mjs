@@ -16,6 +16,15 @@ test('a finite pack can be acquired midfight when ammunition is exhausted', () =
   assert.equal(result.state.resources[supplyKey('pack')].value, 1);
   assert.equal(executeResourcePlan({weapons: [gun()], providers: [pack()], steps: [shot(9)]}).status, 'INSUFFICIENT');
 });
+
+test('the first pickup counts completed actions and preserves the carried-only prefix', () => {
+  const run = (providers, steps) => executeResourcePlan({weapons:[gun()], providers, steps});
+  const steps = [shot(3),shot(2),shot(1)];
+  assert.equal(run([box()],steps).steps_before_first_supply,run([],steps).completed_steps);
+  assert.equal(run([box()],steps).steps_before_first_supply,1);
+  assert.equal(run([box()],[shot(5)]).steps_before_first_supply,0);
+  assert.equal(run([box()],[shot(2),shot(2)]).steps_before_first_supply,2);
+});
 test('one box restores multiple weapons plus one pack charge, paid exactly once', () => {
   const weapons = [gun('a'), gun('b')], p = {...pack(), charges: 2};
   const state = combatResources(weapons, [p, box()]);

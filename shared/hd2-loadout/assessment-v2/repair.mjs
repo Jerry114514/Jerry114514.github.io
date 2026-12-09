@@ -98,7 +98,7 @@ export function weakestContributions(rows) {
 }
 
 // Sampling hint only, never an admission score. Keep nonzero probability for every
-// legal item. One of each slot's two candidates is completely uniform as well.
+// legal item. The first trial per slot has no deficit bias; draw.mjs handles recency.
 export function candidateWeight(row, measure) {
   if(!row||!measure)return 1;
   let useful=0,total=0;

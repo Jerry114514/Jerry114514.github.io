@@ -201,7 +201,9 @@ test('grenade role additions scale by endurance/100 without entering gun denomin
     assert.equal(a.items.some(i=>i.equipment_id===kit.grenade),false);
     assert.equal(a.routine_score,before.endurance_assessment.routine_score);
     approximate(a.grenade_bonus,expected);
-    approximate(result.dimensions.endurance.score,Math.min(100,a.routine_score+expected));
+    const prior = Math.min(100,a.routine_score+expected);
+    approximate(a.resource_adjustment?.role_estimate ?? a.score, prior);
+    assert.equal(result.dimensions.endurance.score, a.score);
     assert.equal(result.dimensions.endurance.contributions.some(r=>r.equipment_id===kit.grenade),false);
     assert.equal(result.throwable_endurance[0].score,stock);
     assert.deepEqual(result.gates.heavy_pair,before.gates.heavy_pair);
@@ -224,12 +226,30 @@ test('unknown grenade bonuses are marked as lower bounds; known zero abilities d
 test('supply floor follows the weighted means including high or low manual weapon endurance', () => {
   for (const manual of [5, 105]) {
     const model = manualModel(kit.primary, {endurance: manual}, 'additive');
-    const before = evaluateAssessment(noSupplyKit, model, catalog).dimensions.endurance;
+    const without = evaluateAssessment(noSupplyKit, model, catalog).endurance_assessment;
+    const roleEstimate = without.resource_adjustment?.role_estimate ?? without.score;
     const supplied = evaluateAssessment(kit, model, catalog).dimensions.endurance;
-    assert.equal(supplied.score, Math.max(100, before.score));
-    assert.equal(supplied.supply_adjustment.before_score, before.score);
+    assert.equal(supplied.score, Math.max(100, roleEstimate));
+    assert.equal(supplied.supply_adjustment.before_score, roleEstimate);
     assert.equal(supplied.contributions.filter(c => c.equipment_id === kit.primary).length, 0);
-    assert.ok(before.score<=100);
+    assert.ok(without.score<=100);
+  }
+});
+
+test('carried and shared-box waves update only supported unsupplied role estimates', () => {
+  const rows = [get(source, 'ar_23_liberator'), get(source, 'gp_20_ultimatum')];
+  const prior = assessLoadoutEndurance(rows, source).score;
+  const plan = {plan_result:'INSUFFICIENT',reason:'AMMUNITION_EXHAUSTED',waves_before_supply:1,waves:2,probe_limit_waves:4};
+  const withPlan = (resource_plan, equipment = rows) => assessLoadoutEndurance(equipment,source,{resource_plan});
+  approximate(withPlan(plan).score, (prior + 100/3 + 40) / 3);
+  const completed = {...plan,plan_result:'COMPLETED',reason:null,waves:4,waves_before_supply:4};
+  approximate(withPlan(completed).score,(prior+Math.max(prior,100*4/6)+Math.max(prior,100*4/7))/3);
+  for (const data of [null, {...plan,plan_result:'UNKNOWN'}, {...plan,reason:'ACTION_WINDOW_EXCEEDED'},
+    {...plan,waves_before_supply:3}, {...plan,waves_before_supply:null}]) assert.equal(withPlan(data).score,prior);
+  for (const ids of [[PACK],[CAR],[PACK,CAR]]) {
+    const estimate = withPlan(plan, [...rows,...ids.map(id=>get(source,id))]);
+    assert.equal(estimate.score,prior);
+    assert.equal(estimate.resource_adjustment,undefined);
   }
 });
 
