@@ -2,19 +2,49 @@
  "source": "arrowhead_official",
  "language": "zh-Hans",
  "war_id": 801,
- "retrieved_at": "2026-12-10T04:34:48Z",
- "war_time_seconds": 88936420,
+ "retrieved_at": "2026-12-10T20:12:17Z",
+ "war_time_seconds": 88992660,
  "source_urls": {
-  "news": "https://api.live.prod.thehelldiversgame.com/api/NewsFeed/801?fromTimestamp=87726820&maxEntries=100",
+  "news": "https://api.live.prod.thehelldiversgame.com/api/NewsFeed/801?fromTimestamp=87783060&maxEntries=100",
   "events": "https://api.live.prod.thehelldiversgame.com/api/WarSeason/801/Status",
   "assignments": "https://api.live.prod.thehelldiversgame.com/api/v2/Assignment/War/801"
  },
  "dispatches": [
   {
+   "id": 4016,
+   "type": 0,
+   "published_war_seconds": 88984186,
+   "published_at": "2026-12-10T17:51:03Z",
+   "raw_message": "<i=3>战略预警</i>\n\n全体绝地潜兵在做战略决策时都应该考虑以下建议：\n\n敌人从起源星球向我们的领地发起进攻。解放起源星球将立即终止敌人的攻势。\n\n在当前情况下，解放<i=1>佛农井</i>就能终止当前Automaton向<i=1>亚萨关隘</i>和<i=1>塔尔什</i>发起的进攻。",
+   "original": "STRATEGIC ADVISORY\n\nAll Helldivers should factor the following advisory into their strategic decision-making:\n\nEnemy forces stage their attacks on our planets from an originating planet. Liberating the originating planet will end the enemy attack immediately.\n\nIn the current operational context, liberating VERNEN WELLS would end the current Automaton attacks upon both AESIR PASS and TARSH.",
+   "translated": "战略预警\n\n全体绝地潜兵在做战略决策时都应该考虑以下建议：\n\n敌人从起源星球向我们的领地发起进攻。解放起源星球将立即终止敌人的攻势。\n\n在当前情况下，解放佛农井就能终止当前Automaton向亚萨关隘和塔尔什发起的进攻。",
+   "official_zh": true
+  },
+  {
+   "id": 4015,
+   "type": 0,
+   "published_war_seconds": 88959114,
+   "published_at": "2026-12-10T10:53:11Z",
+   "raw_message": "<i=1>新重要指令</i>\n\n机器人舰队正向埃梅里亚推进，企图摧毁当地的最高安全级别城市：志向新城。\n\n绝地潜兵奉命<i=1>守住杜马提尔或塔尔什</i>，阻断机器人前往埃梅里亚的路径，取得在48小时内使用<i=1>“飞鹰”凝固汽油弹空袭战略配备</i>的权利；也可以选择<i=1>解放佛农井</i>，拯救幸存公民，让他们不要被加工成生化人肢体，从而获得在48小时内使用<i=1>热狗战略配备</i>的权利。",
+   "original": "NEW MAJOR ORDER\n\nAutomaton fleets are advancing toward Emeria, seeking to dismantle its Maximum Security City, New Aspiration.\n\nHelldivers are ordered to either hold DUMA TYR or TARSH to impede the Automatons’ path to Emeria and secure the Eagle Napalm Airstrike Stratagem for 48 hours, or liberate VERNEN WELLS to save surviving citizens from being processed into Cyborg appendages, granting the Hot Dog Stratagem for 48 hours.",
+   "translated": "新重要指令\n\n机器人舰队正向埃梅里亚推进，企图摧毁当地的最高安全级别城市：志向新城。\n\n绝地潜兵奉命守住杜马提尔或塔尔什，阻断机器人前往埃梅里亚的路径，取得在48小时内使用“飞鹰”凝固汽油弹空袭战略配备的权利；也可以选择解放佛农井，拯救幸存公民，让他们不要被加工成生化人肢体，从而获得在48小时内使用热狗战略配备的权利。",
+   "official_zh": true
+  },
+  {
+   "id": 4014,
+   "type": 0,
+   "published_war_seconds": 88956297,
+   "published_at": "2026-12-10T10:06:14Z",
+   "raw_message": "<i=3>重要指令已完成</i>\n\n绝地潜兵凭借坚定的纪律，保卫了<i=1>玛尔法克</i>，击退了<i=1>机器人</i>的进攻。然而，这场苦乐参半的胜利代价惨重——<i=1>贝克温III</i>和<i=1>佛农井</i>均已不幸沦陷到集权势力手中。\n\n这些遭侵占星球上的机器人部队已向联邦中心分区推进；国防部情报分析员正在设法查明机器人的最终预期目标。",
+   "original": "MAJOR ORDER WON\n\nThrough resolute discipline, the Helldivers secured MARFARK, repelling the Automaton assault. However, this bittersweet victory has come at a heavy cost—both BEKVAM III and VERNEN WELLS have tragically fallen under socialist occupation. \n\nAutomaton forces on these stolen worlds are already pushing toward central Federation sectors; Ministry of Defense analysts are working to determine the Automatons’ ultimate intended target.",
+   "translated": "重要指令已完成\n\n绝地潜兵凭借坚定的纪律，保卫了玛尔法克，击退了机器人的进攻。然而，这场苦乐参半的胜利代价惨重——贝克温III和佛农井均已不幸沦陷到集权势力手中。\n\n这些遭侵占星球上的机器人部队已向联邦中心分区推进；国防部情报分析员正在设法查明机器人的最终预期目标。",
+   "official_zh": true
+  },
+  {
    "id": 4013,
    "type": 0,
    "published_war_seconds": 88783406,
-   "published_at": "2026-12-08T10:04:34Z",
+   "published_at": "2026-12-08T10:04:43Z",
    "raw_message": "<i=3>新重要指令</i>\n\n三个星球正遭到<i=1>机器人</i>舰队的攻击，而且对方展示出了<i=1>新型战斗能力</i>。想要在这场残酷无情的袭击中拯救所有三个星球是不可能的。\n\n绝地潜兵请注意：守住<i=1>贝克温III</i>、<i=1>玛尔法克</i>或者<i=1>佛农井</i>。用行动做出抉择，<i=1>你必须选择尝试拯救哪一个星球</i>。必须接受剩余两颗星球沦陷的苦果。请明智地做出选择。",
    "original": "NEW MAJOR ORDER\n\nThree worlds are under attack from Automaton fleets demonstrating new combat capabilities. Saving all three planets from this callous assault will be impossible.\n\nHelldivers: secure BEKVAM III, MARFARK, or VERNEN WELLS. Through your actions, you must choose which planet to attempt to save. The tragic, unlawful loss of the remaining two must be accepted. Choose judiciously.",
    "translated": "新重要指令\n\n三个星球正遭到机器人舰队的攻击，而且对方展示出了新型战斗能力。想要在这场残酷无情的袭击中拯救所有三个星球是不可能的。\n\n绝地潜兵请注意：守住贝克温III、玛尔法克或者佛农井。用行动做出抉择，你必须选择尝试拯救哪一个星球。必须接受剩余两颗星球沦陷的苦果。请明智地做出选择。",
@@ -24,7 +54,7 @@
    "id": 4012,
    "type": 0,
    "published_war_seconds": 88659977,
-   "published_at": "2026-12-06T23:47:25Z",
+   "published_at": "2026-12-06T23:47:34Z",
    "raw_message": "<i=3>重要指令已完成</i>\n\n绝地潜兵和SEAF的联合行动是超级地球的一次伟大胜利。所有SEAF人员的神经植入物都会被移除，真理部会保留所有植入物数据。政府会举办强制性的感恩守夜，两周一次，表彰绝地潜兵为支援战友所作出的牺牲。",
    "original": "MAJOR ORDER WON \n\nThe joint Helldiver and SEAF campaign is a resounding victory for Super Earth. The neural implants will be removed from all SEAF personnel, and the Ministry of Truth will retain all implant data. The Helldivers’ sacrifices in supporting their comrades-in-arms will be honored with a mandatory bi-weekly Appreciation Vigil.",
    "translated": "重要指令已完成\n\n绝地潜兵和SEAF的联合行动是超级地球的一次伟大胜利。所有SEAF人员的神经植入物都会被移除，真理部会保留所有植入物数据。政府会举办强制性的感恩守夜，两周一次，表彰绝地潜兵为支援战友所作出的牺牲。",
@@ -34,7 +64,7 @@
    "id": 4011,
    "type": 0,
    "published_war_seconds": 88461870,
-   "published_at": "2026-12-04T16:45:38Z",
+   "published_at": "2026-12-04T16:45:47Z",
    "raw_message": "最高指挥部做出了艰难但必要的决定，推迟解放被无票者占据的星球。\n\n在<i=1>天大将军一VII</i>和<i=1>艾列尔特III</i>的战斗之后，光能者继续非法利用植入物信号，引导无票者攻击SEAF队伍。移除植入物的手术只能在CMC进行，而且，除非前线的局势稳定下来，SEAF就无法撤离。\n\n为了维持SEAF的推进，绝地潜兵奉命<i=1>击杀112,500,000个无票者、10,000,000个肉瘤体</i>，以及<i=1>击退#amount4次光能者攻击</i>。",
    "original": "High Command made the hard but necessary call to postpone the liberation of the Voteless-dominated planets. \n\nFollowing the battles of ALAMAK VII and ALAIRT III, the Illuminate continue to unlawfully exploit the implant signal to direct Voteless toward SEAF battalions. Implant removal can only be performed at the CMC, and SEAF cannot be withdrawn until the front is stabilized. \n\nTo sustain the SEAF advance, Helldivers are ordered to kill 112,500,000 Voteless and 10,000,000 Fleshmobs.",
    "translated": "最高指挥部做出了艰难但必要的决定，推迟解放被无票者占据的星球。\n\n在天大将军一VII和艾列尔特III的战斗之后，光能者继续非法利用植入物信号，引导无票者攻击SEAF队伍。移除植入物的手术只能在CMC进行，而且，除非前线的局势稳定下来，SEAF就无法撤离。\n\n为了维持SEAF的推进，绝地潜兵奉命击杀112,500,000个无票者、10,000,000个肉瘤体，以及击退#amount4次光能者攻击。",
@@ -44,7 +74,7 @@
    "id": 4010,
    "type": 0,
    "published_war_seconds": 88461135,
-   "published_at": "2026-12-04T16:33:23Z",
+   "published_at": "2026-12-04T16:33:32Z",
    "raw_message": "<i=3>未完成重要指令</i>\n\n尽管绝地潜兵和SEAF英勇奋战，<i=1>天大将军一VII</i>和<i=1>艾列尔特III</i>仍被无票者控制。即便如此，驻扎在这些星球上的SEAF已无法回想起战场上的忧虑，因此士气依然高涨。\n\n然而，我们发现激活的植入物会发射一种信号，无票者将其当作“心灵索敌信标”使用。现在，光能者用该信号对付我们，引导无票者攻击SEAF队伍。",
    "original": "MAJOR ORDER FAILED \n\nDespite the valiant efforts of the Helldivers and SEAF, ALAMAK VII and ALAIRT III remain under Voteless control. Even so, SEAF present on the planets could not recall their concerns from the field, and so morale remains exceptional. \n\nHowever, it was discovered that the active implants emit a signal the Voteless use as a “telepathic homing beacon.” Now the Illuminate have turned the signal against us and are directing Voteless toward the SEAF battalions.",
    "translated": "未完成重要指令\n\n尽管绝地潜兵和SEAF英勇奋战，天大将军一VII和艾列尔特III仍被无票者控制。即便如此，驻扎在这些星球上的SEAF已无法回想起战场上的忧虑，因此士气依然高涨。\n\n然而，我们发现激活的植入物会发射一种信号，无票者将其当作“心灵索敌信标”使用。现在，光能者用该信号对付我们，引导无票者攻击SEAF队伍。",
@@ -54,7 +84,7 @@
    "id": 4009,
    "type": 0,
    "published_war_seconds": 88115490,
-   "published_at": "2026-11-30T16:32:38Z",
+   "published_at": "2026-11-30T16:32:47Z",
    "raw_message": "<i=3>新重要指令</i>\n\n绝地潜兵奉命支援SEAF，同时还要从无票者手中<i=1>解放天大将军一VII和艾列尔特III</i>。然而，早期报告指出，无票者正在迅速涌向SEAF的关键战术据点。",
    "original": "NEW MAJOR ORDER \n\nHelldivers are ordered to liberate ALAMAK VII and ALAIRT III from the Voteless while supporting SEAF. However, early reports suggest the Voteless are quickly swarming key SEAF tactical points.",
    "translated": "新重要指令\n\n绝地潜兵奉命支援SEAF，同时还要从无票者手中解放天大将军一VII和艾列尔特III。然而，早期报告指出，无票者正在迅速涌向SEAF的关键战术据点。",
@@ -64,40 +94,20 @@
    "id": 4008,
    "type": 0,
    "published_war_seconds": 88113799,
-   "published_at": "2026-11-30T16:04:27Z",
+   "published_at": "2026-11-30T16:04:36Z",
    "raw_message": "<i=3>未完成重要指令</i>\n\n尽管绝地潜兵英勇奋战，光能者还是击溃了SEAF人员的心智健康，而且占领了关键星球。SEAF的损失，会影响对<i=1>天大将军一VII</i>和<i=1>艾列尔特III</i>发起最后攻势的总计可用兵力。",
    "original": "MAJOR ORDER FAILED\n\nDespite courageous efforts from Helldivers, the Illuminate undermined the mental wellness of SEAF personnel and held on to key planets. SEAF losses will impact the total forces available for the final push on ALAMAK VII and ALAIRT III.",
    "translated": "未完成重要指令\n\n尽管绝地潜兵英勇奋战，光能者还是击溃了SEAF人员的心智健康，而且占领了关键星球。SEAF的损失，会影响对天大将军一VII和艾列尔特III发起最后攻势的总计可用兵力。",
-   "official_zh": true
-  },
-  {
-   "id": 4007,
-   "type": 0,
-   "published_war_seconds": 87778840,
-   "published_at": "2026-11-26T19:01:48Z",
-   "raw_message": "<i=3>战略预警</i>\n\n全体绝地潜兵在做战略决策时都应该考虑以下建议：\n\n敌人从起源星球向我们的领地发起进攻。解放起源星球将立即终止敌人的攻势。\n\n在当前情况下，解放<i=1>赫尔松次星</i>就能终止当前Illuminate向<i=1>泽亚鲁戈西亚</i>发起的进攻。",
-   "original": "STRATEGIC ADVISORY\n\nAll Helldivers should factor the following advisory into their strategic decision-making:\n\nEnemy forces stage their attacks on our planets from an originating planet. Liberating the originating planet will end the enemy attack immediately.\n\nIn the current operational context, liberating HERTHON SECUNDUS would end the current Illuminate attack on ZEA RUGOSIA.",
-   "translated": "战略预警\n\n全体绝地潜兵在做战略决策时都应该考虑以下建议：\n\n敌人从起源星球向我们的领地发起进攻。解放起源星球将立即终止敌人的攻势。\n\n在当前情况下，解放赫尔松次星就能终止当前Illuminate向泽亚鲁戈西亚发起的进攻。",
-   "official_zh": true
-  },
-  {
-   "id": 4006,
-   "type": 0,
-   "published_war_seconds": 87768156,
-   "published_at": "2026-11-26T16:03:44Z",
-   "raw_message": "<i=3>新重要指令</i>\n\n首批SEAF人员已前往新建成的CMC报到，准备进行健康休假，还要接受强制神经植入手术。在SEAF接受医疗程序，以及度过法定强制的最短恢复期时，绝地潜兵必须<i=1>守住泽亚鲁戈西亚和CMC</i>。绝地潜兵奉命<i=1>解放赫尔松次星和角宿二湾</i>，为<i=1>天大将军一VII</i>及<i=1>艾列尔特III</i>的行星战役做准备。",
-   "original": "NEW MAJOR ORDER \n\nThe first SEAF personnel have reported to the newly completed CMC for their wellness leave and mandatory neural implant surgery. Helldivers must defend ZEA RUGOSIA and the CMC as SEAF undergo the medical procedure and legally mandated minimum recovery time. Helldivers are ordered to liberate HERTHON SECUNDUS and HEZE BAY to prepare for the planetary campaigns on ALAMAK VII and ALAIRT III.",
-   "translated": "新重要指令\n\n首批SEAF人员已前往新建成的CMC报到，准备进行健康休假，还要接受强制神经植入手术。在SEAF接受医疗程序，以及度过法定强制的最短恢复期时，绝地潜兵必须守住泽亚鲁戈西亚和CMC。绝地潜兵奉命解放赫尔松次星和角宿二湾，为天大将军一VII及艾列尔特III的行星战役做准备。",
    "official_zh": true
   }
  ],
  "assignments": [
   {
-   "id32": 3705693027,
+   "id32": 1718331013,
    "title": "重要指令",
-   "original": "Hold one of the three designated planets in order to defend its citizens, and establish a vital stronghold of Managed Democracy against this surprise Automaton invasion.",
-   "translated": "守住三颗指定行星中的一颗，保卫当地的公民，为管理式民主建立一个关键的据点，抵御这场突如其来的机器人入侵。",
-   "raw_message": "守住三颗指定行星中的一颗，保卫当地的公民，为管理式民主建立一个关键的据点，抵御这场突如其来的机器人入侵。",
+   "original": "Hold one of two designated planets in order to impede the Automaton Armada’s route to Emeria, or liberate a recently-fallen world in order to save innocent citizens from biomass harvesting.",
+   "translated": "守住两颗指定行星中的一颗，阻断机器人舰队前往埃梅里亚的路径，或是解放一个刚刚沦陷的星球，拯救无辜公民免遭生物质收割。",
+   "raw_message": "守住两颗指定行星中的一颗，阻断机器人舰队前往埃梅里亚的路径，或是解放一个刚刚沦陷的星球，拯救无辜公民免遭生物质收割。",
    "official_zh": true,
    "tasks": [
     {
@@ -105,7 +115,7 @@
      "values": [
       1,
       1,
-      110
+      111
      ],
      "valueTypes": [
       3,
@@ -118,7 +128,7 @@
      "values": [
       1,
       1,
-      198
+      67
      ],
      "valueTypes": [
       3,
@@ -127,7 +137,7 @@
      ]
     },
     {
-     "type": 13,
+     "type": 11,
      "values": [
       1,
       1,
@@ -145,50 +155,60 @@
     1,
     0
    ],
-   "expires_in": 19781
+   "expires_in": 398442
   }
  ],
  "global_events": [
   {
-   "event_id": 1501130,
+   "event_id": 1501133,
    "id32": 2464583787,
    "title": "",
    "message": "",
    "plain_text": "",
    "message_id32": 0,
    "assignment_id32": 0,
-   "expires_at_war_seconds": 88956076,
+   "expires_at_war_seconds": 89128956,
    "text_source": "official_untranslated",
    "mt": false
   },
   {
-   "event_id": 1501131,
-   "id32": 3705693027,
-   "title": "钢铁围攻",
-   "message": "三个核心星球上的<i=1>特大城市</i>正遭到<i=1>机器人</i>舰队的攻击，而且对方展示出了<i=1>新型战斗能力</i>。SEAF预备队已不堪重负。轨道后勤部门指出：想要在这场毫无理由，而且无法预见的袭击中拯救所有三个星球是不可能的。\n\n绝地潜兵：立即出动，保卫<i=1>贝克温III</i>、<i=1>玛尔法克</i>或<i=1>佛农井</i>。用行动做出抉择，<i=1>你必须选择尝试拯救哪一个星球</i>。必须接受剩余两颗星球沦陷的苦果。请明智地做出选择。\n\n我方能否守住核心领土，以及阻止机器人实现其尚未可知的目标，全都取决于能否在这场不讲武德的袭击中至少保住一个据点。",
-   "plain_text": "三个核心星球上的特大城市正遭到机器人舰队的攻击，而且对方展示出了新型战斗能力。SEAF预备队已不堪重负。轨道后勤部门指出：想要在这场毫无理由，而且无法预见的袭击中拯救所有三个星球是不可能的。\n\n绝地潜兵：立即出动，保卫贝克温III、玛尔法克或佛农井。用行动做出抉择，你必须选择尝试拯救哪一个星球。必须接受剩余两颗星球沦陷的苦果。请明智地做出选择。\n\n我方能否守住核心领土，以及阻止机器人实现其尚未可知的目标，全都取决于能否在这场不讲武德的袭击中至少保住一个据点。",
-   "message_id32": 3752700650,
-   "assignment_id32": 3705693027,
-   "expires_at_war_seconds": 88956201,
+   "event_id": 1501134,
+   "id32": 1573342022,
+   "title": "",
+   "message": "",
+   "plain_text": "",
+   "message_id32": 0,
+   "assignment_id32": 0,
+   "expires_at_war_seconds": 89128966,
+   "text_source": "official_untranslated",
+   "mt": false
+  },
+  {
+   "event_id": 1501135,
+   "id32": 3968709679,
+   "title": "成功",
+   "message": "<i=3>重要指令已完成</i>\n\n绝地潜兵凭借坚定的纪律，保卫了<i=1>玛尔法克</i>，击退了<i=1>机器人</i>的进攻。然而，这场苦乐参半的胜利代价惨重——<i=1>贝克温III</i>和<i=1>佛农井</i>均已不幸沦陷到集权势力手中。\n\n这些遭侵占星球上的机器人部队已向联邦中心分区推进；国防部情报分析员正在设法查明机器人的最终预期目标。",
+   "plain_text": "重要指令已完成\n\n绝地潜兵凭借坚定的纪律，保卫了玛尔法克，击退了机器人的进攻。然而，这场苦乐参半的胜利代价惨重——贝克温III和佛农井均已不幸沦陷到集权势力手中。\n\n这些遭侵占星球上的机器人部队已向联邦中心分区推进；国防部情报分析员正在设法查明机器人的最终预期目标。",
+   "message_id32": 2404388059,
+   "assignment_id32": 0,
+   "expires_at_war_seconds": 89129069,
+   "text_source": "official_zh",
+   "mt": false
+  },
+  {
+   "event_id": 1501136,
+   "id32": 3393180897,
+   "title": "抵御掠夺",
+   "message": "解密情报揭露了敌人的真实目标：机器人舰队正在向埃梅里亚推进，企图攻破最高安全级别城市<i=1>志向新城</i>，打开通往中心宙域的门户。\n\n与此同时，来自沦陷星球<i=1>贝克温III</i>、和<i=1>佛农井</i>的严峻报告证实了一个可怕的真相：生化猎犬正在积极搜捕幸存者，采集人类生物质，投入生物处理器中。\n\n绝地潜兵奉命<i=1>守住杜马提尔或塔尔什</i>，阻断前往埃梅里亚的路径，取得在48小时内使用<i=1>“飞鹰”凝固汽油弹空袭战略配备</i>的权利；也可以选择<i=1>解放佛农井</i>，拯救幸存公民，让他们不要被加工成生化人肢体，转变为自由的敌人，从而获得在48小时内使用<i=1>热狗战略配备</i>的权利。",
+   "plain_text": "解密情报揭露了敌人的真实目标：机器人舰队正在向埃梅里亚推进，企图攻破最高安全级别城市志向新城，打开通往中心宙域的门户。\n\n与此同时，来自沦陷星球贝克温III、和佛农井的严峻报告证实了一个可怕的真相：生化猎犬正在积极搜捕幸存者，采集人类生物质，投入生物处理器中。\n\n绝地潜兵奉命守住杜马提尔或塔尔什，阻断前往埃梅里亚的路径，取得在48小时内使用“飞鹰”凝固汽油弹空袭战略配备的权利；也可以选择解放佛农井，拯救幸存公民，让他们不要被加工成生化人肢体，转变为自由的敌人，从而获得在48小时内使用热狗战略配备的权利。",
+   "message_id32": 2783532685,
+   "assignment_id32": 1718331013,
+   "expires_at_war_seconds": 89391102,
    "text_source": "official_zh",
    "mt": false
   }
  ],
  "english_news": [
-  {
-   "id": 4006,
-   "published": 87768156,
-   "type": 0,
-   "tagIds": [],
-   "message": "<i=3>NEW MAJOR ORDER</i> \n\nThe first SEAF personnel have reported to the newly completed CMC for their wellness leave and mandatory neural implant surgery. Helldivers must <i=1>defend ZEA RUGOSIA and the CMC</i> as SEAF undergo the medical procedure and legally mandated minimum recovery time. Helldivers are ordered to <i=1>liberate HERTHON SECUNDUS and HEZE BAY</i> to prepare for the planetary campaigns on <i=1>ALAMAK VII</i> and <i=1>ALAIRT III</i>. "
-  },
-  {
-   "id": 4007,
-   "published": 87778840,
-   "type": 0,
-   "tagIds": [],
-   "message": "<i=3>STRATEGIC ADVISORY</i>\n\nAll Helldivers should factor the following advisory into their strategic decision-making:\n\nEnemy forces stage their attacks on our planets from an originating planet. Liberating the originating planet will end the enemy attack immediately.\n\nIn the current operational context, liberating <i=1>HERTHON SECUNDUS</i> would end the current Illuminate attack on <i=1>ZEA RUGOSIA</i>."
-  },
   {
    "id": 4008,
    "published": 88113799,
@@ -230,16 +250,37 @@
    "type": 0,
    "tagIds": [],
    "message": "<i=3>NEW MAJOR ORDER</i>\n\nThree worlds are under attack from <i=1>Automaton</i> fleets demonstrating <i=1>new combat capabilities</i>. Saving all three planets from this callous assault will be impossible.\n\nHelldivers: secure <i=1>BEKVAM III</i>, <i=1>MARFARK</i>, or <i=1>VERNEN WELLS</i>. Through your actions, <i=1>you must choose which planet to attempt to save</i>. The tragic, unlawful loss of the remaining two must be accepted. Choose judiciously."
+  },
+  {
+   "id": 4014,
+   "published": 88956297,
+   "type": 0,
+   "tagIds": [],
+   "message": "<i=3>MAJOR ORDER WON</i>\n\nThrough resolute discipline, the Helldivers secured <i=1>MARFARK</i>, repelling the <i=1>Automaton</i> assault. However, this bittersweet victory has come at a heavy cost—both <i=1>BEKVAM III</i> and <i=1>VERNEN WELLS</i> have tragically fallen under socialist occupation. \n\nAutomaton forces on these stolen worlds are already pushing toward central Federation sectors; Ministry of Defense analysts are working to determine the Automatons’ ultimate intended target."
+  },
+  {
+   "id": 4015,
+   "published": 88959114,
+   "type": 0,
+   "tagIds": [],
+   "message": "<i=1>NEW MAJOR ORDER</i>\n\nAutomaton fleets are advancing toward Emeria, seeking to dismantle its Maximum Security City, New Aspiration.\n\nHelldivers are ordered to either <i=1>hold DUMA TYR or TARSH</i> to impede the Automatons’ path to Emeria and secure the <i=1>Eagle Napalm Airstrike Stratagem</i> for 48 hours, or <i=1>liberate VERNEN WELLS</i> to save surviving citizens from being processed into Cyborg appendages, granting the <i=1>Hot Dog Stratagem</i> for 48 hours."
+  },
+  {
+   "id": 4016,
+   "published": 88984186,
+   "type": 0,
+   "tagIds": [],
+   "message": "<i=3>STRATEGIC ADVISORY</i>\n\nAll Helldivers should factor the following advisory into their strategic decision-making:\n\nEnemy forces stage their attacks on our planets from an originating planet. Liberating the originating planet will end the enemy attack immediately.\n\nIn the current operational context, liberating <i=1>VERNEN WELLS</i> would end the current Automaton attacks upon both <i=1>AESIR PASS</i> and <i=1>TARSH</i>."
   }
  ],
  "order_overview_source_status": "not_yet_located",
  "source_status": {
   "source": "arrowhead_official",
   "language": "zh-Hans",
-  "source_version": "2026-12-10T04:34:48Z",
+  "source_version": "2026-12-10T20:12:17Z",
   "war_id": 801,
-  "war_time_seconds": 88936420,
-  "last_success_at": "2026-12-10T04:34:48Z",
+  "war_time_seconds": 88992660,
+  "last_success_at": "2026-12-10T20:12:17Z",
   "stale": false
  }
 }
