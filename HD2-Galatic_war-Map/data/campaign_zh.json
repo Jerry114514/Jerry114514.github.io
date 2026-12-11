@@ -4,7 +4,7 @@
     "source": "https://api.live.prod.thehelldiversgame.com/api/Episode/801/",
     "terminology": "HD2_Wiki/data/wiki/zh/terms.json",
     "note": "新增战役时按 <episode id32> / <phase id32> 追加条目即可；术语沿用站内既有译法（Cyborg→生化人、Automaton→机器人、Helldivers→绝地潜兵、Super Earth→超级地球、Ministry of Truth→真理部、Stratagem→战略配备、季度选举）。；**2026-09-23 新增兜底**：上游新战役刚上线时 `episodes[].id32` 可能暂时缺失（§18.5 实测过线上 `id` 为空），此时按 id32 索引必然落空 → 中文化层可改用键 `title:<英文标题大写>`（如 `title:ARMORED EAGLE`）兜底，`fetch_site_data.py` 的 `_zh_by_id_or_title()` 会先查 id32、再查标题；`data.json` 同时写 `id_missing` 便于发现上游异常。术语沿用 `terms.json`（本次用到：TD-110 Maelstrom → TD-110 “风暴漩涡”坦克、MARFARK → 玛尔法克、PHACT BAY → 丈人一湾、FRV → 快速侦察载具、Cyborg → 生化人）。；**机翻标记**：`episodes.<键>.mt: true` = 整场由机器新建；`phases.<键>.mt: true` = 该阶段名/简报为机器翻译，**人工校对后请删除该标记**。本流水线（私密仓 `Translate Campaign`）**官中可覆盖 `mt:true` 机器字段，绝不覆盖人工字段；机翻仍只补空字段**。；文本主源为 Arrowhead 官方 zh-Hans Episode API；仅官中缺失字段才调用 DeepSeek。",
-    "updated_at": "2026-12-08",
+    "updated_at": "2026-12-11",
     "source_language": "zh-Hans",
     "official_zh": true
   },
@@ -347,6 +347,10 @@
         "3705693027": {
           "title": "钢铁围攻",
           "briefing": "三个核心星球上的特大城市正遭到机器人舰队的攻击，而且对方展示出了新型战斗能力。SEAF预备队已不堪重负。轨道后勤部门指出：想要在这场毫无理由，而且无法预见的袭击中拯救所有三个星球是不可能的。\n\n绝地潜兵：立即出动，保卫贝克温III、玛尔法克或佛农井。用行动做出抉择，你必须选择尝试拯救哪一个星球。必须接受剩余两颗星球沦陷的苦果。请明智地做出选择。\n\n我方能否守住核心领土，以及阻止机器人实现其尚未可知的目标，全都取决于能否在这场不讲武德的袭击中至少保住一个据点。"
+        },
+        "3393180897": {
+          "title": "抵御掠夺",
+          "briefing": "解密情报揭露了敌人的真实目标：机器人舰队正在向埃梅里亚推进，企图攻破最高安全级别城市志向新城，打开通往中心宙域的门户。\n\n与此同时，来自沦陷星球贝克温III、和佛农井的严峻报告证实了一个可怕的真相：生化猎犬正在积极搜捕幸存者，采集人类生物质，投入生物处理器中。\n\n绝地潜兵奉命守住杜马提尔或塔尔什，阻断前往埃梅里亚的路径，取得在48小时内使用“飞鹰”凝固汽油弹空袭战略配备的权利；也可以选择解放佛农井，拯救幸存公民，让他们不要被加工成生化人肢体，转变为自由的敌人，从而获得在48小时内使用热狗战略配备的权利。"
         }
       }
     }
