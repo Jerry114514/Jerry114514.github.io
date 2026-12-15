@@ -11,6 +11,19 @@
  },
  "items": [
   {
+   "id": 4017,
+   "published_at": "2026-12-14T15:37:56Z",
+   "source": "dispatch",
+   "original": "THE 77TH VOLUNTEERS\n\nFreshly cleared of their neural implants, soldiers of the 77th Mobile Infantry Corps have requested to join the Helldivers on DUMA TYR. High Command has approved the request. The Ministry of Truth confirms the 77th's enthusiasm is entirely their own.\n\nHeavy SEAF Presence is now active on DUMA TYR.",
+   "translated": "第77志愿军\n\n第77机动步兵团的士兵刚刚摘除神经植入体，便请求加入杜马提尔星上的绝地潜兵。最高指挥部已批准这一请求。真理部确认，第77团的热情完全出于自愿。\n\n杜马提尔星现已部署重兵SEAF部队。",
+   "text_source": "machine_translation",
+   "engine": "deepseek-chat",
+   "mt": true,
+   "published_war_seconds": 89321736,
+   "official_message": "<i=3>THE 77TH VOLUNTEERS</i>\n\nFreshly cleared of their neural implants, soldiers of the <i=1>77th Mobile Infantry Corps</i> have requested to join the Helldivers on <i=1>DUMA TYR</i>. High Command has approved the request. The Ministry of Truth confirms the 77th's enthusiasm is entirely their own.\n\n<i=1>Heavy SEAF Presence</i> is now active on <i=1>DUMA TYR</i>.",
+   "translated_at": "2026-12-15T07:57:53Z"
+  },
+  {
    "id": 4016,
    "published_at": "2026-12-10T17:51:03Z",
    "source": "dispatch",
@@ -126,19 +139,6 @@
    "published_war_seconds": 88113799,
    "official_message": "<i=3>未完成重要指令</i>\n\n尽管绝地潜兵英勇奋战，光能者还是击溃了SEAF人员的心智健康，而且占领了关键星球。SEAF的损失，会影响对<i=1>天大将军一VII</i>和<i=1>艾列尔特III</i>发起最后攻势的总计可用兵力。",
    "translated_at": "2026-12-01T05:10:23Z"
-  },
-  {
-   "id": 4007,
-   "published_at": "2026-11-26T18:58:29Z",
-   "source": "dispatch",
-   "original": "STRATEGIC ADVISORY\n\nAll Helldivers should factor the following advisory into their strategic decision-making:\n\nEnemy forces stage their attacks on our planets from an originating planet. Liberating the originating planet will end the enemy attack immediately.\n\nIn the current operational context, liberating HERTHON SECUNDUS would end the current Illuminate attack on ZEA RUGOSIA.",
-   "translated": "战略预警\n\n全体绝地潜兵在做战略决策时都应该考虑以下建议：\n\n敌人从起源星球向我们的领地发起进攻。解放起源星球将立即终止敌人的攻势。\n\n在当前情况下，解放赫尔松次星就能终止当前Illuminate向泽亚鲁戈西亚发起的进攻。",
-   "text_source": "official_zh",
-   "engine": "arrowhead-official",
-   "mt": false,
-   "published_war_seconds": 87778840,
-   "official_message": "<i=3>战略预警</i>\n\n全体绝地潜兵在做战略决策时都应该考虑以下建议：\n\n敌人从起源星球向我们的领地发起进攻。解放起源星球将立即终止敌人的攻势。\n\n在当前情况下，解放<i=1>赫尔松次星</i>就能终止当前Illuminate向<i=1>泽亚鲁戈西亚</i>发起的进攻。",
-   "translated_at": "2026-11-26T20:25:30Z"
   }
  ],
  "strategic": {
@@ -148,7 +148,7 @@
   "dispatch_id": 3971,
   "planet_en": null,
   "published": null,
-  "computed_at": "2026-12-14T10:41:59Z",
+  "computed_at": "2026-12-15T07:57:53Z",
   "planet_index": null
  },
  "text_source": "arrowhead_official",
@@ -170,17 +170,17 @@
  "source_status": {
   "source": "arrowhead_official",
   "language": "zh-Hans",
-  "source_version": "2026-12-14T10:41:57Z",
+  "source_version": "2026-12-15T07:57:50Z",
   "war_id": 801,
-  "war_time_seconds": 89303980,
-  "last_success_at": "2026-12-14T10:41:57Z",
+  "war_time_seconds": 89380530,
+  "last_success_at": "2026-12-15T07:57:50Z",
   "stale": false
  },
  "tasks": {
   "id32": 1718331013,
   "source": "arrowhead_official",
-  "source_version": "2026-12-14T10:41:57Z",
-  "retrieved_at": "2026-12-14T10:41:57Z",
+  "source_version": "2026-12-15T07:57:50Z",
+  "retrieved_at": "2026-12-15T07:57:50Z",
   "progress_semantics": "progress[i] 为该任务当前计数（2026-10-24 官方接口实测核对）",
   "items": [
    {
@@ -191,7 +191,7 @@
     "faction_id": null,
     "faction_name": null,
     "goal": 1,
-    "progress": 0,
+    "progress": 1,
     "requirement": null
    },
    {
