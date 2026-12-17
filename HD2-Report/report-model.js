@@ -44,9 +44,11 @@
       for (const item of items || []) {
         const id = String(item.id ?? "");
         if (!id || rows.has(id)) continue;
-        /* official_message 保留 Arrowhead 的 <i=N>/<ci=N> 强调标记；translated 是剥掉标签的纯文本。
-           渲染用带标签的原文（高亮），判定/复制仍用纯文本。 */
-        const source = item.official_message || item.translated || (fallback ? item.message : "");
+        /* 官中取带标记的 official_message；备用机翻取 translated_rich。旧数据没有
+           translated_rich 时仍使用已有中文 translated，绝不为了高亮倒回英文原文。 */
+        const candidates = [item.translated_rich, item.official_message, item.translated, item.message_zh];
+        const source = candidates.find(chinese) || (fallback ? item.message : "") ||
+          item.official_message || item.translated || "";
         const text = localized(source);
         if (!text) continue;
         const official = fallback || item.official_zh === true || item.text_source === "official_zh";

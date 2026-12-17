@@ -322,4 +322,29 @@ test("官方简中原文的 <i=N> 强调标记进入战报富文本字段", () =
   assert.doesNotMatch(rows[0].rich.bodyHtml, /[<>]i=/);
   assert.equal(rows[0].text, "公告标题\n\n守住十字架一。");
 });
+test("备用机翻优先使用带受控标记的中文，而不是带标记的英文原文", () => {
+  const rows = M.news({ news: [{
+    id: 8,
+    official_message: "<i=3>FRONTLINE UPDATE</i>\n\n<i=1>Borea</i> is free.",
+    translated: "前线战报\n\n博瑞亚已解放。",
+    translated_rich: "<i=3>前线战报</i>\n\n<i=1>博瑞亚</i>已解放。",
+    text_source: "machine_translation", mt: true
+  }] }, {});
+  assert.equal(rows.length, 1);
+  assert.equal(rows[0].text, "前线战报\n\n博瑞亚已解放。");
+  assert.match(rows[0].rich.titleHtml, /class="rt-hl-b">前线战报/);
+  assert.match(rows[0].rich.bodyHtml, /class="rt-hl-y">博瑞亚/);
+  assert.equal(rows[0].source, "站点汉化 · 机翻");
+});
+test("旧记录缺少 translated_rich 时仍显示中文，不为高亮倒回英文", () => {
+  const rows = M.news({ news: [{
+    id: 9,
+    official_message: "<i=1>English raw</i>",
+    translated: "已有中文译文",
+    text_source: "machine_translation", mt: true
+  }] }, {});
+  assert.equal(rows.length, 1);
+  assert.equal(rows[0].text, "已有中文译文");
+  assert.doesNotMatch(rows[0].rich.bodyHtml, /English/);
+});
 console.log(`站点战报：${checks} 项通过`);

@@ -14,8 +14,8 @@
    - **先转义、后受控替换**：原文里除上述标记外的任何标签（含 script）都不会被还原成 HTML；
    - 只保留 <b>/<strong> 的加粗语义，其余排版标签（p/br/u/div/span/font）剥壳保字；
    - 换行统一转 <br>；
-   - 翻译链路（HD2Web-Trans）输出的 *_zh 字段是**无格式纯文本**，因此需要强调时必须取
-     official_message / raw_message 这类带标签的原文，而不是 translated；
+   - 官方中文取带标签的 official_message；缺官中的备用机翻取 translated_rich。
+     translated 继续保留为无格式纯文本，供旧消费方与复制/导出兼容；
    - 渲染入口只有这一处：主站首页、重要指令播报、站点战报都调用 HD2Rich.toHtml，
      复制/导出文本走 HD2Rich.toPlain（或节点 textContent，天然无标签）。
    ============================================================= */
@@ -83,5 +83,16 @@
       .replace(/&amp;/g, "&");
   }
 
-  root.HD2Rich = { escapeHtml: escapeHtml, toHtml: toHtml, toPlain: toPlain };
+  /* 从一组候选字段中选第一条真正含中文的内容。
+     英文原文也可能带强调标签，不能只按“字段存在”决定优先级；否则缺官中条目
+     会为了保留高亮而重新显示英文。没有中文时返回空串，由调用方决定是否回退原文。 */
+  function pickLocalized(values) {
+    for (var i = 0; i < (values || []).length; i++) {
+      var value = values[i];
+      if (value && /[\u3400-\u9fff]/.test(toPlain(value))) return String(value);
+    }
+    return "";
+  }
+
+  root.HD2Rich = { escapeHtml: escapeHtml, toHtml: toHtml, toPlain: toPlain, pickLocalized: pickLocalized };
 })(typeof window !== "undefined" ? window : globalThis);

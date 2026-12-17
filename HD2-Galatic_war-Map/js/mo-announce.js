@@ -168,8 +168,10 @@
     var zh = "";
     if (hit && hit.id != null) {
       var newsItem = (data.news || []).filter(function (n) { return n && n.id === hit.id; })[0];
-      /* official_message 保留 Arrowhead 的 <i=N> 强调标记；translated 是无格式纯文本。 */
-      if (newsItem) zh = newsItem.official_message || newsItem.translated || newsItem.message_zh || "";
+      /* 官中取带标记的 official_message；缺官中时优先取翻译仓保留标记的 translated_rich。 */
+      if (newsItem) zh = (global.HD2Rich && global.HD2Rich.pickLocalized([
+        newsItem.translated_rich, newsItem.official_message, newsItem.translated, newsItem.message_zh
+      ])) || newsItem.official_message || newsItem.translated || newsItem.message_zh || "";
     }
     /* 正文回退（2026-10-31 二修）：
        ① 「NEW MAJOR ORDER」dispatch 的中文稿（详细内容，与游戏内通知同文）——

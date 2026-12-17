@@ -60,7 +60,7 @@ for (const kind of ["directive", "opportunity", "minor"]) {
 
 // 富文本强调统一走 js/rich-text.js：主站、播报层、战报同一套规则。
 const richText = fs.readFileSync(path.join(site, "js/rich-text.js"), "utf8");
-for (const marker of ["<(i|ci)", "rt-hl-y", "rt-hl-b", "toHtml", "toPlain"]) {
+for (const marker of ["<(i|ci)", "rt-hl-y", "rt-hl-b", "toHtml", "toPlain", "pickLocalized"]) {
   assert.ok(richText.includes(marker), `富文本模块缺少标记：${marker}`);
 }
 const tokens = fs.readFileSync(path.join(site, "css/tokens.css"), "utf8");
@@ -68,8 +68,10 @@ assert.match(tokens, /\.rt-hl-y[^{]*\{[^}]*var\(--mo-yellow\)/, "黄色强调需
 assert.match(tokens, /\.rt-hl-b[^{]*\{[^}]*var\(--mo-place\)/, "蓝色强调需复用 --mo-place");
 const announce = fs.readFileSync(path.join(site, "js/mo-announce.js"), "utf8");
 assert.ok(announce.includes("global.HD2Rich"), "播报层应优先调用 HD2Rich");
+assert.ok(announce.includes("newsItem.translated_rich"), "播报层应优先采用机翻富文本");
 const reportModel = fs.readFileSync(path.join(root, "HD2-Report/report-model.js"), "utf8");
-assert.ok(reportModel.includes("item.official_message || item.translated"), "战报应优先取带标签原文");
+assert.ok(reportModel.includes("item.translated_rich"), "战报应优先取机翻富文本");
+assert.ok(reportModel.includes("candidates.find(chinese)"), "战报只从真正含中文的候选中取正文");
 assert.ok(reportModel.includes("splitRich"), "战报需把富文本拆成标题/正文");
 const reportHtml = fs.readFileSync(path.join(root, "HD2-Report/index.html"), "utf8");
 assert.ok(reportHtml.includes("js/rich-text.js?v="), "战报页需引入富文本模块");

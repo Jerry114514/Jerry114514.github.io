@@ -11,6 +11,7 @@ vm.createContext(sandbox);
 vm.runInContext(source, sandbox);
 const R = sandbox.window.HD2Rich;
 assert.ok(R && typeof R.toHtml === "function" && typeof R.toPlain === "function", "HD2Rich 需暴露 toHtml/toPlain");
+assert.equal(typeof R.pickLocalized, "function", "HD2Rich 需暴露 pickLocalized");
 
 let checks = 0;
 function check(name, actual, expected) {
@@ -38,5 +39,13 @@ check("toPlain 去标签并反转义", R.toPlain(R.toHtml("<i=1>十字架一</i>
 /* 空值 */
 check("null → 空串", R.toHtml(null), "");
 check("undefined → 空串", R.toPlain(undefined), "");
+
+/* 备用机翻：翻译仓保留标签后的中文必须压过带标签的英文原文；旧数据仍取纯中文。 */
+check("优先 translated_rich，不因高亮回退英文",
+  R.pickLocalized(["<i=1>博瑞亚</i>已被解放", "<i=1>English original</i>", "纯中文旧译文"]),
+  "<i=1>博瑞亚</i>已被解放");
+check("缺 translated_rich 时取已有中文",
+  R.pickLocalized(["<i=1>English original</i>", "博瑞亚已被解放"]), "博瑞亚已被解放");
+check("全英文不冒充中文", R.pickLocalized(["<i=1>English original</i>", "ENGLISH"]), "");
 
 console.log(`rich-text-check: ${checks} assertions passed`);

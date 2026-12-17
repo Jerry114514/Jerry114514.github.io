@@ -891,7 +891,10 @@ let PC_REGIONS = {}, PC_REGIONS_ZH = {};
     if (!dispatch) return null;
     const newsItem = newsMap[String(dispatch.id)] || {};
     const officialItem = officialMap[String(dispatch.id)] || {};
-    const source = newsItem.official_message || newsItem.translated || newsItem.message_zh ||
+    const source = (window.HD2Rich && window.HD2Rich.pickLocalized([
+      newsItem.translated_rich, newsItem.official_message, newsItem.translated, newsItem.message_zh,
+      officialItem.raw_message, officialItem.translated
+    ])) || newsItem.official_message || newsItem.translated || newsItem.message_zh ||
       officialItem.raw_message || officialItem.translated || dispatch.message || "";
     const parts = splitNewsTitle(source);
     return {
@@ -3432,7 +3435,10 @@ let PC_REGIONS = {}, PC_REGIONS_ZH = {};
     if (transList.length > 0) {
       body.innerHTML = transList.map(d => {
         const iso = d.published_at || d.published;
-        const parts = splitNewsTitle(d.official_message || d.translated || d.message || "");
+        const source = (window.HD2Rich && window.HD2Rich.pickLocalized([
+          d.translated_rich, d.official_message, d.translated, d.message_zh
+        ])) || d.official_message || d.translated || d.message || "";
+        const parts = splitNewsTitle(source);
         return newsCardHtml(parts.title, parts.body, iso);
       }).join("");
       return;
