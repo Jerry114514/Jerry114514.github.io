@@ -14,6 +14,10 @@ on:
         description: "强制生成并提交本次 API 侦测报告（即使没有变化）"
         type: boolean
         default: false
+      force_translate_sync:
+        description: "立即触发一次备用新闻翻译（不等整刻钟；用于故障恢复/验收）"
+        type: boolean
+        default: false
   repository_dispatch:
     types: [fetch-now]  # 支持外部调用触发（如翻译推送后）
 
@@ -47,8 +51,9 @@ jobs:
         continue-on-error: true
         env:
           TRANS_TOKEN: ${{ secrets.HD2_TRANS_TOKEN }}
+          FORCE_TRANSLATE_SYNC: ${{ inputs.force_translate_sync || false }}
         run: |
-          if (( 10#$(date -u +%M) % 15 != 0 )); then
+          if [ "$FORCE_TRANSLATE_SYNC" != "true" ] && (( 10#$(date -u +%M) % 15 != 0 )); then
             exit 0
           fi
           if [ -z "${TRANS_TOKEN:-}" ]; then
