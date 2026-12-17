@@ -21,6 +21,11 @@ assert.ok(html.includes('function etaOfNet'), 'ETA 计算必须保留');
 assert.ok(html.includes('rateModel(p)'), '实测优先的 rateModel 必须保留');
 assert.ok(html.includes('HD2Recent.load'), '实测帧加载必须保留');
 assert.ok(html.includes('hd2_variables.json'), '词条必须接入行动变量表（中文描述权威源）');
+assert.ok(html.includes('if (cn && seen[cn]) return;'), '星球详情词条必须按中文名去重');
+assert.ok(
+  html.includes('desc: (v && v.desc) || (meta.description_cn || ""),'),
+  '星球详情词条必须保留行动变量表的完整中文描述'
+);
 
 // ---- 3) 依赖模块与 SEO 基建 ----
 for (const src of ['./js/tactical.js', './js/forecast.js', './js/regions.js', './js/rate-source.js', './css/forecast.css']) {

@@ -38,9 +38,16 @@ function segment(start, end) {
 }
 
 // ---- 词条 → 徽标 ----------------------------------------------------------
+const BOTNET_CN = "机器人网络中队";
+const BOTNET_DESC =
+  "机器人网络中队正在这颗星球上威胁理应属于超级地球的领空。" +
+  "自动扫射机压制绝地潜兵的移动，而围攻巡洋舰负责释放轨道轰炸，" +
+  "其唯一目的就是破坏民主的光荣进军。";
 const vars = {
   1202: { cn: "喷气旅", desc: "低空协同突进。", cat: "机器人特殊单位" },
   1203: { cn: "喷气旅", desc: "低空协同突进。", cat: "机器人特殊单位" },
+  1435: { cn: BOTNET_CN, desc: BOTNET_DESC, cat: "机器人特殊单位" },
+  1436: { cn: BOTNET_CN, desc: BOTNET_DESC, cat: "机器人特殊单位" },
   1243: { cn: "掠食变种", desc: "极强攻击性。", cat: "终结族变种" },
   1188: { cn: "重度“阴霾”笼罩", desc: "厚阴霾遮住了这个世界。", cat: "深域惧像" },
   1193: { cn: "阴影迷雾边界", desc: "位于阴霾星际墙边界。", cat: "深域惧像" },
@@ -60,6 +67,25 @@ check("同图标变种合并成一条（1202/1203 只留喷气旅）", () => {
 check("无专用图标的同名效果合并、不同名保留", () => {
   const plan = FX.effectBadges([9001, 9002, 9003], { vars });
   assert.deepEqual(plan.shown.map(f => f.cn), ["重复效果", "另一个效果"]);
+});
+
+check("机器人网络中队 1435/1436 同名合并并保留完整中文说明", () => {
+  const plan = FX.effectBadges([1435, 1436], { vars });
+  assert.equal(plan.total, 1);
+  assert.deepEqual(plan.shown.map(f => ({ cn: f.cn, desc: f.desc })), [
+    { cn: BOTNET_CN, desc: BOTNET_DESC },
+  ]);
+  const out = FX.effectsHtml([1435, 1436], { vars });
+  assert.equal((out.match(/<button type="button" class="pc-fx-i/g) || []).length, 1);
+  assert.ok(out.includes(`data-fx-cn="${BOTNET_CN}"`));
+  assert.ok(out.includes(`data-fx-desc="${BOTNET_DESC}"`));
+});
+
+check("主页详情面板仍按中文名和中文说明去重", () => {
+  const details = segment("const effGroups = {};", "const chipCls");
+  assert.ok(details.includes("(effGroups[cn] = effGroups[cn] || []).push(id);"));
+  assert.ok(details.includes("const cnDescs = [...new Set(cnDets.map(d => d.desc))];"));
+  assert.ok(details.includes("const detDesc = cnDescs.join"));
 });
 
 check("威胁类图标排在无图标效果之前，数据顺序在档内保持", () => {

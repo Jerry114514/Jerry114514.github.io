@@ -720,7 +720,7 @@
     BIOME_IDX = bioIdx || {}; BIOME_FB = bioFb || {}; EFFECT_CN = eff || {}; EFFECT_DESC = effDesc || {}; HISTORY = hist || null;
     // 行动变量表（tables/hd2_variables.json）：**词条权威源**——按 effect_ids 建索引，
     // 自带 中文名 cn / 中文描述 desc / 所属分组（终结族特殊个体/深域惧像/作战限制/环境条件…）。
-    // 覆盖 82 个行星词条 effect id；此前只查 effect_id_cn（名无述）+ galactic_effects（英文名述），
+    // 覆盖 90 个行星词条 effect id；此前只查 effect_id_cn（名无述）+ galactic_effects（英文名述），
     // 会漏掉「补给不足/缺少飞行员」这类只有该表收录的中文描述（2026-10-26 用户指出后修正）。
     (vars && vars.categories || []).forEach((c) => {
       const g = { cn: c.name || "", en: c.name_en || "" };
@@ -1212,8 +1212,8 @@
       ? `<div class="biome"><img src="./assets/biomes/${esc(file)}" alt="${esc(biomeName())}环境图" loading="lazy" decoding="async"
              onerror="this.parentElement.classList.add('noimg');this.remove()"><div class="cap">${esc(biomeName() || "环境")}</div></div>`
       : `<div class="biome noimg">${esc(biomeName() || "未知环境")}（无环境图）</div>`;
-    // 词条权威链（2026-10-26 修正）：hd2_variables（中文名+中文描述+分组，82 id）
-    //   → effect_id_cn（中文名，191 id）→ galactic_effects（英文名/英文描述）
+    // 词条权威链（2026-10-26 修正）：hd2_variables（中文名+中文描述+分组，90 id）
+    //   → effect_id_cn（中文名，237 id）→ galactic_effects（英文名/英文描述）
     //   → 原始 id。多个 id 映射同一词条时取链上第一个命中并去重（如霸王虫 1307/1308）。
     const seen = {};
     const fx = [];

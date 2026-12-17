@@ -32,7 +32,7 @@ class Effect1219Tests(unittest.TestCase):
         details = json.loads((TABLES / "galactic_effects.json").read_text(encoding="utf-8"))
         variables = json.loads((TABLES / "hd2_variables.json").read_text(encoding="utf-8"))
 
-        self.assertEqual(len(names), 235)
+        self.assertEqual(len(names), 237)
         expected = {
             "12": "额外奖励",
             "71": "情报包裹遭泄露",
@@ -75,6 +75,79 @@ class Effect1219Tests(unittest.TestCase):
             if entry["key"] == "TERMINID CONTROL SYSTEM +"
         )
         self.assertEqual(tcs["cn"], "终结族遏制体系+")
+
+
+class BotNetSquadronTests(unittest.TestCase):
+    DESCRIPTION = (
+        "机器人网络中队正在这颗星球上威胁理应属于超级地球的领空。"
+        "自动扫射机压制绝地潜兵的移动，而围攻巡洋舰负责释放轨道轰炸，"
+        "其唯一目的就是破坏民主的光荣进军。"
+    )
+
+    @classmethod
+    def setUpClass(cls):
+        cls.names = json.loads(
+            (TABLES / "effect_id_cn.json").read_text(encoding="utf-8")
+        )
+        cls.details = json.loads(
+            (TABLES / "galactic_effects.json").read_text(encoding="utf-8")
+        )
+        cls.values = json.loads(
+            (TABLES / "effect_values.json").read_text(encoding="utf-8")
+        )
+        cls.variables = json.loads(
+            (TABLES / "hd2_variables.json").read_text(encoding="utf-8")
+        )
+        cls.baseline = json.loads(
+            (ROOT / "data" / "api_changes_baseline.json").read_text(encoding="utf-8")
+        )
+
+    def test_names_details_and_values_match_supplied_data(self):
+        expected = {
+            "1435": {"t": 40, "vt": [16, 0], "v": [3178831684, 0]},
+            "1436": {"t": 71, "vt": [16, 0], "v": [2780311998, 0]},
+        }
+        self.assertEqual(len(self.names), 237)
+        self.assertEqual(len(self.details), 225)
+        self.assertEqual(len(self.values["effects"]), 316)
+        self.assertEqual(self.values["_meta"]["count"], 316)
+
+        for effect_id, row in expected.items():
+            with self.subTest(effect_id=effect_id):
+                self.assertEqual(self.names[effect_id], "机器人网络中队")
+                self.assertEqual(
+                    self.details[effect_id],
+                    {
+                        "galacticEffectId": int(effect_id),
+                        "name": "BotNet Squadron",
+                        "description_cn": self.DESCRIPTION,
+                    },
+                )
+                self.assertNotIn("description", self.details[effect_id])
+                self.assertEqual(self.values["effects"][effect_id], row)
+
+                source = self.baseline["effects"][effect_id]
+                self.assertEqual(row["t"], source["effectType"])
+                self.assertEqual(row["vt"], source["valueTypes"])
+                self.assertEqual(row["v"], source["values"])
+
+    def test_botnet_aliases_share_one_special_unit_entry(self):
+        matches = []
+        for category in self.variables["categories"]:
+            for entry in category.get("entries", []):
+                if set(entry.get("effect_ids", [])) & {1435, 1436}:
+                    matches.append((category, entry))
+
+        self.assertEqual(len(matches), 1)
+        category, entry = matches[0]
+        self.assertEqual(category["name"], "机器人特殊单位")
+        self.assertEqual(category["name_en"], "SPECIAL UNIT")
+        self.assertEqual(category["key"], "special_unit")
+        self.assertEqual(entry["key"], "BotNet Squadron")
+        self.assertEqual(entry["name"], "BotNet Squadron")
+        self.assertEqual(entry["cn"], "机器人网络中队")
+        self.assertEqual(entry["desc"], self.DESCRIPTION)
+        self.assertEqual(entry["effect_ids"], [1435, 1436])
 
 
 if __name__ == "__main__":
