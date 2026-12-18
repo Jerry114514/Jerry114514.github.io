@@ -2960,7 +2960,7 @@ function bindUI(data, planets) {
   async function biomeImage(biome) {
     if (!biome) return null;
     if (BIOME_IDX === null) {
-      try { BIOME_IDX = await (await fetch("./assets/biomes/index.json", { cache: "force-cache" })).json(); }
+      try { BIOME_IDX = await (await fetch("./assets/biomes/index.json?v=20261219", { cache: "default" })).json(); }
       catch (_) { BIOME_IDX = {}; }
     }
     const v = BIOME_IDX[biome];
@@ -2972,7 +2972,7 @@ function bindUI(data, planets) {
   async function biomeNameOf(p) {
     if (p.biome) return p.biome;
     if (BIOME_FB === null) {
-      try { BIOME_FB = await (await fetch("./tables/planet_biomes.json", { cache: "force-cache" })).json(); }
+      try { BIOME_FB = await (await fetch("./tables/planet_biomes.json?v=20261219", { cache: "default" })).json(); }
       catch (_) { BIOME_FB = {}; }
     }
     return (BIOME_FB || {})[String(p.name || "").trim().toUpperCase()] || "";

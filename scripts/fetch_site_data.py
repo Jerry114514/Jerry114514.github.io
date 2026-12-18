@@ -947,21 +947,22 @@ EPISODE_BANNERS = {
     13912390: "bastion3",
 }
 
-# 2026-11-14：新战役「宁静守护者 / SERENE GUARDIAN」的阶段插画 id 还没进 companion
-# 前端的媒体表（当场核对 chunk C2FakDT_.js 的 79 条 Zs(name,id)：1156489171、
-# 1393879354、3693798796 都不在），companion 自己也只能退回程序化生成图，
-# /news/ 下没有对应文件名可抓。这类图只能随仓库本地化：
-#   把图放进 assets/campaign/，在这里登记 media id32 -> 文件名（不带 banner_ 前缀）。
-# 以后 companion 补了表，再把 id 挪回 EPISODE_BANNERS 即可（本地文件会被优先复用）。
-LOCAL_CAMPAIGN_BANNERS = {
-    1156489171: "sereneg_containment",   # 阶段 02 CONTAINMENT 头图
-}
-
 CAMPAIGN_BANNER_BASE = "https://helldiverscompanion.com/news"
 CAMPAIGN_ASSET_SUBDIR = "assets/campaign"
 CAMPAIGN_ASSET_DIR = os.path.abspath(os.path.join(
     SITE_ROOT, "HD2-Galatic_war-Map",
     "assets", "campaign"))
+
+# 未收录的战役图按媒体 id32 随站发布。旧快照可能只有 ID，首页也读这份表。
+# 「坚决之盾」三章原图来自 https://truthenforcers.com/campaigns/resolute-shield
+# 对照 https://helldivers.wiki.gg/wiki/Campaigns#Resolute_Shield 核验顺序。
+try:
+    with open(os.path.join(CAMPAIGN_ASSET_DIR, "local.json"), encoding="utf-8") as f:
+        LOCAL_CAMPAIGN_BANNERS = {int(k): v for k, v in json.load(f).items()
+                                  if k.isdigit() and re.fullmatch(r"[A-Za-z0-9_-]+", v)}
+except (OSError, ValueError, TypeError, AttributeError) as e:
+    print(f"  [WARN] 读取本地战役插画表失败: {e}")
+    LOCAL_CAMPAIGN_BANNERS = {}
 
 # ---------------- companion 前端媒体表（自动发现；脚本地址随每次发布变化） ----------------
 # companion 的 SvelteKit 构建每次发布都会改 chunk 名，所以不能只靠硬编码的

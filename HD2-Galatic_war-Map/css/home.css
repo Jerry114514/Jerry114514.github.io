@@ -12,8 +12,7 @@
     * { box-sizing: border-box; }
     html, body { margin: 0; padding: 0; }
     body {
-      font-family: "SourceHanSans", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
-                   "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      font-family: var(--font-body);
       background: radial-gradient(ellipse at top, var(--bg-deep-2) 0%, var(--bg-deep) 60%),
                   var(--bg-deep);
       color: var(--text);
@@ -1589,6 +1588,13 @@
       max-width:380px;overflow:hidden;
       display:flex;flex-direction:column;
     }
+    /* 单列不用测量同排高度，屏外战线卡片接近视口后再排版。 */
+    @media (max-width: 613px) {
+      #attackable-content .planet-grid > .planet-card {
+        content-visibility: auto;
+        contain-intrinsic-block-size: auto 440px;
+      }
+    }
     .planet-card.f-auto{--fc:var(--c-faction-auto);--fcd:var(--c-faction-auto-d)}
     .planet-card.f-term{--fc:var(--c-faction-term);--fcd:var(--c-faction-term-d)}
     .planet-card.f-illu{--fc:var(--c-faction-illu);--fcd:var(--c-faction-illu-d)}
@@ -1625,6 +1631,12 @@
       border-bottom:1px solid var(--border);background:#0D1118;
     }
     .planet-card .pc-landmark img{width:100%;height:100%;object-fit:cover;display:block}
+    .planet-card .pc-landmark .pc-planet-icon {
+      object-fit: contain;
+      box-sizing: border-box;
+      padding: 12px;
+      background: radial-gradient(ellipse at center, #24303f, #0d1118 75%);
+    }
     /* 无环境图时的回退（ACCESS DENIED 等）：暗底 + 极淡斜纹，不喧宾夺主 */
     .planet-card .pc-landmark.pc-nobiome{
       background:
@@ -2063,6 +2075,13 @@
       display: block;
     }
 
+    .camp-media-img.is-emblem {
+      object-fit: contain;
+      box-sizing: border-box;
+      padding: 6% 22% 17%;
+      opacity: .65;
+    }
+
     /* ---- 阶段报告墙 ---- */
     .camp-chapters {
       padding: 17px clamp(14px, 2.4vw, 26px) 24px;
@@ -2158,7 +2177,7 @@
       position: absolute;
       inset: 0;
       z-index: 1;
-      background: linear-gradient(180deg, rgba(4,6,8,.02) 22%, rgba(4,6,8,.23) 50%, rgba(4,6,8,.9) 100%);
+      background: linear-gradient(180deg, rgba(4,6,8,.02) 22%, rgba(4,6,8,.61) 58%, rgba(4,6,8,.9) 100%);
       pointer-events: none;
     }
     .camp-chapter-overlay {
@@ -2186,7 +2205,7 @@
       font-family: var(--font-body);
       font-size: .58rem;
       letter-spacing: .12em;
-      color: rgba(255,255,255,.62);
+      color: rgba(255,255,255,.84);
     }
     .camp-chapter.is-failure .camp-chapter-overlay h4 { color: #ef6a92; }
     .camp-chapter.is-success .camp-chapter-overlay h4 { color: var(--c-res-mid); }

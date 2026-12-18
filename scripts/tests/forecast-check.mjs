@@ -78,6 +78,32 @@ try {
       }
     });
   }
+  const generatedAt = stamp(0);
+  const version = "?v=" + Date.parse(generatedAt);
+  const single = ["planet_7", "planet_regions", "assignments"].map(n => n + ".json");
+  const hashed = "home-frames." + "b".repeat(64) + ".json";
+  const files = Object.fromEntries(single.map(name => [name, { data: [frame] }]));
+  for (const [label, homeBundle, pack, fallback] of [
+    ["Pages", "home-frames.json", { schema: 1, generatedAt, files }, []],
+    ["built", hashed, { schema: 1, generatedAt, files }, []],
+    ["cross-generation", "home-frames.json", { schema: 1, generatedAt: stamp(1), files }, single],
+    ["partial", "home-frames.json", { schema: 1, generatedAt, files: { "planet_7.json": files["planet_7.json"] } }, single.slice(1)],
+    ["unavailable", "home-frames.json", null, single],
+  ]) {
+    const requests = [];
+    globalThis.fetch = async url => {
+      requests.push(url);
+      const value = url.endsWith("/index.json") ? { generatedAt, planets: [7], homeBundle }
+        : url.includes("home-frames.") ? pack : { data: [] };
+      return { ok: !!value, json: async () => value };
+    };
+    await R.load({ base: "/recent", cacheByGeneration: true });
+    check("home bundle " + label, () => {
+      assert.deepEqual(requests, ["/recent/index.json", "/recent/" + homeBundle + (homeBundle === hashed ? "" : version),
+        ...fallback.map(name => "/recent/" + name + version)]);
+      assert.deepEqual(R.assignmentFrames(), fallback.includes("assignments.json") ? [] : [frame]);
+    });
+  }
   const row = (hours, health) => ({ timestampUtc: stamp(hours), health, maxHealth: 1000, owner: 2,
     planetRegions: [{ planetIndex: 7, regionIndex: 1, health, maxHealth: 1000, owner: 2 }] });
   for (const [label, history, expected] of [
