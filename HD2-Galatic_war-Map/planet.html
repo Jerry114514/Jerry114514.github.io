@@ -483,7 +483,7 @@
   <script src="./js/planet-card-effects.js?v=20261026a"></script>
   <script src="./js/tactical.js"></script>
   <script src="./js/boot-splash.js?v=20261027b"></script>
-  <script src="./js/rate-source.js"></script>
+  <script src="./js/rate-source.js?v=20261219a"></script>
   <script>
   "use strict";
   /* ============================================================================
@@ -699,7 +699,7 @@
 
     // 实测帧（社区 CDN 15 分钟一帧，由采集脚本落到 ./data/recent/）：拿不到不影响页面，
     // 只是速率退回推演。失败要静默 —— 这是一份"锦上添花"的数据。
-    try { if (window.HD2Recent) await HD2Recent.load({ base: "./data/recent" }); } catch (_) { }
+    try { if (window.HD2Recent) await HD2Recent.load({ base: "./data/recent", cacheByGeneration: true }); } catch (_) { }
 
     P = (DATA.planets || []).find((x) => x.index === index);
     if (!P) { fail("星球序号 " + index + " 不在当前战况数据里。"); return; }
@@ -708,9 +708,9 @@
     const [sm, way, reg, regZh, bioIdx, bioFb, eff, effDesc, vars, strat, evalues, hist, phist] = await Promise.all([
       soft("./tables/starmap.json"), soft("./tables/waypoints.json"),
       soft("./tables/planet_regions.json?v=20261007b"), soft("./tables/planet_regions_zh.json?v=20261007b"),
-      soft("./assets/biomes/index.json"), soft("./tables/planet_biomes.json"),
+      soft("./assets/biomes/index.json?v=20261219"), soft("./tables/planet_biomes.json?v=20261219"),
       soft("./tables/effect_id_cn.json"), soft("./tables/galactic_effects.json"),
-      soft("./tables/hd2_variables.json"), soft("./tables/stratagems_full.json"),
+      soft("./tables/hd2_variables.json"), soft("../HD2_Wiki/data/wiki/zh/stratagems_full.json"),
       soft("./tables/effect_values.json"), soft("./data/history/player_distribution.json"),
       soft("https://jerry114514.github.io/hd2-planet-history/history.json"),
     ]);

@@ -120,6 +120,25 @@ def check_frames(raw: bytes, previous: bytes | None, now: datetime) -> datetime:
     return observed
 
 
+def save_home_bundle(index: dict) -> None:
+    """把已通过采集检查的各文件合并供首页读取，保留各文件的原始帧时间。"""
+    names = [f"planet_{i}.json" for i in index["planets"]]
+    names += ["planet_regions.json", "assignments.json"]
+    files = {}
+    for name in names:
+        try:
+            entry = json.loads((OUT / name).read_bytes())
+        except (OSError, ValueError):
+            continue
+        if isinstance(entry, dict) and isinstance(entry.get("data"), list):
+            files[name] = entry
+    # Pages 原样发布仓库。使用固定文件名避免每轮创建新路径，浏览器按清单时间区分版本。
+    pack = {"schema": 1, "generatedAt": index["generatedAt"], "files": files}
+    filename = "home-frames.json"
+    save(OUT / filename, json.dumps(pack, separators=(",", ":"), allow_nan=False).encode("utf-8"))
+    index["homeBundle"] = filename
+
+
 def main() -> int:
     if not DATA_JSON.exists():
         warn(f"找不到 {DATA_JSON}，跳过实测帧缓存")
@@ -221,6 +240,10 @@ def main() -> int:
         "minPlayers": MIN_PLAYERS,
         "planets": available,
     }
+    try:
+        save_home_bundle(index)
+    except (OSError, ValueError) as e:
+        warn(f"首页合包失败，仍发布逐文件清单（{e}）")
     save(OUT / "index.json", (json.dumps(index, ensure_ascii=False, indent=2) + "\n").encode("utf-8"))
     log(f"已写 index.json（{len(available)} 颗星球带历史）")
     return 0

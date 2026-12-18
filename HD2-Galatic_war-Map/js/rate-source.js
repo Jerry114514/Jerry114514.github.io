@@ -124,8 +124,11 @@ window.HD2Recent = (function () {
     const version = opts?.cacheByGeneration && genMs != null ? "?v=" + genMs : "";
     // 发布产物可附带这一代的整包。旧部署、缺件或批次不符时继续沿用逐文件路径。
     let files = null;
-    if (version && /^home-frames\.[a-f0-9]{64}\.json$/.test(idx.homeBundle || "")) {
-      const pack = await jsonOrNull(base + "/" + idx.homeBundle, "default");
+    // Pages 的固定路径按批次缓存，独立构建产物沿用内容哈希路径。
+    const bundle = idx.homeBundle === "home-frames.json" ? idx.homeBundle + version
+      : /^home-frames\.[a-f0-9]{64}\.json$/.test(idx.homeBundle || "") ? idx.homeBundle : null;
+    if (version && bundle) {
+      const pack = await jsonOrNull(base + "/" + bundle, "default");
       if (pack?.schema === 1 && pack.generatedAt === idx.generatedAt) files = pack.files;
     }
     const frame = file => Array.isArray(files?.[file]?.data)

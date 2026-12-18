@@ -1,5 +1,6 @@
-"""Build the galaxy map's local UI/label font from the bundled Source Han Sans."""
+"""Build the map (default) or war homepage (--home) font from bundled Source Han Sans."""
 
+import argparse
 from pathlib import Path
 
 from fontTools import subset
@@ -20,9 +21,22 @@ TEXT_SOURCES = [
 ]
 
 
+HOME_SOURCES = [
+    "index.html", "css/home.css", "js/planet-card-effects.js", "js/mo-announce.js",
+    "js/forecast.js", "js/regions.js", "js/ownership-changes.js", "js/boot-splash.js",
+    "tables/starmap.json", "tables/planet_regions_zh.json", "tables/hd2_variables.json",
+    "tables/effect_id_cn.json", "data/campaign_zh.json", "data/reward_types.json",
+    "data/translated/official_texts.json", "data.json",
+]
+
+
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--home", action="store_true", help="Build war-home-text.woff only")
+    args = parser.parse_args()
+    output = MAP / "assets/fonts/war-home-text.woff" if args.home else OUTPUT
     characters = set(range(0x20, 0x7F))
-    for path in TEXT_SOURCES:
+    for path in (HOME_SOURCES if args.home else TEXT_SOURCES):
         characters.update(map(ord, (MAP / path).read_text(encoding="utf-8-sig")))
     options = subset.Options()
     options.name_IDs = ["*"]  # Retain the original copyright and license metadata.
@@ -31,8 +45,8 @@ def main():
     selection.populate(unicodes=characters)
     selection.subset(font)
     font.flavor = "woff"
-    OUTPUT.parent.mkdir(parents=True, exist_ok=True)
-    font.save(OUTPUT)
+    output.parent.mkdir(parents=True, exist_ok=True)
+    font.save(output)
 
 
 if __name__ == "__main__":

@@ -37,6 +37,17 @@ function segment(start, end) {
   return html.slice(a, b);
 }
 
+check("生态新旧名称均指向同一张本地图，西斯缺少生态字段时仍有图", () => {
+  const biomes = JSON.parse(fs.readFileSync(site("assets/biomes/index.json"), "utf8"));
+  const fallback = JSON.parse(fs.readFileSync(site("tables/planet_biomes.json"), "utf8"));
+  assert.equal(biomes["Autumn Forest"], biomes["Deciduous Autumn Forest"]);
+  assert.equal(biomes["Void Forest"], biomes["Void Source Forest"]);
+  assert.equal(biomes[fallback.SEASSE], "Rift_active_landscape.png");
+  for (const key of new Set(["Autumn Forest", "Void Forest", ...Object.values(fallback)])) {
+    assert.ok(biomes[key] && fs.existsSync(site("assets/biomes/" + biomes[key])), key);
+  }
+});
+
 // ---- 词条 → 徽标 ----------------------------------------------------------
 const BOTNET_CN = "机器人网络中队";
 const BOTNET_DESC =
@@ -366,9 +377,9 @@ check("开合函数同步 aria-expanded / 文案 / hidden / .open（键盘与读
 
 check("主页先加载图标层脚本，再初始化，且是相对路径（静态站可用）", () => {
   const scriptIdx = html.indexOf('<script src="./js/planet-card-effects.js');
-  const inlineIdx = html.indexOf('  <script>\n  "use strict";');
-  assert.ok(scriptIdx > 0 && inlineIdx > scriptIdx, "图标层脚本必须在主页内联脚本之前");
-  assert.match(html, /window\.HD2PlanetCardEffects\?\.init\(\)/);
+  const appIdx = html.indexOf("<!--home:app-->");
+  assert.ok(scriptIdx > 0 && appIdx > scriptIdx, "图标层脚本必须在主页主程序之前声明");
+  assert.match(html.slice(appIdx), /document\.addEventListener\("DOMContentLoaded", \(\) => \{[^}]*window\.HD2PlanetCardEffects\?\.init\(\)/);
   assert.doesNotMatch(html.slice(scriptIdx, html.indexOf("</script>", scriptIdx) + 9), /localhost|127\.0\.0\.1|http:\/\//);
   // 改过样式与图标脚本 → 两个 ?v= 都必须存在（否则浏览器/静态站会拿旧缓存）
   assert.match(html, /\.\/css\/home\.css\?v=\d/);

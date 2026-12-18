@@ -4,6 +4,7 @@ from pathlib import Path
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -43,6 +44,24 @@ class CampaignImageTests(unittest.TestCase):
             with open(path, "rb") as handle:
                 self.assertEqual(fetch._image_kind(handle.read(16)), "webp")
 
+    def test_resolute_shield_uses_three_distinct_shipped_phase_images(self):
+        media_ids = [497070483, 1353566314, 1053129044]
+        ep = {
+            "id32": 3915187141, "title": "RESOLUTE SHIELD", "status": 0, "race": 3,
+            "bannerImageId32": media_ids[0],
+            "phases": [{"id32": i, "introTitle": str(i), "introMediaId32": key,
+                        "status": 2 if i < 3 else 0} for i, key in enumerate(media_ids, 1)],
+        }
+        with patch.object(fetch, "discover_companion_media_table") as discover, \
+                patch.object(fetch.urllib.request, "urlopen") as download:
+            campaign = fetch.build_active_campaign({}, {}, [ep])
+        discover.assert_not_called()
+        download.assert_not_called()
+        expected = [f"./assets/campaign/banner_resolute_shield_{i}.webp" for i in (1, 2, 3)]
+        self.assertEqual(campaign["banner_image_local"], expected[0])
+        self.assertEqual([p["intro_image_local"] for p in campaign["phases"]], expected)
+        self.assertEqual(campaign["current_phase_index"], 2)
+
     def test_download_campaign_banner_reuses_local_file(self):
         banner = fetch.campaign_banner_of(1156489171)
         rel = fetch.download_campaign_banner(banner)
@@ -78,12 +97,12 @@ class CampaignImageTests(unittest.TestCase):
         old_table, old_loaded = fetch._MEDIA_TABLE, fetch._MEDIA_TABLE_LOADED
         try:
             fetch._MEDIA_TABLE_LOADED = True
-            fetch._MEDIA_TABLE = {497070483: "resolute_shield"}
-            banner = fetch.campaign_banner_of(497070483)
-            self.assertEqual(banner["name"], "resolute_shield")
-            self.assertEqual(banner["path"], "/news/resolute_shield.webp")
+            fetch._MEDIA_TABLE = {3987000001: "dynamic_test_art"}
+            banner = fetch.campaign_banner_of(3987000001)
+            self.assertEqual(banner["name"], "dynamic_test_art")
+            self.assertEqual(banner["path"], "/news/dynamic_test_art.webp")
             self.assertEqual(banner["url"],
-                             "https://helldiverscompanion.com/news/resolute_shield.webp")
+                             "https://helldiverscompanion.com/news/dynamic_test_art.webp")
         finally:
             fetch._MEDIA_TABLE, fetch._MEDIA_TABLE_LOADED = old_table, old_loaded
 
@@ -100,12 +119,12 @@ class CampaignImageTests(unittest.TestCase):
                     "checked_at": 1700000000,
                     "source": "test",
                     "count": 1,
-                    "ids": {"497070483": "resolute_shield"},
+                    "ids": {"3987000001": "dynamic_test_art"},
                 })
                 fetch._load_media_table()
-                self.assertEqual(fetch._MEDIA_TABLE, {497070483: "resolute_shield"})
+                self.assertEqual(fetch._MEDIA_TABLE, {3987000001: "dynamic_test_art"})
                 self.assertEqual(fetch._MEDIA_TABLE_CHECKED, 1700000000)
-                self.assertEqual(fetch.campaign_banner_of(497070483)["name"], "resolute_shield")
+                self.assertEqual(fetch.campaign_banner_of(3987000001)["name"], "dynamic_test_art")
         finally:
             (fetch.MEDIA_TABLE_CACHE, fetch._MEDIA_TABLE,
              fetch._MEDIA_TABLE_LOADED, fetch._MEDIA_TABLE_CHECKED) = old

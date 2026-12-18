@@ -47,6 +47,25 @@ class RecentFramesTests(unittest.TestCase):
                 self.assertEqual((out / "assignments.json").read_bytes(), frames(now - timedelta(minutes=15), "assignments"))
                 self.assertEqual(json.loads((out / "index.json").read_text())["planets"], [7, 8])
                 self.assertFalse((out / "planet_9.json").exists())
+                manifest = json.loads((out / "index.json").read_bytes())
+                bundle = json.loads((out / manifest["homeBundle"]).read_bytes())
+                self.assertEqual(bundle["generatedAt"], manifest["generatedAt"])
+                self.assertEqual(bundle["schema"], 1)
+                self.assertEqual(bundle["files"], {
+                    name: json.loads((out / name).read_bytes()) for name in
+                    ("planet_7.json", "planet_8.json", "planet_regions.json", "assignments.json")
+                })
+
+    def test_home_bundle_skips_unavailable_frames(self):
+        with tempfile.TemporaryDirectory() as folder:
+            out = Path(folder)
+            index = {"generatedAt": "2026-12-18T00:00:00Z", "planets": [7]}
+            (out / "planet_7.json").write_text('{"data":[]}')
+            (out / "assignments.json").write_text("invalid")
+            with patch.object(recent, "OUT", out):
+                recent.save_home_bundle(index)
+            pack = json.loads((out / index["homeBundle"]).read_bytes())
+            self.assertEqual(pack["files"], {"planet_7.json": {"data": []}})
 
 
 if __name__ == "__main__":
