@@ -2,10 +2,10 @@
  "source": "arrowhead_official",
  "language": "zh-Hans",
  "war_id": 801,
- "retrieved_at": "2026-12-18T16:46:05Z",
- "war_time_seconds": 89671380,
+ "retrieved_at": "2026-12-18T17:01:05Z",
+ "war_time_seconds": 89672280,
  "source_urls": {
-  "news": "https://api.live.prod.thehelldiversgame.com/api/NewsFeed/801?fromTimestamp=88461780&maxEntries=100",
+  "news": "https://api.live.prod.thehelldiversgame.com/api/NewsFeed/801?fromTimestamp=88462680&maxEntries=100",
   "events": "https://api.live.prod.thehelldiversgame.com/api/WarSeason/801/Status",
   "assignments": "https://api.live.prod.thehelldiversgame.com/api/v2/Assignment/War/801"
  },
@@ -119,16 +119,6 @@
    "original": "MAJOR ORDER WON \n\nThe joint Helldiver and SEAF campaign is a resounding victory for Super Earth. The neural implants will be removed from all SEAF personnel, and the Ministry of Truth will retain all implant data. The Helldivers’ sacrifices in supporting their comrades-in-arms will be honored with a mandatory bi-weekly Appreciation Vigil.",
    "translated": "重要指令已完成\n\n绝地潜兵和SEAF的联合行动是超级地球的一次伟大胜利。所有SEAF人员的神经植入物都会被移除，真理部会保留所有植入物数据。政府会举办强制性的感恩守夜，两周一次，表彰绝地潜兵为支援战友所作出的牺牲。",
    "official_zh": true
-  },
-  {
-   "id": 4011,
-   "type": 0,
-   "published_war_seconds": 88461870,
-   "published_at": "2026-12-04T16:47:35Z",
-   "raw_message": "最高指挥部做出了艰难但必要的决定，推迟解放被无票者占据的星球。\n\n在<i=1>天大将军一VII</i>和<i=1>艾列尔特III</i>的战斗之后，光能者继续非法利用植入物信号，引导无票者攻击SEAF队伍。移除植入物的手术只能在CMC进行，而且，除非前线的局势稳定下来，SEAF就无法撤离。\n\n为了维持SEAF的推进，绝地潜兵奉命<i=1>击杀112,500,000个无票者、10,000,000个肉瘤体</i>，以及<i=1>击退#amount4次光能者攻击</i>。",
-   "original": "High Command made the hard but necessary call to postpone the liberation of the Voteless-dominated planets. \n\nFollowing the battles of ALAMAK VII and ALAIRT III, the Illuminate continue to unlawfully exploit the implant signal to direct Voteless toward SEAF battalions. Implant removal can only be performed at the CMC, and SEAF cannot be withdrawn until the front is stabilized. \n\nTo sustain the SEAF advance, Helldivers are ordered to kill 112,500,000 Voteless and 10,000,000 Fleshmobs.",
-   "translated": "最高指挥部做出了艰难但必要的决定，推迟解放被无票者占据的星球。\n\n在天大将军一VII和艾列尔特III的战斗之后，光能者继续非法利用植入物信号，引导无票者攻击SEAF队伍。移除植入物的手术只能在CMC进行，而且，除非前线的局势稳定下来，SEAF就无法撤离。\n\n为了维持SEAF的推进，绝地潜兵奉命击杀112,500,000个无票者、10,000,000个肉瘤体，以及击退#amount4次光能者攻击。",
-   "official_zh": true
   }
  ],
  "assignments": [
@@ -181,9 +171,9 @@
    ],
    "progress": [
     1,
-    4782439
+    4795110
    ],
-   "expires_in": 238893
+   "expires_in": 237973
   }
  ],
  "global_events": [
@@ -201,13 +191,6 @@
   }
  ],
  "english_news": [
-  {
-   "id": 4011,
-   "published": 88461870,
-   "type": 0,
-   "tagIds": [],
-   "message": "High Command made the hard but necessary call to postpone the liberation of the Voteless-dominated planets. \n\nFollowing the battles of <i=1>ALAMAK VII</i> and <i=1>ALAIRT III</i>, the Illuminate continue to unlawfully exploit the implant signal to direct Voteless toward SEAF battalions. Implant removal can only be performed at the CMC, and SEAF cannot be withdrawn until the front is stabilized. \n\nTo sustain the SEAF advance, Helldivers are ordered to <i=1>kill 112,500,000 Voteless and 10,000,000 Fleshmobs</i>."
-  },
   {
    "id": 4012,
    "published": 88659977,
@@ -290,10 +273,10 @@
  "source_status": {
   "source": "arrowhead_official",
   "language": "zh-Hans",
-  "source_version": "2026-12-18T16:46:05Z",
+  "source_version": "2026-12-18T17:01:05Z",
   "war_id": 801,
-  "war_time_seconds": 89671380,
-  "last_success_at": "2026-12-18T16:46:05Z",
+  "war_time_seconds": 89672280,
+  "last_success_at": "2026-12-18T17:01:05Z",
   "stale": false
  }
 }
