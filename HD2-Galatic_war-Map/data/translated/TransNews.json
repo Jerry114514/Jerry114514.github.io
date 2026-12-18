@@ -11,6 +11,20 @@
  },
  "items": [
   {
+   "id": 4023,
+   "published_at": "2026-12-18T22:42:50Z",
+   "source": "dispatch",
+   "original": "BATTLEFIELD REPORT\nVernen Wells stands. With the defense seemingly lost, Helldivers liberated Anne's Vigil, the town named for the hospital where 4,311 very sick children were once saved from the rubble. Its liberation broke the Automaton assault outright. Once again, Helldivers arrived just in time. High Command's prepared casualty report has been withdrawn, and its authors reassigned to drafting thank-you cards.",
+   "translated": "战地报告\n佛农井守住了。眼看防御即将失守，绝地潜兵解放了安妮守望，这座城镇得名于一家医院，曾有 4,311 名重病儿童在那里从废墟中被救出。此役解放彻底击溃了机器人的攻势。绝地潜兵又一次及时赶到。最高指挥部准备好的伤亡报告已撤回，其撰写者被重新分配去起草感谢卡。",
+   "translated_rich": "<i=3>战地报告</i>\n<i=1>佛农井</i>守住了。眼看防御即将失守，绝地潜兵解放了<i=1>安妮守望</i>，这座城镇得名于一家医院，曾有 4,311 名重病儿童在那里从废墟中被救出。此役解放彻底击溃了机器人的攻势。绝地潜兵又一次及时赶到。最高指挥部准备好的伤亡报告已撤回，其撰写者被重新分配去起草感谢卡。",
+   "text_source": "machine_translation",
+   "engine": "deepseek-chat",
+   "mt": true,
+   "published_war_seconds": 89692786,
+   "official_message": "<i=3>BATTLEFIELD REPORT</i>\n<i=1>Vernen Wells</i> stands. With the defense seemingly lost, Helldivers liberated <i=1>Anne's Vigil</i>, the town named for the hospital where 4,311 very sick children were once saved from the rubble. Its liberation broke the Automaton assault outright. Once again, Helldivers arrived just in time. High Command's prepared casualty report has been withdrawn, and its authors reassigned to drafting thank-you cards.",
+   "translated_at": "2026-12-18T22:46:09Z"
+  },
+  {
    "id": 4022,
    "published_at": "2026-12-17T05:48:39Z",
    "source": "dispatch",
@@ -130,19 +144,6 @@
    "published_war_seconds": 88956297,
    "official_message": "<i=3>重要指令已完成</i>\n\n绝地潜兵凭借坚定的纪律，保卫了<i=1>玛尔法克</i>，击退了<i=1>机器人</i>的进攻。然而，这场苦乐参半的胜利代价惨重——<i=1>贝克温III</i>和<i=1>佛农井</i>均已不幸沦陷到集权势力手中。\n\n这些遭侵占星球上的机器人部队已向联邦中心分区推进；国防部情报分析员正在设法查明机器人的最终预期目标。",
    "translated_at": "2026-12-10T20:12:17Z"
-  },
-  {
-   "id": 4013,
-   "published_at": "2026-12-08T10:04:33Z",
-   "source": "dispatch",
-   "original": "NEW MAJOR ORDER\n\nThree worlds are under attack from Automaton fleets demonstrating new combat capabilities. Saving all three planets from this callous assault will be impossible.\n\nHelldivers: secure BEKVAM III, MARFARK, or VERNEN WELLS. Through your actions, you must choose which planet to attempt to save. The tragic, unlawful loss of the remaining two must be accepted. Choose judiciously.",
-   "translated": "新重要指令\n\n三个星球正遭到机器人舰队的攻击，而且对方展示出了新型战斗能力。想要在这场残酷无情的袭击中拯救所有三个星球是不可能的。\n\n绝地潜兵请注意：守住贝克温III、玛尔法克或者佛农井。用行动做出抉择，你必须选择尝试拯救哪一个星球。必须接受剩余两颗星球沦陷的苦果。请明智地做出选择。",
-   "text_source": "official_zh",
-   "engine": "arrowhead-official",
-   "mt": false,
-   "published_war_seconds": 88783406,
-   "official_message": "<i=3>新重要指令</i>\n\n三个星球正遭到<i=1>机器人</i>舰队的攻击，而且对方展示出了<i=1>新型战斗能力</i>。想要在这场残酷无情的袭击中拯救所有三个星球是不可能的。\n\n绝地潜兵请注意：守住<i=1>贝克温III</i>、<i=1>玛尔法克</i>或者<i=1>佛农井</i>。用行动做出抉择，<i=1>你必须选择尝试拯救哪一个星球</i>。必须接受剩余两颗星球沦陷的苦果。请明智地做出选择。",
-   "translated_at": "2026-12-08T15:58:18Z"
   }
  ],
  "strategic": {
@@ -152,7 +153,7 @@
   "dispatch_id": 3971,
   "planet_en": null,
   "published": null,
-  "computed_at": "2026-12-18T22:16:06Z",
+  "computed_at": "2026-12-18T22:46:09Z",
   "planet_index": null
  },
  "text_source": "arrowhead_official",
@@ -174,17 +175,17 @@
  "source_status": {
   "source": "arrowhead_official",
   "language": "zh-Hans",
-  "source_version": "2026-12-18T22:16:05Z",
+  "source_version": "2026-12-18T22:46:04Z",
   "war_id": 801,
-  "war_time_seconds": 89691180,
-  "last_success_at": "2026-12-18T22:16:05Z",
+  "war_time_seconds": 89692980,
+  "last_success_at": "2026-12-18T22:46:04Z",
   "stale": false
  },
  "tasks": {
   "id32": 2806738706,
   "source": "arrowhead_official",
-  "source_version": "2026-12-18T22:16:05Z",
-  "retrieved_at": "2026-12-18T22:16:05Z",
+  "source_version": "2026-12-18T22:46:04Z",
+  "retrieved_at": "2026-12-18T22:46:04Z",
   "progress_semantics": "progress[i] 为该任务当前计数（2026-10-24 官方接口实测核对）",
   "items": [
    {
@@ -206,7 +207,7 @@
     "faction_id": 3,
     "faction_name": "机器人",
     "goal": 9000000,
-    "progress": 5068797,
+    "progress": 5096472,
     "requirement": null
    }
   ]
