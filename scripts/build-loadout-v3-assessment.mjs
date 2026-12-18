@@ -16,6 +16,7 @@ import {bindUtility} from '../shared/hd2-loadout/assessment-v2/utility.mjs';
 import {bindMountedFeeds} from '../shared/hd2-loadout/assessment-v2/mounted.mjs';
 import {assessEquipmentEndurance,attachEnduranceScore} from '../shared/hd2-loadout/assessment-v2/endurance.mjs';
 import {equipmentHeavy,equipmentDemolition} from '../shared/hd2-loadout/assessment-v2/equipment-review.mjs';
+import {expendableProfile,applyExpendableScores} from '../shared/hd2-loadout/assessment-v2/expendable.mjs';
 import {REVIEW_SCALE} from '../shared/hd2-loadout/assessment-v2/score-scale.mjs';
 import {DEFAULT_LOADOUT_ENDURANCE_POLICY} from '../shared/hd2-loadout/assessment-v2/loadout-endurance.mjs';
 import {bindReviewedMechanisms} from '../shared/hd2-loadout/assessment-v2/mechanism-bindings.mjs';
@@ -63,6 +64,10 @@ const scenario = {
   close_escape_model: 'ENGINEERING_LINEAR_DISTANCE; AIM_AND_ESCAPE_CAN_OVERLAP',
   heavy_seconds: 20, heavy_count: 2, demolition_holes: 5,
   heavy_targets: ['charger_behemoth', 'bile_titan', 'impaler'],
+  heavy_pair_confirmations: [{
+    equipment_id: 'g_60_anti_tank_seeker', source: 'USER_GAMEPLAY_CONFIRMATION',
+    starting_rounds: 3, window_seconds: 20, target_ids: ['charger_behemoth', 'bile_titan', 'impaler'],
+  }],
   aim_ms: 300, weapon_switch_ms: 500, heavy_aim_ms: 1500, throw_ms: 1500, thermite_effect_ms: 9400, endurance_probe_waves: 4,
   endurance_score:{basis:'TOTAL_AMMO_STANDARD_DAMAGE',reference_id:'ar_23_liberator',reference_score:60,ceiling:105,steepness:1.15,
     curve:'HILL_DAMAGE_RATIO; REFERENCE_AND_CEILING_PRESERVED',status:'ENGINEERING_DISPLAY_SCALE'},
@@ -215,6 +220,7 @@ const inputPaths = ['shared/hd2-loadout/assessment-v2/mechanism-bindings.mjs','d
   'shared/hd2-loadout/assessment-v2/coverage.mjs','shared/hd2-loadout/assessment-v2/mounted.mjs','shared/hd2-loadout/assessment-v2/endurance.mjs',
   'shared/hd2-loadout/assessment-v2/equipment-review.mjs','shared/hd2-loadout/assessment-v2/demolition.mjs',
   'shared/hd2-loadout/assessment-v2/heavy-eligibility.mjs',
+  'shared/hd2-loadout/assessment-v2/expendable.mjs',
   'shared/hd2-loadout/assessment-v2/manual-scores.mjs','shared/hd2-loadout/assessment-v2/manual-scores.json',
   'shared/hd2-loadout/assessment-v2/dimension-scores.mjs',
   'shared/hd2-loadout/assessment-v2/endurance-total.mjs',
@@ -235,6 +241,7 @@ for (const row of equipment) {
 }
 for(const row of equipment)attachEnduranceScore(row,byId.get(scenario.endurance_score.reference_id),result);
 for(const row of equipment) {
+  applyExpendableScores(row,expendableProfile(sourceById.get(row.equipment_id),row,scenario),scenario);
   row.automatic_assessments=assessAutomatic(row,result);
   for(const a of row.automatic_assessments)row.dimensions[a.role]={state:a.contribution.status==='KNOWN'?'ENGINEERING_ESTIMATE':'UNRESOLVED',
     score:a.contribution.value,contribution_kind:'AUXILIARY_ADDITION',reason:a.contribution.reason,scope:'AUTOMATIC_BACKPACK; NOT_HELD_GUN'};

@@ -6,7 +6,7 @@ const fields=document.querySelector('#score-fields'),status=document.querySelect
 let snapshot=null,selected=null;
 const api='/api/assessment/manual-scores';
 const number=v=>Number.isFinite(v)?v.toFixed(2):'待补';
-const kind=(row,manual,role)=>['anti_heavy','demolition'].includes(role)?'AUXILIARY_ADDITION':manual?.mode==='additive'?'AUXILIARY_ADDITION':manual?.mode==='base'?'BASE_CAPABILITY':row.default_kinds[role];
+const kind=(row,manual,role)=>row.expendable||['anti_heavy','demolition'].includes(role)?'AUXILIARY_ADDITION':manual?.mode==='additive'?'AUXILIARY_ADDITION':manual?.mode==='base'?'BASE_CAPABILITY':row.default_kinds[role];
 async function load(){const r=await fetch(api,{cache:'no-store'});if(!r.ok)throw Error('无法读取人工评分。请确认本地服务已更新。');snapshot=await r.json();return snapshot;}
 function updateRows(){
   for(const row of data){const group=document.querySelector('tbody[data-equipment-id="'+row.id+'"]');
@@ -20,7 +20,7 @@ function updateRows(){
         Number.isFinite(manual?.scores[role])?number(manual.scores[role])+'（人工）':number(row.base[role]));});
     const summary=group.querySelector('[data-manual-summary]');summary.replaceChildren();summary.hidden=!manual;
     if(manual){const title=document.createElement('h3');title.textContent='人工校准';summary.append(title);
-      const mode=document.createElement('p');mode.textContent='计分方式：'+({additive:'套装加值',base:'单件能力',auto:'跟随装备默认'}[manual.mode??'auto'])+'。反重与拆迁始终逐件相加；手雷颗数续航单列，暂不混入枪械续航。';summary.append(mode);
+      const mode=document.createElement('p');mode.textContent=row.expendable?'该次抛战备的六项人工分均作为配装加值。':'计分方式：'+({additive:'套装加值',base:'单件能力',auto:'跟随装备默认'}[manual.mode??'auto'])+'。反重与拆迁始终逐件相加；手雷颗数续航单列，暂不混入枪械续航。';summary.append(mode);
       for(const [role,value]of Object.entries(manual.scores)){const p=document.createElement('p');
         p.textContent=names[roles.indexOf(role)]+'：计算原值 '+number(row.base[role])+' → 人工采用 '+number(value);summary.append(p);}
       const note=document.createElement('p');note.textContent=manual.note||'未填写备注';summary.append(note);
@@ -40,7 +40,8 @@ document.querySelectorAll('[data-edit-score]').forEach(button=>button.addEventLi
       input.placeholder='留空使用计算原值';input.value=current?.scores[role]??'';input.disabled=Boolean(selected.locks[role]);
       label.append(caption,input);if(selected.locks[role]){const hint=document.createElement('small');hint.textContent=selected.locks[role];label.append(hint);}fields.append(label);});
     form.elements.note.value=current?.note??'';status.textContent='保存后采用人工分；伤害、弹药、互斥和物理通过条件保持独立核算。';
-    form.elements.mode.value=current?.mode??'auto';
+    form.elements.mode.querySelector('option[value="base"]').disabled=Boolean(selected.expendable);
+    form.elements.mode.value=selected.expendable&&current?.mode==='base'?'auto':current?.mode??'auto';
     form.querySelector('[type=submit]').disabled=false;
   }catch(e){status.textContent=e.message;}
 }));

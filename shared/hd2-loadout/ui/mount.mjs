@@ -1,5 +1,6 @@
 import {DIMENSIONS, SLOTS, profileReady, equipmentIDs, withinExosuitLimit, withinReconVehicleLimit, withinTankLimit} from '../engine/common.mjs';
 import {replaceAt} from '../engine/sampling.mjs';
+import {RECENT_LOADOUT_LIMIT} from '../assessment-v2/variety.mjs';
 const CN = {anti_heavy:'反重', chaff:'清杂', sustain:'续航', anti_medium:'反中', close_defense:'近防', demolition:'拆迁'};
 const LABEL = {primary:'主手', secondary:'副手', grenade:'手雷'};
 const TEXT = {CERTIFIED:'已通过六维及格线', UNVERIFIED:'未认证 · 纯随机', FAIL_PROVED:'已证明失败', UNKNOWN_DATA:'资料不足', UNKNOWN_COVERAGE:'打法覆盖不足', PROFILE_NOT_CERTIFIED:'场景尚未校准，暂不能认证', PRODUCTION_NOT_CERTIFIED:'该配装未通过六维及格线', CONTEXT_BLOCKED:'认证场景资料或政策未就绪，本轮已停止（不做无限重扫）', EMPTY_SLOT_POOL:'可选装备不足，请检查排除设置', INVALID_LOCKS:'锁定与候选池冲突', ATTEMPTS_EXHAUSTED:'本轮未找到可认证配装，可继续新一轮', NO_CERTIFIABLE_LOADOUT:'已检查全部候选，当前模型下无可认证配装', NO_LEGAL_LOADOUT:'当前条件下没有合法配装', NO_LEGAL_REPLACEMENT:'该槽位没有符合选取规则的替代装备', CANCELLED:'已取消', REQUEST_INVALIDATED:'输入已改变，旧结果已作废', INVALID_INPUT:'输入或模型不完整'};
@@ -52,7 +53,10 @@ export function mount(root) {
   const explainButton=document.createElement('button');explainButton.dataset.act='explain';explainButton.textContent='解释当前配装';explainButton.disabled=true;if(!blackBox)root.querySelector('.lo-toolbar').append(explainButton);
   const worker = new Worker(new URL(root.dataset.evaluator==='assessment'?'../assessment-v2/worker.mjs':root.dataset.evaluator==='practical'?'../practical/worker.mjs':'../worker.mjs', import.meta.url), {type:'module'});
   const byID = () => new Map((catalog?.equipment || []).map(e => [e.id,e]));
-  function options(nextMode = mode) { return {mode:nextMode, ...(!blackBox?{profile_id:find('profile').value}:{}), until_success:true, constraints:{excluded:[...excluded].sort(), locks:structuredClone(locks)}}; }
+  const recentLoadouts = [];
+  function options(nextMode = mode) { return {mode:nextMode, ...(!blackBox?{profile_id:find('profile').value}:{}),
+    ...(nextMode === 'assessment' ? {recent_loadouts:recentLoadouts} : {}),
+    until_success:true, constraints:{excluded:[...excluded].sort(), locks:structuredClone(locks)}}; }
   function say(text, state = '') { status.textContent = text; status.dataset.state = state; }
   function controls() {
     reloadButton.disabled=loading;button('all').disabled=loading;
@@ -69,7 +73,7 @@ export function mount(root) {
     button('pause').textContent = paused ? '继续' : '暂停';
     explainButton.disabled = !current || busy;
     explainButton.textContent = uiExplaining ? '重新解释' : '解释当前配装';
-    find('profile-note').textContent = (assessment?.ready ? '当前规则：清杂、近防达到60，并通过20秒双重甲、五洞、共享资源和近防安全检查。其余分数供参考。换装只检查互斥；修改人工评分后请重新加载资料。结果等待你的实战验收。' : practical?.ready ? '评分体系正在重建。旧模型结果仅作历史参考，不表示达到新版及格线；七格纯随机可用，换装只检查选取规则。' : p && !profileReady(p) ? '虫族机动作战场景待校准。七格纯随机已开放；平衡认证将在版本证据与及格线核验后启用。' : '六项要求分别校验，任何一项缺少证据时整套不认证；强力组合保留抽中机会。') + (coverage?.synthetic ? '当前资料为本地合成检查数据，只用于界面检查，不代表真实游戏平衡。' : '');
+    find('profile-note').textContent = (assessment?.ready ? '续航需达到 50 分，其他五项需达到 60 分，还须通过 20 秒双重甲、五洞、共享弹药和近防安全检查。修改人工评分后请重新加载资料。' : practical?.ready ? '评分体系正在重建。旧模型结果仅作历史参考，不表示达到新版及格线；七格纯随机可用，换装只检查选取规则。' : p && !profileReady(p) ? '虫族机动作战场景待校准。七格纯随机已开放；平衡认证将在版本证据与及格线核验后启用。' : '六项要求分别校验，任何一项缺少证据时整套不认证；强力组合保留抽中机会。') + (coverage?.synthetic ? '当前资料为本地合成检查数据，只用于界面检查，不代表真实游戏平衡。' : '');
     if(blackBox){
       button('certified').title='自动抽取一套配装';
       find('profile-note').textContent='抽取主手、副手、手雷和四个战备。可以锁定装备、调整候选池，或在抽取后自由换装。';
@@ -138,7 +142,19 @@ export function mount(root) {
     for(const d of DIMENSIONS){const e=value.dimensions?.[d];if(e)lines.push(`${CN[d]}：${Number.isFinite(e.score)?e.score.toFixed(1):'待补'}${e.threshold!=null?' / '+e.threshold:'（参考分）'} · ${DIM_STATUS[e.status]??e.status}`);}
     for(const [id,g] of Object.entries(value.gates??{}))lines.push(`${names[id]??id}：${{PASS:'通过',FAIL:'未通过',UNKNOWN:'待补资料'}[g.status]??g.status}${g.reason?' · '+g.reason:''}`);
     const heavyCases=value.gates?.heavy_pair?.cases;
-    if(heavyCases?.length&&heavyCases.every(c=>c.status==='PASS'))lines.push(`已建模双重甲组合 ${heavyCases.length} 组，最慢 ${(Math.max(...heavyCases.map(c=>c.elapsed_ms))/1000).toFixed(2)} 秒；各组从满状态独立测试。`);
+    const timed = heavyCases?.filter(c => c.status === 'PASS' && Number.isFinite(c.elapsed_ms)) ?? [];
+    if (timed.length) {
+      const slowest = Math.max(...timed.map(c => c.elapsed_ms)) / 1000;
+      lines.push(`按动作时序通过 ${timed.length} 组双重甲组合，其中最慢 ${slowest.toFixed(2)} 秒。`);
+    }
+    const confirmed = heavyCases?.filter(c => c.confirmation) ?? [];
+    if (confirmed.length) {
+      const equipment = byID();
+      const names = new Set(confirmed.map(({confirmation: c}) => equipment.get(c.equipment_id)?.name ?? c.equipment_id));
+      lines.push(`${[...names].join('、')}按实战确认通过 ${confirmed.length} 组双重甲组合，具体耗时未记录。`);
+    }
+    const margins=heavyCases?.flatMap(c=>c.one_round_short??[])??[];
+    if(margins.length)lines.push(`次抛少一发时，${margins.filter(c=>c.status==='PASS').length}/${margins.length} 条复测仍能在20秒内处理双重甲。`);
     const supply=value.dimensions?.sustain?.supply_adjustment;
     if(supply)lines.push(`补给修正：续航 ${Number(supply.before_score??0).toFixed(1)} → ${value.dimensions.sustain.score.toFixed(1)}。`);
     if(value.completed!=null)lines.push(`本轮抽取 ${value.completed} 套；互斥 ${value.counts?.REJECTED_ILLEGAL??0}，资料不足或未达线 ${value.counts?.UNKNOWN??0}，明确未通过 ${value.counts?.ESTIMATED_FAIL??0}。`);
@@ -188,6 +204,10 @@ export function mount(root) {
     if(!withinReconVehicleLimit(equipmentIDs(value.loadout))){say('侦察车与补给车只能携带其中一台。');return;}
     if(!withinTankLimit(equipmentIDs(value.loadout))){say('最多只能携带一台坦克。');return;}
     current = value.loadout; gaps = null;
+    if (value.status === 'ASSESSMENT_PASS') {
+      recentLoadouts.push(current);
+      if (recentLoadouts.length > RECENT_LOADOUT_LIMIT) recentLoadouts.shift();
+    }
     if(blackBox){certificate=null;say(value.reason==='USER_ADJUSTMENT'?'已更换装备。':'配装已生成。','DRAWN');renderCards();return;}
     certificate = value.status==='ASSESSMENT_PASS'&&value.evidence_grade==='assessment_estimate'?value:value.status==='QUALIFIED'&&value.evidence_grade==='practical_estimate'?value:value.status === 'CERTIFIED' ? (value.certificate ? {...value.certificate, completed: value.completed} : value) : null;
     say(value.reason==='USER_ADJUSTMENT'?(assessment?.ready||practical?.ready?'已自行调整 · 未重新评价':'已自行调整 · 当前配装未认证'):`${TEXT[value.status] || value.status}${value.completed ? ' · 本轮完成 '+value.completed+' 个候选' : ''}${reasonNote(value)}`,value.status); renderCards();

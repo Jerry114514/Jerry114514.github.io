@@ -56,6 +56,19 @@
       "bile_titan",
       "impaler"
     ],
+    "heavy_pair_confirmations": [
+      {
+        "equipment_id": "g_60_anti_tank_seeker",
+        "source": "USER_GAMEPLAY_CONFIRMATION",
+        "starting_rounds": 3,
+        "window_seconds": 20,
+        "target_ids": [
+          "charger_behemoth",
+          "bile_titan",
+          "impaler"
+        ]
+      }
+    ],
     "aim_ms": 300,
     "weapon_switch_ms": 500,
     "heavy_aim_ms": 1500,
@@ -72,7 +85,7 @@
       "status": "ENGINEERING_DISPLAY_SCALE"
     },
     "loadout_endurance": {
-      "id": "routine-role-additive-weight-v4",
+      "id": "routine-and-mixed-waves-v5",
       "role_weights": {
         "chaff": 0.5,
         "close_defense": 0.35,
@@ -83,8 +96,12 @@
       "ceiling": 100,
       "pass_threshold": 50,
       "supply_final_floor": 100,
+      "wave_reference": {
+        "carried": 2,
+        "public": 3
+      },
       "scope": "DETERMINISTIC_RESOURCE_INDEX; NO_LLM; FINAL_SCORE_PARTICIPATES_IN_SIX_DIMENSION_GATE",
-      "parameters_status": "USER_SELECTED_ABILITY_PLUS_ENDURANCE_WEIGHTS_20261103"
+      "parameters_status": "USER_ROLE_WEIGHTS; MIXED_WAVE_REFERENCES_ARE_ENGINEERING_ESTIMATES"
     },
     "throwable_endurance": {
       "basis": "WEIGHTED_CARRIED_PLUS_FINITE_REPLENISHED_USES",
@@ -70924,8 +70941,8 @@
         "anti_medium": {
           "mode_id": "throw:G-48_GIGA_GRENADE_E",
           "ratio": 0.78425078329514,
-          "score": 36.9,
-          "state": "ENGINEERING_ESTIMATE",
+          "score": 38,
+          "state": "MANUAL_CALIBRATED",
           "candidates": [
             {
               "mode_id": "throw:G-48_GIGA_GRENADE_E",
@@ -70934,7 +70951,10 @@
             }
           ],
           "primary_index_factor": 1,
-          "reference_index_factor": 1.25
+          "reference_index_factor": 1.25,
+          "calculated_score": 36.9,
+          "score_origin": "MANUAL_CALIBRATED",
+          "calculated_state": "ENGINEERING_ESTIMATE"
         }
       },
       "grenade_chaff": {
@@ -71548,7 +71568,7 @@
           "basis": "SINGLE_COMPONENT_FORCE; DIRECT_OR_EXPLOSION_40_SUFFICIENT; NO_CROSS_HIT_SUM",
           "scope": "STRUCTURE_ELIGIBILITY; STOCK_AND_TIMING_SEPARATE"
         },
-        "score": 38.4,
+        "score": 40,
         "score_lower_bound": false,
         "score_basis": "S_FIRST_CYCLE_HOLES_DIVIDED_BY_5; NO_LARGE_CD_REFILL; NO_SPEED_BONUS",
         "max_demolition_force": 40,
@@ -71655,7 +71675,9 @@
         "scope": "FIVE_DISTINCT_ORDINARY_HOLES; ONE_PAID_ACTION_PER_HOLE; NO_TRAVEL_DEADLINE",
         "caveats": [
           "INSIDE_ANY_30_FROM_ARCHIVED_MISSIONS_EQUIVALENCE; CURRENT_BUG_HOLE_PAGE_OMITS_THIS_BRANCH"
-        ]
+        ],
+        "calculated_score": 38.4,
+        "score_origin": "MANUAL_CALIBRATED"
       },
       "automatic_assessments": [],
       "calculated_scores": {
@@ -71665,6 +71687,16 @@
         "anti_heavy": 102.21,
         "endurance": 56.55,
         "demolition": 38.4
+      },
+      "manual_calibration": {
+        "scores": {
+          "anti_medium": 38,
+          "demolition": 40
+        },
+        "mode": "auto",
+        "note": "小幅提高千兆级榴弹的反中和拆迁贡献，清杂沿用随补给变化的自动加值。",
+        "updated_at": "2026-12-07T16:58:40.689Z",
+        "score_scale_id": "review-65-as-60"
       }
     },
     {
@@ -74879,7 +74911,7 @@
           "basis": "USER_MINIMUM_HEAVY_PENETRATION; DIRECT_OR_EXPLOSION; STATUS_AP_DOES_NOT_QUALIFY",
           "scope": "ELIGIBILITY_ONLY; NOT_A_DAMAGE_TIME_OR_INVENTORY_GUARANTEE"
         },
-        "score": null,
+        "score": 102.21,
         "score_basis": "HEAVY_PENETRATION_GATE_THEN_KNOWN_TWO_KILL_PERFORMANCE; NO_COVERAGE_DIVISOR",
         "score_lower_bound": false,
         "scored_targets": 0,
@@ -74888,7 +74920,9 @@
         "conditional_only": false,
         "covered_targets": 0,
         "passed_pairs": 0,
-        "scope": "TWO_IDENTICAL_TARGETS_IN_20S; EACH_CASE_FULL_STOCK_RESET; THREE_TARGET_SAMPLE_ONLY"
+        "scope": "TWO_IDENTICAL_TARGETS_IN_20S; EACH_CASE_FULL_STOCK_RESET; THREE_TARGET_SAMPLE_ONLY",
+        "calculated_score": null,
+        "score_origin": "MANUAL_CALIBRATED"
       },
       "demolition_assessment": {
         "state": "EXECUTED_INVENTORY",
@@ -75041,11 +75075,12 @@
       "manual_calibration": {
         "scores": {
           "chaff": 5,
-          "demolition": 30
+          "demolition": 30,
+          "anti_heavy": 102.21
         },
         "mode": "auto",
-        "note": "",
-        "updated_at": "2026-10-28T09:26:35.393Z",
+        "note": "按实战反馈，单件反重评分与 G-48 千兆级榴弹对齐。",
+        "updated_at": "2026-12-07T16:58:40.689Z",
         "score_scale_id": "review-65-as-60"
       }
     },
@@ -230873,7 +230908,7 @@
         "chaff": {
           "mode_id": "EAT-17_P",
           "ratio": 0.05172185718637129,
-          "score": 0.16,
+          "score": 0.0911032028469751,
           "state": "ENGINEERING_ESTIMATE",
           "candidates": [
             {
@@ -230883,7 +230918,9 @@
             }
           ],
           "primary_index_factor": 1,
-          "reference_index_factor": 1
+          "reference_index_factor": 1,
+          "burst_score": 0.16,
+          "contribution_kind": "AUXILIARY_ADDITION"
         },
         "close_defense": {
           "state": "UNRESOLVED",
@@ -230891,12 +230928,14 @@
           "reason": "FINITE_BURST_NOT_MEASURED_BY_FULL_COHORT",
           "limitations": [
             "FAILURE_TO_CLEAR_THE_WHOLE_COHORT_IS_NOT_ZERO_OFFENSIVE_CAPABILITY"
-          ]
+          ],
+          "burst_score": null,
+          "contribution_kind": "AUXILIARY_ADDITION"
         },
         "anti_medium": {
           "mode_id": "EAT-17_P",
           "ratio": 2.63198688797417,
-          "score": 96.59,
+          "score": 54.99786476868328,
           "state": "ENGINEERING_ESTIMATE",
           "candidates": [
             {
@@ -230906,12 +230945,14 @@
             }
           ],
           "primary_index_factor": 1,
-          "reference_index_factor": 1.25
+          "reference_index_factor": 1.25,
+          "burst_score": 96.59,
+          "contribution_kind": "AUXILIARY_ADDITION"
         }
       },
       "endurance": {
         "state": "TOTAL_AMMO_DAMAGE",
-        "score": 2.54,
+        "score": 1.4462633451957296,
         "without_public_score": 2.54,
         "selected_mode": "EAT-17_P",
         "reference_id": "ar_23_liberator",
@@ -231072,7 +231113,9 @@
           },
           "mode_policy": "BEST_MODE_PER_AMMO_ACCOUNT; SUM_INDEPENDENT_FEEDS; SHARED_AMMUNITION_NEVER_ADDED_TWICE",
           "component_limits": "DOT_AND_FRAGMENT_POTENTIAL_REMAIN_SEPARATE; NO_ASSUMED_MULTIPLE_TARGETS_OR_PARTS"
-        }
+        },
+        "burst_score": 2.54,
+        "contribution_kind": "AUXILIARY_ADDITION"
       },
       "heavy_assessment": {
         "state": "PARTIAL_TARGET_ROUTES",
@@ -231128,7 +231171,23 @@
                   "pair_failure": "AMMUNITION_EXHAUSTED",
                   "bare_score": 15,
                   "route_factor": 1,
-                  "route_condition": "BOUND_STANDARD_ROUTE"
+                  "route_condition": "BOUND_STANDARD_ROUTE",
+                  "full_stock": {
+                    "score": 15,
+                    "ratio": 0.5,
+                    "completed": 1,
+                    "pair_failure": "AMMUNITION_EXHAUSTED",
+                    "window_status": "INSUFFICIENT",
+                    "kills_in_window": 1
+                  },
+                  "one_round_short": {
+                    "score": 0,
+                    "ratio": 0,
+                    "completed": 0,
+                    "pair_failure": "AMMUNITION_EXHAUSTED",
+                    "window_status": "INSUFFICIENT",
+                    "kills_in_window": 0
+                  }
                 },
                 "public": {
                   "score": 15,
@@ -231137,7 +231196,23 @@
                   "pair_failure": "AMMUNITION_EXHAUSTED",
                   "bare_score": 15,
                   "route_factor": 1,
-                  "route_condition": "BOUND_STANDARD_ROUTE"
+                  "route_condition": "BOUND_STANDARD_ROUTE",
+                  "full_stock": {
+                    "score": 15,
+                    "ratio": 0.5,
+                    "completed": 1,
+                    "pair_failure": "AMMUNITION_EXHAUSTED",
+                    "window_status": "INSUFFICIENT",
+                    "kills_in_window": 1
+                  },
+                  "one_round_short": {
+                    "score": 0,
+                    "ratio": 0,
+                    "completed": 0,
+                    "pair_failure": "AMMUNITION_EXHAUSTED",
+                    "window_status": "INSUFFICIENT",
+                    "kills_in_window": 0
+                  }
                 }
               }
             }
@@ -231193,7 +231268,23 @@
                   "pair_failure": "AMMUNITION_EXHAUSTED",
                   "bare_score": 15,
                   "route_factor": 1,
-                  "route_condition": "BOUND_STANDARD_ROUTE"
+                  "route_condition": "BOUND_STANDARD_ROUTE",
+                  "full_stock": {
+                    "score": 15,
+                    "ratio": 0.5,
+                    "completed": 1,
+                    "pair_failure": "AMMUNITION_EXHAUSTED",
+                    "window_status": "INSUFFICIENT",
+                    "kills_in_window": 1
+                  },
+                  "one_round_short": {
+                    "score": 0,
+                    "ratio": 0,
+                    "completed": 0,
+                    "pair_failure": "AMMUNITION_EXHAUSTED",
+                    "window_status": "INSUFFICIENT",
+                    "kills_in_window": 0
+                  }
                 },
                 "public": {
                   "score": 15,
@@ -231202,7 +231293,23 @@
                   "pair_failure": "AMMUNITION_EXHAUSTED",
                   "bare_score": 15,
                   "route_factor": 1,
-                  "route_condition": "BOUND_STANDARD_ROUTE"
+                  "route_condition": "BOUND_STANDARD_ROUTE",
+                  "full_stock": {
+                    "score": 15,
+                    "ratio": 0.5,
+                    "completed": 1,
+                    "pair_failure": "AMMUNITION_EXHAUSTED",
+                    "window_status": "INSUFFICIENT",
+                    "kills_in_window": 1
+                  },
+                  "one_round_short": {
+                    "score": 0,
+                    "ratio": 0,
+                    "completed": 0,
+                    "pair_failure": "AMMUNITION_EXHAUSTED",
+                    "window_status": "INSUFFICIENT",
+                    "kills_in_window": 0
+                  }
                 }
               }
             }
@@ -231258,7 +231365,23 @@
                   "pair_failure": "AMMUNITION_EXHAUSTED",
                   "bare_score": 15,
                   "route_factor": 1,
-                  "route_condition": "BOUND_STANDARD_ROUTE"
+                  "route_condition": "BOUND_STANDARD_ROUTE",
+                  "full_stock": {
+                    "score": 15,
+                    "ratio": 0.5,
+                    "completed": 1,
+                    "pair_failure": "AMMUNITION_EXHAUSTED",
+                    "window_status": "INSUFFICIENT",
+                    "kills_in_window": 1
+                  },
+                  "one_round_short": {
+                    "score": 0,
+                    "ratio": 0,
+                    "completed": 0,
+                    "pair_failure": "AMMUNITION_EXHAUSTED",
+                    "window_status": "INSUFFICIENT",
+                    "kills_in_window": 0
+                  }
                 },
                 "public": {
                   "score": 15,
@@ -231267,7 +231390,23 @@
                   "pair_failure": "AMMUNITION_EXHAUSTED",
                   "bare_score": 15,
                   "route_factor": 1,
-                  "route_condition": "BOUND_STANDARD_ROUTE"
+                  "route_condition": "BOUND_STANDARD_ROUTE",
+                  "full_stock": {
+                    "score": 15,
+                    "ratio": 0.5,
+                    "completed": 1,
+                    "pair_failure": "AMMUNITION_EXHAUSTED",
+                    "window_status": "INSUFFICIENT",
+                    "kills_in_window": 1
+                  },
+                  "one_round_short": {
+                    "score": 0,
+                    "ratio": 0,
+                    "completed": 0,
+                    "pair_failure": "AMMUNITION_EXHAUSTED",
+                    "window_status": "INSUFFICIENT",
+                    "kills_in_window": 0
+                  }
                 }
               }
             }
@@ -231290,7 +231429,7 @@
           "basis": "USER_MINIMUM_HEAVY_PENETRATION; DIRECT_OR_EXPLOSION; STATUS_AP_DOES_NOT_QUALIFY",
           "scope": "ELIGIBILITY_ONLY; NOT_A_DAMAGE_TIME_OR_INVENTORY_GUARANTEE"
         },
-        "score": 15,
+        "score": 13.879003558718862,
         "score_basis": "HEAVY_PENETRATION_GATE_THEN_KNOWN_TWO_KILL_PERFORMANCE; NO_COVERAGE_DIVISOR",
         "score_lower_bound": false,
         "scored_targets": 3,
@@ -231299,7 +231438,11 @@
         "conditional_only": false,
         "covered_targets": 3,
         "passed_pairs": 0,
-        "scope": "TWO_IDENTICAL_TARGETS_IN_20S; EACH_CASE_FULL_STOCK_RESET; THREE_TARGET_SAMPLE_ONLY"
+        "stock_policy": "FULL_AND_ONE_ROUND_SHORT",
+        "full_stock_passed_pairs": 0,
+        "scope": "TWO_IDENTICAL_TARGETS_IN_20S; EACH_CASE_FULL_STOCK_RESET; THREE_TARGET_SAMPLE_ONLY",
+        "burst_score": 15,
+        "contribution_kind": "AUXILIARY_ADDITION"
       },
       "demolition_assessment": {
         "state": "EXECUTED_INVENTORY",
@@ -231349,7 +231492,7 @@
           "basis": "SINGLE_COMPONENT_FORCE; DIRECT_OR_EXPLOSION_40_SUFFICIENT; NO_CROSS_HIT_SUM",
           "scope": "STRUCTURE_ELIGIBILITY; STOCK_AND_TIMING_SEPARATE"
         },
-        "score": 2.4,
+        "score": 1.3665480427046264,
         "score_lower_bound": false,
         "score_basis": "S_FIRST_CYCLE_HOLES_DIVIDED_BY_5; NO_LARGE_CD_REFILL; NO_SPEED_BONUS",
         "max_demolition_force": 30,
@@ -231467,16 +231610,33 @@
         "scope": "FIVE_DISTINCT_ORDINARY_HOLES; ONE_PAID_ACTION_PER_HOLE; NO_TRAVEL_DEADLINE",
         "caveats": [
           "INSIDE_ANY_30_FROM_ARCHIVED_MISSIONS_EQUIVALENCE; CURRENT_BUG_HOLE_PAGE_OMITS_THIS_BRANCH"
-        ]
+        ],
+        "burst_score": 2.4,
+        "contribution_kind": "AUXILIARY_ADDITION"
+      },
+      "expendable_profile": {
+        "launchers_per_drop": 2,
+        "cooldown_s": 66.5,
+        "call_in_s": 3.75,
+        "cooldown_variant": "With Morale Augmentation",
+        "call_in_variant": "Upgraded",
+        "cycle_s": 70.25,
+        "window_s": 20,
+        "source_url": "https://helldivers.wiki.gg/wiki/EAT-17_Expendable_Anti-Tank",
+        "source_ref": "wiki:support_eat_17_expendable_anti_tank@136630",
+        "launcher_window_share": 0.5693950177935944,
+        "heavy_pair_fraction_per_drop": 0.75,
+        "timing_basis": "ENGINEERING_REFERENCE_WINDOW_OVER_COOLDOWN_PLUS_ARRIVAL",
+        "heavy_basis": "MEAN_FULL_DROP_AND_ONE_ROUND_SHORT; FINITE_PERSONAL_STOCK_FOR_ENCOUNTER"
       },
       "automatic_assessments": [],
       "calculated_scores": {
-        "chaff": 0.16,
+        "chaff": 0.0911032028469751,
         "close_defense": null,
-        "anti_medium": 96.59,
-        "anti_heavy": 15,
-        "endurance": 2.54,
-        "demolition": 2.4
+        "anti_medium": 54.99786476868328,
+        "anti_heavy": 13.879003558718862,
+        "endurance": 1.4462633451957296,
+        "demolition": 1.3665480427046264
       }
     },
     {
@@ -232253,7 +232413,7 @@
         "chaff": {
           "mode_id": "EAT-411_P",
           "ratio": 0.05172185718637129,
-          "score": 0.16,
+          "score": 0.023230490018148822,
           "state": "ENGINEERING_ESTIMATE",
           "candidates": [
             {
@@ -232263,7 +232423,9 @@
             }
           ],
           "primary_index_factor": 1,
-          "reference_index_factor": 1
+          "reference_index_factor": 1,
+          "burst_score": 0.16,
+          "contribution_kind": "AUXILIARY_ADDITION"
         },
         "close_defense": {
           "state": "KNOWN_ZERO",
@@ -232271,12 +232433,14 @@
           "reason": "NO_USABLE_ROUTE_IN_DECLARED_SCENARIO",
           "limitations": [
             "SELF_DAMAGE_DISTANCE"
-          ]
+          ],
+          "burst_score": 0,
+          "contribution_kind": "AUXILIARY_ADDITION"
         },
         "anti_medium": {
           "mode_id": "EAT-411_P",
           "ratio": 2.63198688797417,
-          "score": 96.59,
+          "score": 14.023956442831217,
           "state": "ENGINEERING_ESTIMATE",
           "candidates": [
             {
@@ -232286,12 +232450,14 @@
             }
           ],
           "primary_index_factor": 1,
-          "reference_index_factor": 1.25
+          "reference_index_factor": 1.25,
+          "burst_score": 96.59,
+          "contribution_kind": "AUXILIARY_ADDITION"
         }
       },
       "endurance": {
         "state": "TOTAL_AMMO_DAMAGE",
-        "score": 4.36,
+        "score": 0.6330308529945554,
         "without_public_score": 4.36,
         "selected_mode": "EAT-411_P",
         "reference_id": "ar_23_liberator",
@@ -232452,7 +232618,9 @@
           },
           "mode_policy": "BEST_MODE_PER_AMMO_ACCOUNT; SUM_INDEPENDENT_FEEDS; SHARED_AMMUNITION_NEVER_ADDED_TWICE",
           "component_limits": "DOT_AND_FRAGMENT_POTENTIAL_REMAIN_SEPARATE; NO_ASSUMED_MULTIPLE_TARGETS_OR_PARTS"
-        }
+        },
+        "burst_score": 4.36,
+        "contribution_kind": "AUXILIARY_ADDITION"
       },
       "heavy_assessment": {
         "state": "UNRESOLVED",
@@ -232507,6 +232675,8 @@
         "covered_targets": 0,
         "passed_pairs": 0,
         "scope": "TWO_IDENTICAL_TARGETS_IN_20S; EACH_CASE_FULL_STOCK_RESET; THREE_TARGET_SAMPLE_ONLY",
+        "burst_score": null,
+        "contribution_kind": "AUXILIARY_ADDITION",
         "calculated_score": null,
         "score_origin": "MANUAL_CALIBRATED"
       },
@@ -232673,17 +232843,34 @@
         "caveats": [
           "INSIDE_ANY_30_FROM_ARCHIVED_MISSIONS_EQUIVALENCE; CURRENT_BUG_HOLE_PAGE_OMITS_THIS_BRANCH"
         ],
-        "calculated_score": 2.4,
+        "burst_score": 2.4,
+        "contribution_kind": "AUXILIARY_ADDITION",
+        "calculated_score": 0.3484573502722323,
         "score_origin": "MANUAL_CALIBRATED"
+      },
+      "expendable_profile": {
+        "launchers_per_drop": 1,
+        "cooldown_s": 133,
+        "call_in_s": 4.75,
+        "cooldown_variant": "With Morale Augmentation",
+        "call_in_variant": "Upgraded",
+        "cycle_s": 137.75,
+        "window_s": 20,
+        "source_url": "https://helldivers.wiki.gg/wiki/EAT-411_Leveller",
+        "source_ref": "wiki:support_eat_411_leveller@136631",
+        "launcher_window_share": 0.14519056261343014,
+        "heavy_pair_fraction_per_drop": null,
+        "timing_basis": "ENGINEERING_REFERENCE_WINDOW_OVER_COOLDOWN_PLUS_ARRIVAL",
+        "heavy_basis": "MEAN_FULL_DROP_AND_ONE_ROUND_SHORT; FINITE_PERSONAL_STOCK_FOR_ENCOUNTER"
       },
       "automatic_assessments": [],
       "calculated_scores": {
-        "chaff": 0.16,
+        "chaff": 0.023230490018148822,
         "close_defense": 0,
-        "anti_medium": 96.59,
+        "anti_medium": 14.023956442831217,
         "anti_heavy": null,
-        "endurance": 4.36,
-        "demolition": 2.4
+        "endurance": 0.6330308529945554,
+        "demolition": 0.3484573502722323
       },
       "manual_calibration": {
         "scores": {
@@ -234075,7 +234262,9 @@
           ],
           "primary_index_factor": 1,
           "reference_index_factor": 1,
-          "calculated_score": 0.16,
+          "burst_score": 0.16,
+          "contribution_kind": "AUXILIARY_ADDITION",
+          "calculated_score": 0.046460980036297644,
           "score_origin": "MANUAL_CALIBRATED",
           "calculated_state": "ENGINEERING_ESTIMATE"
         },
@@ -234085,7 +234274,9 @@
           "reason": "NO_USABLE_ROUTE_IN_DECLARED_SCENARIO",
           "limitations": [
             "SELF_DAMAGE_DISTANCE"
-          ]
+          ],
+          "burst_score": 0,
+          "contribution_kind": "AUXILIARY_ADDITION"
         },
         "anti_medium": {
           "mode_id": "EAT-700_P",
@@ -234101,14 +234292,16 @@
           ],
           "primary_index_factor": 1,
           "reference_index_factor": 1.25,
-          "calculated_score": 84.3,
+          "burst_score": 84.3,
+          "contribution_kind": "AUXILIARY_ADDITION",
+          "calculated_score": 24.47912885662432,
           "score_origin": "MANUAL_CALIBRATED",
           "calculated_state": "ENGINEERING_ESTIMATE"
         }
       },
       "endurance": {
         "state": "TOTAL_AMMO_DAMAGE",
-        "score": 0.77,
+        "score": 0.22359346642468242,
         "without_public_score": 0.77,
         "selected_mode": "EAT-700_P",
         "reference_id": "ar_23_liberator",
@@ -234271,7 +234464,9 @@
           },
           "mode_policy": "BEST_MODE_PER_AMMO_ACCOUNT; SUM_INDEPENDENT_FEEDS; SHARED_AMMUNITION_NEVER_ADDED_TWICE",
           "component_limits": "DOT_AND_FRAGMENT_POTENTIAL_REMAIN_SEPARATE; NO_ASSUMED_MULTIPLE_TARGETS_OR_PARTS"
-        }
+        },
+        "burst_score": 0.77,
+        "contribution_kind": "AUXILIARY_ADDITION"
       },
       "heavy_assessment": {
         "state": "UNRESOLVED",
@@ -234318,7 +234513,9 @@
         "conditional_only": false,
         "covered_targets": 0,
         "passed_pairs": 0,
-        "scope": "TWO_IDENTICAL_TARGETS_IN_20S; EACH_CASE_FULL_STOCK_RESET; THREE_TARGET_SAMPLE_ONLY"
+        "scope": "TWO_IDENTICAL_TARGETS_IN_20S; EACH_CASE_FULL_STOCK_RESET; THREE_TARGET_SAMPLE_ONLY",
+        "burst_score": null,
+        "contribution_kind": "AUXILIARY_ADDITION"
       },
       "demolition_assessment": {
         "state": "EXECUTED_INVENTORY",
@@ -234405,7 +234602,7 @@
           "basis": "SINGLE_COMPONENT_FORCE; DIRECT_OR_EXPLOSION_40_SUFFICIENT; NO_CROSS_HIT_SUM",
           "scope": "STRUCTURE_ELIGIBILITY; STOCK_AND_TIMING_SEPARATE"
         },
-        "score": 2.4,
+        "score": 0.6969147005444646,
         "score_lower_bound": false,
         "score_basis": "S_FIRST_CYCLE_HOLES_DIVIDED_BY_5; NO_LARGE_CD_REFILL; NO_SPEED_BONUS",
         "max_demolition_force": 30,
@@ -234560,16 +234757,33 @@
         "scope": "FIVE_DISTINCT_ORDINARY_HOLES; ONE_PAID_ACTION_PER_HOLE; NO_TRAVEL_DEADLINE",
         "caveats": [
           "INSIDE_ANY_30_FROM_ARCHIVED_MISSIONS_EQUIVALENCE; CURRENT_BUG_HOLE_PAGE_OMITS_THIS_BRANCH"
-        ]
+        ],
+        "burst_score": 2.4,
+        "contribution_kind": "AUXILIARY_ADDITION"
+      },
+      "expendable_profile": {
+        "launchers_per_drop": 2,
+        "cooldown_s": 133,
+        "call_in_s": 4.75,
+        "cooldown_variant": "With Morale Augmentation",
+        "call_in_variant": "Upgraded",
+        "cycle_s": 137.75,
+        "window_s": 20,
+        "source_url": "https://helldivers.wiki.gg/wiki/EAT-700_Expendable_Napalm",
+        "source_ref": "wiki:support_eat_700_incendiary@138248",
+        "launcher_window_share": 0.29038112522686027,
+        "heavy_pair_fraction_per_drop": null,
+        "timing_basis": "ENGINEERING_REFERENCE_WINDOW_OVER_COOLDOWN_PLUS_ARRIVAL",
+        "heavy_basis": "MEAN_FULL_DROP_AND_ONE_ROUND_SHORT; FINITE_PERSONAL_STOCK_FOR_ENCOUNTER"
       },
       "automatic_assessments": [],
       "calculated_scores": {
-        "chaff": 0.16,
+        "chaff": 0.046460980036297644,
         "close_defense": 0,
-        "anti_medium": 84.3,
+        "anti_medium": 24.47912885662432,
         "anti_heavy": null,
-        "endurance": 0.77,
-        "demolition": 2.4
+        "endurance": 0.22359346642468242,
+        "demolition": 0.6969147005444646
       },
       "manual_calibration": {
         "scores": {
@@ -251155,7 +251369,7 @@
           "basis": "USER_MINIMUM_HEAVY_PENETRATION; DIRECT_OR_EXPLOSION; STATUS_AP_DOES_NOT_QUALIFY",
           "scope": "ELIGIBILITY_ONLY; NOT_A_DAMAGE_TIME_OR_INVENTORY_GUARANTEE"
         },
-        "score": 78.73,
+        "score": 45,
         "score_basis": "HEAVY_PENETRATION_GATE_THEN_KNOWN_TWO_KILL_PERFORMANCE; NO_COVERAGE_DIVISOR",
         "score_lower_bound": false,
         "scored_targets": 3,
@@ -251164,7 +251378,9 @@
         "conditional_only": false,
         "covered_targets": 3,
         "passed_pairs": 3,
-        "scope": "TWO_IDENTICAL_TARGETS_IN_20S; EACH_CASE_FULL_STOCK_RESET; THREE_TARGET_SAMPLE_ONLY"
+        "scope": "TWO_IDENTICAL_TARGETS_IN_20S; EACH_CASE_FULL_STOCK_RESET; THREE_TARGET_SAMPLE_ONLY",
+        "calculated_score": 78.73,
+        "score_origin": "MANUAL_CALIBRATED"
       },
       "demolition_assessment": {
         "state": "KNOWN_ZERO",
@@ -251195,6 +251411,15 @@
         "anti_heavy": 78.73,
         "endurance": 62.51,
         "demolition": 0
+      },
+      "manual_calibration": {
+        "scores": {
+          "anti_heavy": 45
+        },
+        "mode": "auto",
+        "note": "按实战反馈将 MG-206 的反重贡献定为 45 分。需要其他装备再提供 15 分才能达到整套 60 分反重及格线。",
+        "updated_at": "2026-12-07T16:45:29.242Z",
+        "score_scale_id": "review-65-as-60"
       }
     },
     {
@@ -255172,7 +255397,7 @@
         "chaff": {
           "mode_id": "MLS-4X_P",
           "ratio": 0.2044462791437685,
-          "score": 2.51,
+          "score": 0.42273684210526313,
           "state": "ENGINEERING_ESTIMATE",
           "candidates": [
             {
@@ -255182,12 +255407,14 @@
             }
           ],
           "primary_index_factor": 1,
-          "reference_index_factor": 1
+          "reference_index_factor": 1,
+          "burst_score": 2.51,
+          "contribution_kind": "AUXILIARY_ADDITION"
         },
         "close_defense": {
           "mode_id": "MLS-4X_P",
           "ratio": 0.9297935103244838,
-          "score": 51.87,
+          "score": 8.735999999999999,
           "state": "ENGINEERING_ESTIMATE",
           "candidates": [
             {
@@ -255197,12 +255424,14 @@
             }
           ],
           "primary_index_factor": 1,
-          "reference_index_factor": 1.25
+          "reference_index_factor": 1.25,
+          "burst_score": 51.87,
+          "contribution_kind": "AUXILIARY_ADDITION"
         },
         "anti_medium": {
           "mode_id": "MLS-4X_P",
           "ratio": 2.6016241024107587,
-          "score": 96.46,
+          "score": 16.245894736842104,
           "state": "ENGINEERING_ESTIMATE",
           "candidates": [
             {
@@ -255212,12 +255441,14 @@
             }
           ],
           "primary_index_factor": 1,
-          "reference_index_factor": 1.25
+          "reference_index_factor": 1.25,
+          "burst_score": 96.46,
+          "contribution_kind": "AUXILIARY_ADDITION"
         }
       },
       "endurance": {
         "state": "TOTAL_AMMO_DAMAGE",
-        "score": 6.44,
+        "score": 1.0846315789473684,
         "without_public_score": 6.44,
         "selected_mode": "MLS-4X_P",
         "reference_id": "ar_23_liberator",
@@ -255534,7 +255765,9 @@
           },
           "mode_policy": "BEST_MODE_PER_AMMO_ACCOUNT; SUM_INDEPENDENT_FEEDS; SHARED_AMMUNITION_NEVER_ADDED_TWICE",
           "component_limits": "DOT_AND_FRAGMENT_POTENTIAL_REMAIN_SEPARATE; NO_ASSUMED_MULTIPLE_TARGETS_OR_PARTS"
-        }
+        },
+        "burst_score": 6.44,
+        "contribution_kind": "AUXILIARY_ADDITION"
       },
       "heavy_assessment": {
         "state": "PARTIAL_TARGET_ROUTES",
@@ -255590,7 +255823,23 @@
                   "completed": 2,
                   "bare_score": 101.68,
                   "route_factor": 1,
-                  "route_condition": "BOUND_STANDARD_ROUTE"
+                  "route_condition": "BOUND_STANDARD_ROUTE",
+                  "full_stock": {
+                    "score": 101.68,
+                    "ratio": 5.714285714285714,
+                    "pair_time_ms": 3500,
+                    "completed": 2,
+                    "window_status": "COMPLETED",
+                    "kills_in_window": 2
+                  },
+                  "one_round_short": {
+                    "score": 15,
+                    "ratio": 0.5,
+                    "completed": 1,
+                    "pair_failure": "AMMUNITION_EXHAUSTED",
+                    "window_status": "INSUFFICIENT",
+                    "kills_in_window": 1
+                  }
                 },
                 "public": {
                   "score": 101.68,
@@ -255599,7 +255848,23 @@
                   "completed": 2,
                   "bare_score": 101.68,
                   "route_factor": 1,
-                  "route_condition": "BOUND_STANDARD_ROUTE"
+                  "route_condition": "BOUND_STANDARD_ROUTE",
+                  "full_stock": {
+                    "score": 101.68,
+                    "ratio": 5.714285714285714,
+                    "pair_time_ms": 3500,
+                    "completed": 2,
+                    "window_status": "COMPLETED",
+                    "kills_in_window": 2
+                  },
+                  "one_round_short": {
+                    "score": 15,
+                    "ratio": 0.5,
+                    "completed": 1,
+                    "pair_failure": "AMMUNITION_EXHAUSTED",
+                    "window_status": "INSUFFICIENT",
+                    "kills_in_window": 1
+                  }
                 }
               }
             }
@@ -255655,7 +255920,23 @@
                   "completed": 2,
                   "bare_score": 101.68,
                   "route_factor": 1,
-                  "route_condition": "BOUND_STANDARD_ROUTE"
+                  "route_condition": "BOUND_STANDARD_ROUTE",
+                  "full_stock": {
+                    "score": 101.68,
+                    "ratio": 5.714285714285714,
+                    "pair_time_ms": 3500,
+                    "completed": 2,
+                    "window_status": "COMPLETED",
+                    "kills_in_window": 2
+                  },
+                  "one_round_short": {
+                    "score": 15,
+                    "ratio": 0.5,
+                    "completed": 1,
+                    "pair_failure": "AMMUNITION_EXHAUSTED",
+                    "window_status": "INSUFFICIENT",
+                    "kills_in_window": 1
+                  }
                 },
                 "public": {
                   "score": 101.68,
@@ -255664,7 +255945,23 @@
                   "completed": 2,
                   "bare_score": 101.68,
                   "route_factor": 1,
-                  "route_condition": "BOUND_STANDARD_ROUTE"
+                  "route_condition": "BOUND_STANDARD_ROUTE",
+                  "full_stock": {
+                    "score": 101.68,
+                    "ratio": 5.714285714285714,
+                    "pair_time_ms": 3500,
+                    "completed": 2,
+                    "window_status": "COMPLETED",
+                    "kills_in_window": 2
+                  },
+                  "one_round_short": {
+                    "score": 15,
+                    "ratio": 0.5,
+                    "completed": 1,
+                    "pair_failure": "AMMUNITION_EXHAUSTED",
+                    "window_status": "INSUFFICIENT",
+                    "kills_in_window": 1
+                  }
                 }
               }
             }
@@ -255720,7 +256017,23 @@
                   "completed": 2,
                   "bare_score": 101.68,
                   "route_factor": 1,
-                  "route_condition": "BOUND_STANDARD_ROUTE"
+                  "route_condition": "BOUND_STANDARD_ROUTE",
+                  "full_stock": {
+                    "score": 101.68,
+                    "ratio": 5.714285714285714,
+                    "pair_time_ms": 3500,
+                    "completed": 2,
+                    "window_status": "COMPLETED",
+                    "kills_in_window": 2
+                  },
+                  "one_round_short": {
+                    "score": 15,
+                    "ratio": 0.5,
+                    "completed": 1,
+                    "pair_failure": "AMMUNITION_EXHAUSTED",
+                    "window_status": "INSUFFICIENT",
+                    "kills_in_window": 1
+                  }
                 },
                 "public": {
                   "score": 101.68,
@@ -255729,7 +256042,23 @@
                   "completed": 2,
                   "bare_score": 101.68,
                   "route_factor": 1,
-                  "route_condition": "BOUND_STANDARD_ROUTE"
+                  "route_condition": "BOUND_STANDARD_ROUTE",
+                  "full_stock": {
+                    "score": 101.68,
+                    "ratio": 5.714285714285714,
+                    "pair_time_ms": 3500,
+                    "completed": 2,
+                    "window_status": "COMPLETED",
+                    "kills_in_window": 2
+                  },
+                  "one_round_short": {
+                    "score": 15,
+                    "ratio": 0.5,
+                    "completed": 1,
+                    "pair_failure": "AMMUNITION_EXHAUSTED",
+                    "window_status": "INSUFFICIENT",
+                    "kills_in_window": 1
+                  }
                 }
               }
             }
@@ -255752,7 +256081,7 @@
           "basis": "USER_MINIMUM_HEAVY_PENETRATION; DIRECT_OR_EXPLOSION; STATUS_AP_DOES_NOT_QUALIFY",
           "scope": "ELIGIBILITY_ONLY; NOT_A_DAMAGE_TIME_OR_INVENTORY_GUARANTEE"
         },
-        "score": 101.68,
+        "score": 8.210526315789474,
         "score_basis": "HEAVY_PENETRATION_GATE_THEN_KNOWN_TWO_KILL_PERFORMANCE; NO_COVERAGE_DIVISOR",
         "score_lower_bound": false,
         "scored_targets": 3,
@@ -255760,8 +256089,12 @@
         "coverage_status": "COMPLETE_SAMPLE",
         "conditional_only": false,
         "covered_targets": 3,
-        "passed_pairs": 3,
-        "scope": "TWO_IDENTICAL_TARGETS_IN_20S; EACH_CASE_FULL_STOCK_RESET; THREE_TARGET_SAMPLE_ONLY"
+        "passed_pairs": 0,
+        "stock_policy": "FULL_AND_ONE_ROUND_SHORT",
+        "full_stock_passed_pairs": 3,
+        "scope": "TWO_IDENTICAL_TARGETS_IN_20S; EACH_CASE_FULL_STOCK_RESET; THREE_TARGET_SAMPLE_ONLY",
+        "burst_score": 101.68,
+        "contribution_kind": "AUXILIARY_ADDITION"
       },
       "demolition_assessment": {
         "state": "EXECUTED_INVENTORY",
@@ -255811,7 +256144,7 @@
           "basis": "SINGLE_COMPONENT_FORCE; DIRECT_OR_EXPLOSION_40_SUFFICIENT; NO_CROSS_HIT_SUM",
           "scope": "STRUCTURE_ELIGIBILITY; STOCK_AND_TIMING_SEPARATE"
         },
-        "score": 38.4,
+        "score": 6.467368421052631,
         "score_lower_bound": false,
         "score_basis": "S_FIRST_CYCLE_HOLES_DIVIDED_BY_5; NO_LARGE_CD_REFILL; NO_SPEED_BONUS",
         "max_demolition_force": 30,
@@ -255929,16 +256262,33 @@
         "scope": "FIVE_DISTINCT_ORDINARY_HOLES; ONE_PAID_ACTION_PER_HOLE; NO_TRAVEL_DEADLINE",
         "caveats": [
           "INSIDE_ANY_30_FROM_ARCHIVED_MISSIONS_EQUIVALENCE; CURRENT_BUG_HOLE_PAGE_OMITS_THIS_BRANCH"
-        ]
+        ],
+        "burst_score": 38.4,
+        "contribution_kind": "AUXILIARY_ADDITION"
+      },
+      "expendable_profile": {
+        "launchers_per_drop": 1,
+        "cooldown_s": 114,
+        "call_in_s": 4.75,
+        "cooldown_variant": "With Morale Augmentation",
+        "call_in_variant": "Upgraded",
+        "cycle_s": 118.75,
+        "window_s": 20,
+        "source_url": "https://helldivers.wiki.gg/wiki/MLS-4X_Commando",
+        "source_ref": "wiki:support_mls_4x_commando@139051",
+        "launcher_window_share": 0.16842105263157894,
+        "heavy_pair_fraction_per_drop": 0.75,
+        "timing_basis": "ENGINEERING_REFERENCE_WINDOW_OVER_COOLDOWN_PLUS_ARRIVAL",
+        "heavy_basis": "MEAN_FULL_DROP_AND_ONE_ROUND_SHORT; FINITE_PERSONAL_STOCK_FOR_ENCOUNTER"
       },
       "automatic_assessments": [],
       "calculated_scores": {
-        "chaff": 2.51,
-        "close_defense": 51.87,
-        "anti_medium": 96.46,
-        "anti_heavy": 101.68,
-        "endurance": 6.44,
-        "demolition": 38.4
+        "chaff": 0.42273684210526313,
+        "close_defense": 8.735999999999999,
+        "anti_medium": 16.245894736842104,
+        "anti_heavy": 8.210526315789474,
+        "endurance": 1.0846315789473684,
+        "demolition": 6.467368421052631
       }
     },
     {
@@ -256114,22 +256464,28 @@
         "chaff": {
           "state": "UNRESOLVED",
           "score": null,
-          "reason": "NO_COMPARABLE_ROLE_MEASUREMENT"
+          "reason": "NO_COMPARABLE_ROLE_MEASUREMENT",
+          "burst_score": null,
+          "contribution_kind": "AUXILIARY_ADDITION"
         },
         "close_defense": {
           "state": "UNRESOLVED",
           "score": null,
-          "reason": "NO_COMPARABLE_ROLE_MEASUREMENT"
+          "reason": "NO_COMPARABLE_ROLE_MEASUREMENT",
+          "burst_score": null,
+          "contribution_kind": "AUXILIARY_ADDITION"
         },
         "anti_medium": {
           "state": "UNRESOLVED",
           "score": null,
-          "reason": "NO_COMPARABLE_ROLE_MEASUREMENT"
+          "reason": "NO_COMPARABLE_ROLE_MEASUREMENT",
+          "burst_score": null,
+          "contribution_kind": "AUXILIARY_ADDITION"
         }
       },
       "endurance": {
         "state": "TOTAL_AMMO_DAMAGE",
-        "score": 3,
+        "score": 0.3413940256045519,
         "without_public_score": 3,
         "selected_mode": "nominal:SOLO_SILO_E",
         "reference_id": "ar_23_liberator",
@@ -256278,7 +256634,9 @@
           },
           "mode_policy": "BEST_MODE_PER_AMMO_ACCOUNT; SUM_INDEPENDENT_FEEDS; SHARED_AMMUNITION_NEVER_ADDED_TWICE",
           "component_limits": "DOT_AND_FRAGMENT_POTENTIAL_REMAIN_SEPARATE; NO_ASSUMED_MULTIPLE_TARGETS_OR_PARTS"
-        }
+        },
+        "burst_score": 3,
+        "contribution_kind": "AUXILIARY_ADDITION"
       },
       "heavy_assessment": {
         "state": "UNRESOLVED",
@@ -256333,6 +256691,8 @@
         "covered_targets": 0,
         "passed_pairs": 0,
         "scope": "TWO_IDENTICAL_TARGETS_IN_20S; EACH_CASE_FULL_STOCK_RESET; THREE_TARGET_SAMPLE_ONLY",
+        "burst_score": null,
+        "contribution_kind": "AUXILIARY_ADDITION",
         "calculated_score": null,
         "score_origin": "MANUAL_CALIBRATED"
       },
@@ -256502,8 +256862,25 @@
         "caveats": [
           "INSIDE_ANY_30_FROM_ARCHIVED_MISSIONS_EQUIVALENCE; CURRENT_BUG_HOLE_PAGE_OMITS_THIS_BRANCH"
         ],
-        "calculated_score": 2.4,
+        "burst_score": 2.4,
+        "contribution_kind": "AUXILIARY_ADDITION",
+        "calculated_score": 0.2731152204836415,
         "score_origin": "MANUAL_CALIBRATED"
+      },
+      "expendable_profile": {
+        "launchers_per_drop": 1,
+        "cooldown_s": 171,
+        "call_in_s": 4.75,
+        "cooldown_variant": "With Morale Augmentation",
+        "call_in_variant": "Upgraded",
+        "cycle_s": 175.75,
+        "window_s": 20,
+        "source_url": "https://helldivers.wiki.gg/wiki/MS-11_Solo_Silo",
+        "source_ref": "wiki:support_ms_11_missile_silo@136642",
+        "launcher_window_share": 0.11379800853485064,
+        "heavy_pair_fraction_per_drop": null,
+        "timing_basis": "ENGINEERING_REFERENCE_WINDOW_OVER_COOLDOWN_PLUS_ARRIVAL",
+        "heavy_basis": "MEAN_FULL_DROP_AND_ONE_ROUND_SHORT; FINITE_PERSONAL_STOCK_FOR_ENCOUNTER"
       },
       "automatic_assessments": [],
       "calculated_scores": {
@@ -256511,8 +256888,8 @@
         "close_defense": null,
         "anti_medium": null,
         "anti_heavy": null,
-        "endurance": 3,
-        "demolition": 2.4
+        "endurance": 0.3413940256045519,
+        "demolition": 0.2731152204836415
       },
       "manual_calibration": {
         "scores": {
@@ -291257,14 +291634,14 @@
     "shared/hd2-loadout/assessment-v2/formulas.mjs": "1de5891c979bb968a58758d45d2db1409393cd85c555591049f211335a1fd492",
     "shared/hd2-loadout/assessment-v2/handling.mjs": "dcb6cdedd17b9807800b6e9805d9ebbcf48c011896a257b6f07ef608f0c334a5",
     "shared/hd2-loadout/assessment-v2/timing.mjs": "225ed846e30124dc522e6e0bcda1c84b25fb5ef084fa4244d86ac803db26846e",
-    "shared/hd2-loadout/assessment-v2/strategic.mjs": "7b09fbf57a88dbc14545729185e0a39a631619b0056d98ee50c5b7a5e5200ae1",
+    "shared/hd2-loadout/assessment-v2/strategic.mjs": "094c95253c9ebf760171a271952462ebb39b6f15d9c45d0995c5b01b7e080fa0",
     "shared/hd2-loadout/assessment-v2/service-modes.mjs": "6eefae07134a1d3d9d8d0a5bb42366d39f62422083eb76183fbab4638da28f17",
     "shared/hd2-loadout/assessment-v2/area.mjs": "3d021b64b2cfb413f680d00af0d17652f0dbd44ec43711963851fac49868aa9d",
     "shared/hd2-loadout/assessment-v2/fragments.mjs": "392bcfa1cd69ce9efd16cd8352af54c102671bcedd72596ff9abdccf3985773c",
     "shared/hd2-loadout/assessment-v2/utility.mjs": "e71f0e7d13595e9a72665677a186def170e84b7f3568a0d954e97a6f6d5bccb6",
     "shared/hd2-loadout/assessment-v2/integration-inputs.json": "4199c7b9ddd12d65ba3d211fbdb8d5a1e0568999a28f869bf57916eda57924c0",
     "shared/hd2-loadout/assessment-v2/cloud.mjs": "5497cf930d8ed181ad7ff0a4908a34f9d2f30e62980f41396d93ad2d3d59b1fb",
-    "shared/hd2-loadout/assessment-v2/resources.mjs": "e6929c005d686fa3154af7f5cc5aa5e1c7c54f3e41b6abab532a65a39d9115ad",
+    "shared/hd2-loadout/assessment-v2/resources.mjs": "1409e2541da1bfb995a0c1909068ff3b0133e1618b09542b59e1d00b4213d49a",
     "shared/hd2-loadout/assessment-v2/blast-routes.json": "daf2673df39e13263178ce39320e607511b607c9c9ace6d17d5dec9bcd505e77",
     "shared/hd2-loadout/assessment-v2/blast-routes.mjs": "d85bf15dd74fad7d3983cb6aff9e037ebb054583f6d737566af9334071ad5748",
     "shared/hd2-loadout/assessment-v2/medium-routes.json": "1351134417010fac0f92aca9f21190b741e2565c875c1c5562a8e1739c0c6153",
@@ -291275,19 +291652,20 @@
     "docs/ai/assessment-v2-mechanisms-20261028/gaps/mode-and-stock-bindings.json": "52135ad87d1b57c81796f4beb6834ed0a300af8281690a59a33d7590e9c638db",
     "shared/hd2-loadout/assessment-v2/medium-resolution.json": "902d53ac77972935cb8aa06768d2762ce94972d47105e7f00122a21798fd696b",
     "shared/hd2-loadout/assessment-v2/medium-resolution.mjs": "ec035411caffef811e1d81e4b6e1e05252ac3512a8283f41824ff89de4a10a57",
-    "shared/hd2-loadout/assessment-v2/engagement.mjs": "91ffe42f86941537d17f1879543af37aeb799fe8b2e1a2fad84aca735fcf16aa",
+    "shared/hd2-loadout/assessment-v2/engagement.mjs": "5e1ec125a2514845e45911d4a8b6f31569057b81da7c2bbfbcfc1522ccc4de85",
     "shared/hd2-loadout/assessment-v2/mechanisms.mjs": "9ad118cf4286c0c38dd049f47779ad05840b52d2b34326524c11d75ad62f4bee",
     "shared/hd2-loadout/assessment-v2/coverage.mjs": "9aed2169f02b8dfd1f0c453eb9ae597ede80cd9ce44fa94314bee63167254859",
     "shared/hd2-loadout/assessment-v2/mounted.mjs": "aeeda2e3d0b336be0703b8bceec13784f57cf03ec59bb16f6176120e94a27dfa",
     "shared/hd2-loadout/assessment-v2/endurance.mjs": "f88117238fa0691fde59dd2d8e3b91bdd043e8a5ef7fe345c5d86e61a0f8b037",
-    "shared/hd2-loadout/assessment-v2/equipment-review.mjs": "58be58919511b9f09c7f3e87de8d8d2d95b3b01a8b218da435f07abd6d576a5a",
+    "shared/hd2-loadout/assessment-v2/equipment-review.mjs": "8f28f4e246a67de0f63b9e42c5eb5f0ca1dbd6c015f782df59871e6a973c495a",
     "shared/hd2-loadout/assessment-v2/demolition.mjs": "ce257117f8c73c7f33a10917fa8d35d081dcfc239c7aee2a7988022fe6aee75e",
     "shared/hd2-loadout/assessment-v2/heavy-eligibility.mjs": "d2356f2b4430bc657ebb6bc63cee28a9d38550d4087b8b4987f3b4b8e5484754",
-    "shared/hd2-loadout/assessment-v2/manual-scores.mjs": "8c791e0ab91077e009cb922e953d7e748ca21b2cc0c9415cafbf2de4f9914822",
-    "shared/hd2-loadout/assessment-v2/manual-scores.json": "3bbe8e21bf214b38faab006fdaddc41a4905aff6c12a479d0847724bb475e34b",
+    "shared/hd2-loadout/assessment-v2/expendable.mjs": "7192eb186e4b0f071f880b013a3162e1376d541e0cd717e61e5c786553669c37",
+    "shared/hd2-loadout/assessment-v2/manual-scores.mjs": "a02ac3aa3467983ed01c188f029ba4f259a006630e269e6b7bc1efac44325796",
+    "shared/hd2-loadout/assessment-v2/manual-scores.json": "eee0def2e845e994e0d8e2a56e23922c89ff6c8df8f90214db0cd0c749ce95f0",
     "shared/hd2-loadout/assessment-v2/dimension-scores.mjs": "8d3fe37edce631369decda46667105498d30b12911819d7e890e105225c85776",
     "shared/hd2-loadout/assessment-v2/endurance-total.mjs": "e7ce041decf361dc16c6e6c4d953c32f6dd61e86ba9719f1fbfe2bf66e6944cc",
-    "shared/hd2-loadout/assessment-v2/loadout-endurance.mjs": "da3367882944e34ff2c3456af47bb5bf1e69788b32ae70a4438834666aab9b79",
+    "shared/hd2-loadout/assessment-v2/loadout-endurance.mjs": "405c39f9ef73fd4b74b5e5c0cf1cd3da1646dc29311b2c75618a0e70a118c5f8",
     "shared/hd2-loadout/assessment-v2/score-exclusions.mjs": "adc12116308a68959366e5c8606bc74909b1558d390b301e70f114cd791914bf",
     "shared/hd2-loadout/calibration/practical/endurance-capacity.mjs": "d3f6de602380e5cb550c0c42192d03818b70c8ec57b1b9daec91d5fda706eb5b",
     "shared/hd2-loadout/calibration/practical/attack-mode-core.mjs": "61ccd280d5d10f0ca9c014d2672f7b1757d0cde8e68f8cc3459e4e646a1bdd79",
@@ -291299,8 +291677,8 @@
   "manual_calibration": {
     "schema": 1,
     "path": "shared/hd2-loadout/assessment-v2/manual-scores.json",
-    "edited_equipment": 75,
-    "history_entries": 96,
+    "edited_equipment": 77,
+    "history_entries": 100,
     "scope": "SCORE_AND_CONTRIBUTION_MODE_ONLY; NO_DAMAGE_INVENTORY_LEGALITY_OR_PHYSICAL_GATE_OVERRIDE"
   }
 }

@@ -18,6 +18,10 @@ function details(r,laserSensitivity,model) {
   const final=v=>score(contributionScore(v.score,v.score_origin,model.scenario.score_scale));
   const points=v=>score(rescaleScore(v,model.scenario.score_scale));
   parts.push('<section data-manual-summary hidden></section>');
+  if(r.expendable_profile){
+    const p=r.expendable_profile;
+    parts.push(`<h3>次抛战备加值</h3><p>每次投送 ${esc(p.launchers_per_drop)} 件，资料冷却 ${esc(p.cooldown_s)} 秒，到货 ${esc(p.call_in_s)} 秒。按 ${esc(p.window_s)} 秒比较窗折算各项加值。反重额外比较整批满弹与少一发时能处理的目标数，手持双重甲检查独立执行。常驻枪械单独计算续航。人工填写的分数直接作为最终加值。</p>`);
+  }
   if(r.child_assessments?.length){
     parts.push('<h3>爆炸子弹药：条件伤害与接入状态</h3><p>下表单颗爆伤用于核对组件。已接入的空爆采用声明散布圆盘，按每个子弹落点到目标的距离计算爆伤、穿甲和外圈衰减，母弹不重复计入。散布半径与时序包含待验收工程参数，不代表全部子弹命中同一个部位；其他未绑定模式仍仅作诊断。</p>');
     parts.push(table(['父模式 / 目标部位','发射子弹数','单颗条件爆伤','每次原弹成本','时序与散布'],r.child_assessments.flatMap(a=>a.targets.map(t=>[
@@ -150,9 +154,17 @@ function details(r,laserSensitivity,model) {
       v.contact_ms===null?'仅直击':seconds(v.contact_ms),points(v.scores.chaff),points(v.scores.close_defense),seconds(v.close_neutralized_ms)])));
   }
   parts.push('<h3>反重</h3>');
+  for (const c of model.scenario.heavy_pair_confirmations ?? []) {
+    if (c.equipment_id === r.equipment_id) {
+      const targets = c.target_ids.map(id => targetNames[id] ?? id).join('、');
+      parts.push(`<p>按实战反馈，起始携带 ${c.starting_rounds} 枚可通过 ${c.window_seconds} 秒双重甲检查，适用于${esc(targets)}的同种或混合组合。具体击杀耗时和耗弹量未记录。</p>`);
+    }
+  }
   parts.push(`<p>反重分：<span data-effective-score="anti_heavy">${final(h)}</span>。直击或爆炸先达到重穿门槛（当前数据AP4），低于门槛默认0；附带火毒的穿甲与特殊轻甲弱点不能绕过门槛，用户明确确认的稳定反重手段单独保留。达到门槛后按两只20秒的实际用时与库存评分，穿甲本身不保证及格。已知样本取平均，覆盖${h.scored_targets??'—'}/${h.total_targets??'—'}类另列，不能代表所有重甲都能处理。以下为自动计算依据；人工校准只替换显示及计分值。</p>`);
   if(h.eligibility)parts.push(`<p>已知直击/爆炸最高AP：${esc(h.eligibility.max_penetration)}；${h.eligibility.state==='BELOW_THRESHOLD'?'低于重穿，常规反重为0':h.eligibility.state==='ELIGIBLE'?'具备参与反重计算的条件':'穿甲资料仍待补'}。</p>`);
   if(h.incidental_routes?.length)parts.push('<p>以下是仍能处理特定弱点的战例，仅作说明，不计反重分，也不用于整套反重过线。</p>',table(['目标','条件','每只耗弹'],h.incidental_routes.map(x=>[targetNames[x.target_id],x.condition,x.rounds])));
+  if(h.stock_policy)parts.push(table(['20秒内能处理的重甲','手持满弹','同一件少一发'],
+    h.cases.map(c=>[targetNames[c.target_id],c.best?.scoring.initial.full_stock?.kills_in_window,c.best?.scoring.initial.one_round_short?.kills_in_window])));
   if(h.cases)parts.push(table(['目标（两只/20秒）','每只耗弹','打点条件','仅满弹','一盒公共','一盒条件下耗时'],h.cases.map(c=>[
     targetNames[c.target_id],c.best?.route.rounds,c.best?.route.condition??'暂无已接入路线',status[c.best?.initial.status]??'待接',status[c.best?.public.status]??'待接',seconds(c.best?.public.elapsed_ms)])));
   if(h.cases)parts.push(table(['反重目标','仅满弹分','一盒公共分','完整两只耗时（不截断20秒）'],h.cases.map(c=>[
@@ -213,11 +225,12 @@ function routineEnduranceReview(model,results) {
   const name=id=>model.equipment.find(r=>r.equipment_id===id)?.name??id??'待定';
   const percent=n=>Number.isFinite(n)?(n*100).toFixed(1)+'%':'待补';
   const rows=results.filter(r=>r.endurance_assessment);
-  return '<section id="loadout-endurance-review"><h2>整套常驻续航：按职责能力分＋续航分加权</h2>'
+  return '<section id="loadout-endurance-review"><h2>整套续航与有限弹药</h2>'
     +'<p>每项职责只纳入该项能力分A大于0的常驻武器；权重＝(A＋单件续航E)÷Σ(A＋E)，枪械职责续航＝Σ(权重×E)。原始显示分先相加再归一化，不再混合五五开权重。该项能力为0的武器不占分母；全空或全枪续航0时得0。各项再加上手雷该项加值×手雷续航分/100。整套常态续航＝清杂续航×50%＋近防续航×35%＋反中续航×15%，最高100分。能力分使用完整的当前显示值，不在60处截断；低续航武器参与该职责越多，对平均分的下调越明显。这是按能力推定分工，不是实测用弹比例。</p>'
     +'<p>常驻武器的人工续航值参与上述加权，整件加值模式也不额外直接加一次续航。近战、手雷、红绿、载具、自动背包及明确预留反重的武器不进入常驻平均；手雷按各职责加值×手雷续航分/100补充续航。补包或补车将最终续航补到至少100，两者不重复加分；真实有限弹药、互斥、20秒双重甲、五洞和近防安全仍单独检查。三项职责续航不分别设60分线，整套最终续航须达到50，其余五维须达到60。</p>'
-    +'<p class="note">下表是当前保存数据的计算结果。修改人工评分后刷新页面可查看重算结果。<a href="/docs/loadout-v3-endurance-algorithm.md">查看公式与边界说明</a></p>'
-    +table(['示例配装','清杂续航（50%）','近防续航（35%）','反中续航（15%）','常态汇总','最终续航'],rows.map(r=>[
+    +'<p>没有补包或补车时，取职责估分、首次取箱前的波数分和含一盒公共补给的波数分的平均值。两段波数分别以 2 波和 3 波对应 50 分。四波封顶只提供下限。缺少可靠路线或全部常驻枪续航已人工指定时保留职责估分。</p>'
+    +'<p class="note">修改人工评分后刷新页面可查看重算结果。<a href="/docs/loadout-v3-endurance-algorithm.md">查看公式与边界说明</a></p>'
+    +table(['示例配装','清杂续航（50%）','近防续航（35%）','反中续航（15%）','整套基础分','最终续航'],rows.map(r=>[
       r.name,...['chaff','close_defense','anti_medium'].map(role=>score(r.endurance_assessment.roles[role].score)),
       score(r.endurance_assessment.score),score(r.dimensions.endurance.score)]))
     +rows.map(r=>'<details><summary>'+esc(r.name)+'：计算明细</summary>'
@@ -227,6 +240,7 @@ function routineEnduranceReview(model,results) {
       +table(['手雷','续航分','清杂加值／折算','近防加值／折算','反中加值／折算','合成补充'],r.endurance_assessment.grenade_items.map(g=>[
         name(g.equipment_id),score(g.endurance_score),...['chaff','close_defense','anti_medium'].map(role=>score(g.roles[role].ability)+' / '+score(g.roles[role].bonus)),score(g.value)]))
       +`<p>枪械合成${score(r.endurance_assessment.routine_score)}＋手雷补充${score(r.endurance_assessment.grenade_bonus)}，常态合成最高100分。</p>`
+      +(r.endurance_assessment.resource_adjustment ? `<p>首次取箱前完成 ${score(r.endurance_assessment.resource_adjustment.carried_waves)} 波，含公共补给共完成 ${score(r.endurance_assessment.resource_adjustment.public_waves)} 波。</p>` : '')
       +(r.dimensions.endurance.supply_adjustment?'<p>携带补包或补车，末尾将最终续航补到至少100分。':'<p>未触发补包/补车最终分修正。')+'未知能力或续航不从分母中静默删去；真实有限资源单独检查，不按这个分数发放弹药。</p></details>').join('')+'</section>';
 }
 export function renderSixDimensions(model,records,laserSensitivity=[],results=[]) {
@@ -238,7 +252,7 @@ export function renderSixDimensions(model,records,laserSensitivity=[],results=[]
   const editorData=JSON.stringify(records.map(x=>{const r=model.equipment.find(r=>r.equipment_id===x.id);
     return {id:x.id,name:r.name,base:Object.fromEntries(Object.entries(r.calculated_scores).map(([k,v])=>[k,rescaleScore(v,model.scenario.score_scale)])),
       score_scale_id:model.scenario.score_scale?.id,default_kinds:Object.fromEntries(SCORE_ROLES.map(role=>[role,contributionKind(r,role,{automatic:true})])),
-      locks:lockedScoreRoles(r),cells:x.calculated_cells};})).replaceAll('<','\\u003c');
+      ...(r.expendable_profile?{expendable:true}:{}),locks:lockedScoreRoles(r),cells:x.calculated_cells};})).replaceAll('<','\\u003c');
   return `<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>七槽配装 · 六维验收</title><style>
   :root{color-scheme:dark}body{margin:0;background:#11151b;color:#e6edf3;font:15px/1.6 system-ui,"Microsoft YaHei",sans-serif}main{max-width:1600px;margin:32px auto;padding:0 24px}h1{font-size:26px}h2,h3{font-size:18px}p{max-width:1200px}.note,small{color:#a5b3c2}input,select,button{font:inherit;background:#1c2633;color:inherit;border:1px solid #44556a;border-radius:6px;padding:8px}input{width:min(420px,60vw)}button{cursor:pointer}button.expand{background:transparent;border:0;text-align:left;padding:0}small{display:block;font-size:12px}.filters{position:sticky;top:0;z-index:3;background:#11151b;padding:12px 0;display:flex;gap:12px;align-items:center}.scroll{overflow:auto}table{border-collapse:collapse;width:100%}th,td{border-bottom:1px solid #303b4a;padding:11px 12px;text-align:left;vertical-align:top}thead{background:#202c3a}#pool{min-width:1150px}#pool>tbody>tr:first-child:hover{background:#192332}.detail>td{background:#17212d;padding:20px}.detail table{font-size:14px}.detail th{color:#b9d4f3}[hidden]{display:none!important}.pill{color:#f5d884}a{color:#8ac9ff}
   .edit{font-size:12px;margin-top:8px;padding:2px 8px;display:block}.manual-value{color:#8ee3bb}dialog{width:min(700px,90vw);border:1px solid #52677e;border-radius:12px;background:#17212d;color:inherit;padding:24px}dialog::backdrop{background:#0009}#score-fields{display:grid;grid-template-columns:1fr 1fr;gap:14px}.score-field{display:flex;flex-direction:column;gap:6px}.score-field input{width:auto}.score-field small{font-size:12px}textarea{width:100%;box-sizing:border-box;background:#11151b;color:inherit;border:1px solid #52677e;font:inherit}dialog .actions{display:flex;gap:10px;justify-content:flex-end;margin-top:20px}#score-editor-status{min-height:48px}button:disabled{opacity:.5}input:disabled{opacity:.5}.manual-tools{display:flex;gap:16px;align-items:center;flex-wrap:wrap}@media(max-width:600px){#score-fields{grid-template-columns:1fr}.filters{flex-wrap:wrap}}

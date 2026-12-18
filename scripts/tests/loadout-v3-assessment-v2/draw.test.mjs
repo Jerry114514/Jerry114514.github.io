@@ -11,6 +11,18 @@ const kit={primary:'plas_1_scorcher',secondary:'gp_20_ultimatum',grenade:'g_48_g
   stratagems:['support_spear','backpack_b_1_supply_pack','deployable_gas_mines','deployable_flame_sentry']};
 function finish(task,evaluate){for(let i=0;i<3000;i++){const v=stepAssessmentDraw(task,evaluate);if(v.status!=='SEARCHING')return v;}assert.fail('No result within test budget');}
 
+test('a locked seven-slot draw can rely on the equipped G-60 for double heavies', () => {
+  const locks = {primary: 'sg_225ie_breaker_incendiary', secondary: 'p_44_mist', grenade: 'g_60_anti_tank_seeker',
+    stratagems: ['orbital_gatling_barrage', 'orbital_laser', 'support_eat_411_leveller', 'orbital_120mm_he_barrage']};
+  const draw = finish(beginAssessmentDraw(model, catalog, {seed: 1, constraints: {locks}}));
+  assert.equal(draw.status, 'ASSESSMENT_PASS');
+  assert.deepEqual(draw.loadout, locks);
+  assert.equal(draw.gates.heavy_pair.status, 'PASS');
+  const disabled = evaluateAssessment(locks, model, catalog, {disabled_contributions: [locks.grenade]});
+  assert.equal(disabled.gates.heavy_pair.status, 'UNKNOWN');
+  assert.equal(disabled.acceptance_ready, false);
+});
+
 test('repaired draws repeat with a seed; accepted kits use the actual current evaluator',()=>{
   const run=()=>finish(beginAssessmentDraw(model,catalog,{seed:42}));
   const a=run(),b=run();assert.deepEqual(a,b);
