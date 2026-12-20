@@ -2,10 +2,10 @@
  "source": "arrowhead_official",
  "language": "zh-Hans",
  "war_id": 801,
- "retrieved_at": "2026-12-20T08:16:02Z",
- "war_time_seconds": 89813580,
+ "retrieved_at": "2026-12-20T08:31:02Z",
+ "war_time_seconds": 89814480,
  "source_urls": {
-  "news": "https://api.live.prod.thehelldiversgame.com/api/NewsFeed/801?fromTimestamp=88603980&maxEntries=100",
+  "news": "https://api.live.prod.thehelldiversgame.com/api/NewsFeed/801?fromTimestamp=88604880&maxEntries=100",
   "events": "https://api.live.prod.thehelldiversgame.com/api/WarSeason/801/Status",
   "assignments": "https://api.live.prod.thehelldiversgame.com/api/v2/Assignment/War/801"
  },
@@ -135,10 +135,10 @@
   {
    "id32": 2806738706,
    "title": "重要指令",
-   "original": "Hold Emeria and complete the required number of missions on worlds unlawfully stolen by Automatons in order to destroy the enemy armada and decisively end their biomass harvesting operations.",
+   "original": "守住埃梅里亚，在被机器人非法窃取的星球上完成指定数量的任务，摧毁敌方舰队，彻底终结它们正在进行的生物质采集行动。",
    "translated": "守住埃梅里亚，在被机器人非法窃取的星球上完成指定数量的任务，摧毁敌方舰队，彻底终结它们正在进行的生物质采集行动。",
    "raw_message": "守住埃梅里亚，在被机器人非法窃取的星球上完成指定数量的任务，摧毁敌方舰队，彻底终结它们正在进行的生物质采集行动。",
-   "official_zh": true,
+   "official_zh": false,
    "tasks": [
     {
      "type": 13,
@@ -181,9 +181,9 @@
    ],
    "progress": [
     1,
-    7339967
+    7354696
    ],
-   "expires_in": 96683
+   "expires_in": 95773
   }
  ],
  "global_events": [
@@ -290,10 +290,10 @@
  "source_status": {
   "source": "arrowhead_official",
   "language": "zh-Hans",
-  "source_version": "2026-12-20T08:16:02Z",
+  "source_version": "2026-12-20T08:31:02Z",
   "war_id": 801,
-  "war_time_seconds": 89813580,
-  "last_success_at": "2026-12-20T08:16:02Z",
+  "war_time_seconds": 89814480,
+  "last_success_at": "2026-12-20T08:31:02Z",
   "stale": false
  }
 }
