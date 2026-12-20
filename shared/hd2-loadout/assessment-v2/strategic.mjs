@@ -19,6 +19,7 @@ const pick = (item, key, variants) => {
   }
   return null;
 };
+export {pick as stratagemTableValue};
 
 // Field-specific upgrade choices, preserving the source row. A generic Upgraded
 // ammo/uses row is not used to guess an all-module CD or a second independent field.

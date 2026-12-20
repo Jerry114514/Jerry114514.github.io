@@ -18,7 +18,7 @@ const examples = [
     stratagems: ['support_mg_43_machine_gun', 'backpack_b_1_supply_pack', 'eagle_airstrike', 'orbital_gas_strike']},
   {name: '互斥：无后座的弹药背包与补包', primary: 'ar_23_liberator', secondary: 'gp_20_ultimatum', grenade: 'g_6_frag',
     stratagems: ['heavy_support_gr_8_recoilless_rifle', 'backpack_b_1_supply_pack', 'eagle_airstrike', 'orbital_gas_strike']},
-  {name: '四发突击兵：同一库存完成双重甲', primary: 'ar_23a_liberator_carbine', secondary: 'gp_31_grenade_pistol', grenade: 'g_6_frag',
+  {name: '四发突击兵的双重甲余量', primary: 'ar_23a_liberator_carbine', secondary: 'gp_31_grenade_pistol', grenade: 'g_6_frag',
     stratagems: ['support_mls_4x_commando', 'backpack_b_1_supply_pack', 'eagle_airstrike', 'orbital_gas_strike']},
   {name: '续航分工：三叉戟、毒矛与通牒，未携带补给设备', primary: 'las_13_trident', secondary: 'gp_20_ultimatum', grenade: 'g_48_giga_grenade',
     stratagems: ['support_spear', 'orbital_gas_strike', 'deployable_gas_mines', 'deployable_flame_sentry']},
@@ -126,7 +126,8 @@ for (const r of results) {
   if (r.gates?.shared_resources?.first_wave_actions) rows.push(`轻中方案：${r.gates.shared_resources.plan_policy}；清杂用 ${r.gates.shared_resources.light_weapon}，反中用 ${r.gates.shared_resources.medium_weapons.join('、')}。共享弹药账已实际执行，此项仅验证方案能否付出资源，不再生成续航分；完成 ${r.gates.shared_resources.completed_actions}/${r.gates.shared_resources.actions_per_wave*r.gates.shared_resources.probe_limit_waves} 个有限弹药动作，探测上限为 ${r.gates.shared_resources.probe_limit_waves} 波；达到上限只代表至少能完成这些波次。`, '');
   if (r.role_plan) rows.push('通牒/千兆保留反重。矛枪的毒云已计入矛枪自身清杂能力，焦土自身评分不因携带矛枪而改变；整套仅做职责覆盖与共用库存检查。用户的实际分工作定性参考，不模拟跨武器补刀流程。', '');
   const titans = r.gates?.heavy_pair?.cases?.find(c => c.targets.every(t => t === 'bile_titan'));
-  if (titans?.status === 'PASS' && titans.plan.every(p => p.weapon_id === 'g_123_thermite')) rows.push(
+  if (titans?.reason === 'DISPOSABLE_PAIR_HAS_NO_VERIFIED_MARGIN') rows.push('双泰坦的满弹方案用尽了次抛弹药。少一发后，整套配装缺少能在20秒内完成的替代路线。', '');
+  if (titans?.status === 'PASS' && titans.plan?.every(p => p.weapon_id === 'g_123_thermite')) rows.push(
     `双泰坦路线：每只头部粘附${titans.plan[0].rounds}颗铝热，共${titans.plan.reduce((n, p) => n + p.rounds, 0)}颗；取用${titans.supplies_taken.length}次补给；当前工程时序${(titans.elapsed_ms / 1000).toFixed(1)}秒。投掷和取补给占用双手，已粘附的爆炸独立倒计时；只计头部爆伤，不借用燃烧叠加或额外部位。`, '');
   if (r.unresolved_strategic_equipment?.length) rows.push('尚缺关键机制字段的红绿：' + r.unresolved_strategic_equipment.map(id => model.equipment.find(e => e.equipment_id === id).name).join('、') + '。', '');
 }
@@ -282,10 +283,11 @@ rows.push('',
   '## 续航库存与整套续航', '',
   '整套续航各职责只纳入能力A大于0的常驻武器：权重＝(能力分A＋续航E)/Σ(A＋E)，每项枪械续航＝Σ(权重×E)。直接使用显示分相加，能力0的武器不占分母；全空或全枪续航0时该项为0。手雷另提供该项加值×手雷续航/100。清杂50%、近防35%、反中15%合成，最高100。低续航武器会拉低相关平均，已知0和未知分开，未知分母不静默丢弃。常驻武器人工续航也参与加权，不额外直接相加。', '',
   '补包/补车在最终结算将续航补到至少100，不重复加；枪械分母排除红绿、手雷、近战、自动背包与载具。手雷以折算加值补充，不改变枪械分母。整套续航及格线50，其余五维60；先应用补给修正再判定。真实弹药、20秒双重甲、五洞、互斥与近防安全独立检查。', '',
-  '| 诊断配装 | 枪械加权 | 手雷补充 | 常态合成 | 最终续航 |',
+  '无补包、无补车时，常态估分与有限弹药回放共同给出整套基础分。首次取箱前 2 波、含一盒公共补给 3 波分别对应 50 分。测满四波只提供下限。三项取平均后再合入设备人工加值。', '',
+  '| 诊断配装 | 枪械加权 | 手雷补充 | 整套基础分 | 最终续航 |',
   '|---|---:|---:|---:|---:|',
   ...results.filter(r=>r.endurance_assessment).map(r=>`| ${r.name} | ${numeric(r.endurance_assessment.routine_score)} | ${numeric(r.endurance_assessment.grenade_bonus)} | ${numeric(r.endurance_assessment.score)} | ${numeric(r.dimensions.endurance.score)} |`), '',
-  '枪械续航现在只使用名义全弹总伤，不再使用同职责目标工作量。每个模式都列已装＋全备弹、补给追加弹量、肉伤/耐伤总量。不同模式共享弹药，选可用模式而不相加。近战武器续航固定为0，完全退出整套续航计算，不占主力、备用或平均分母，也不能作为人工续航加值。已有四波战斗诊断仍供核对其他能力，但完全不参与续航计分。', '',
+  '单枪基础续航按名义全弹总伤计算。各模式列出已装弹、备弹、补给追加量及总伤害，共用弹池的模式择一计入。近战武器续航固定为 0，并退出枪械加权。整套续航另读轻中目标混合回放中的共同用弹情况。', '',
   '本简化版合计已绑定直击与基础爆炸，破片潜力和持续伤害仍单列条件，不假定全部命中/无限群伤，因此相关项目的基础总伤不代表完整特殊效果。补包4盒、补车8盒，补车炮塔不计；额外弹药受接收容量和实际补给量限制。可冷却资源保持100的无限弹药标识，冷却等待只影响其他能力。红绿续航统一为0，载荷资料仅供其他战斗能力使用。', '',
   '| 装备 | 满状态肉伤总量 | 满状态耐伤总量 | 加一盒后的肉伤 / 耐伤 | 续航分：无公共 / 一盒 |', '|---|---:|---:|---:|---:|');
 for(const id of ['support_mg_43_machine_gun','ar_23_liberator','br_14_adjudicator','plas_1_scorcher','support_spear','r_36_eruptor','heavy_support_ac_8_autocannon','heavy_support_gl_28_belt_fed_grenade_launcher']) {

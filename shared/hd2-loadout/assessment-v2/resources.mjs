@@ -9,6 +9,22 @@ export const ammoKey = id => `ammo:${id}`;
 export const loadedKey = id => `loaded:${id}`;
 export const supplyKey = id => `supply:${id}`;
 
+export function isExpendableSupport(row) {
+  // Bullet Storm uses a disposable feed but is classed as a regular support.
+  return row?.facts?.inventory?.disposable === true && row.equipment_id !== 'support_mgx_42_bullet_storm';
+}
+
+// Each trial starts one round short in exactly one expendable account. Keep
+// the launcher, its capacity and all other equipment on the original ledger.
+export function expendableStockTrials(rows, weapons) {
+  const ids = new Set(rows.filter(isExpendableSupport).map(row => row.equipment_id));
+  return weapons.filter(w => ids.has(w.equipment_id) && w.loaded + w.reserve > 0).map(weapon => ({
+    weapon_id: weapon.id,
+    weapons: weapons.map(w => w !== weapon ? w : w.loaded > 0
+      ? {...w, loaded: w.loaded - 1} : {...w, reserve: w.reserve - 1}),
+  }));
+}
+
 export function combatResources(weapons, providers, targets = {}) {
   const resources = {};
   for (const weapon of weapons) {
@@ -107,13 +123,13 @@ export function executeResourcePlan({weapons, providers, steps, deadline_ms = Nu
   };
   const byId = new Map(weapons.map(w => [w.id, w]));
   const taken = [], unresolvedRefills = new Set(), stepShots = [], completedStepEffects = [];
-  let lastRequiredAt = 0, completed = 0, previous = null;
+  let lastRequiredAt = 0, completed = 0, previous = null, stepsBeforeSupply = null;
   // Issued actions and their detached effects are different progress measures.
   // Report only effects committed by shots actually fired, without advancing a
   // failed execution or crediting any future, unissued part of its plan.
   const effectProgress = () => {
     const committed = stepShots.length ? lastRequiredAt : null;
-    return {committed_effect_until_ms: committed,
+    return {steps_before_first_supply: stepsBeforeSupply ?? completed, committed_effect_until_ms: committed,
       pending_effect_until_ms: committed !== null && committed > state.time ? committed : null,
       completed_effect_steps: completedStepEffects.filter(at => at <= state.time && at <= deadline_ms).length,
       completed_step_effect_at_ms: [...completedStepEffects]};
@@ -179,6 +195,7 @@ export function executeResourcePlan({weapons, providers, steps, deadline_ms = Nu
               {index, equipment_id: weapon.id});
           }
           for (const id of received.unresolved_refills) unresolvedRefills.add(id);
+          stepsBeforeSupply ??= completed;
           state = received.state; taken.push({provider_id: received.provider_id, at_ms: received.completed_at_ms});
         }
         if (state.resources[loadedKey(weapon.id)].value === 0) {

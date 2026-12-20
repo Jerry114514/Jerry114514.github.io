@@ -1,9 +1,10 @@
 import {rescaleScore} from './score-scale.mjs';
 import {isMeleeEquipment} from './score-exclusions.mjs';
+import {isExpendableSupport} from './resources.mjs';
 export const SCORE_ROLES=['chaff','close_defense','anti_medium','anti_heavy','endurance','demolition'];
 export const manualValue=(row,role)=>row.manual_calibration?.scores?.[role];
 export function contributionKind(row,role,{automatic=false}={}) {
-  if(['anti_heavy','demolition'].includes(role))return 'AUXILIARY_ADDITION';
+  if(isExpendableSupport(row)||['anti_heavy','demolition'].includes(role))return 'AUXILIARY_ADDITION';
   const mode=automatic?'auto':row.manual_calibration?.mode??'auto';
   if(mode!=='auto')return mode==='additive'?'AUXILIARY_ADDITION':'BASE_CAPABILITY';
   return row.strategic_profile&&['chaff','close_defense','anti_medium','anti_heavy'].includes(role)
