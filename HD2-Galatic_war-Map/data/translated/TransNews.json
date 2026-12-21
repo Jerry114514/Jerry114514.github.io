@@ -1,15 +1,19 @@
 {
- "mo_brief": {
-  "id32": 2806738706,
-  "title": "重要指令",
-  "original": "Hold Emeria and complete the required number of missions on worlds unlawfully stolen by Automatons in order to destroy the enemy armada and decisively end their biomass harvesting operations.",
-  "translated": "守住埃梅里亚，在被机器人非法窃取的星球上完成指定数量的任务，摧毁敌方舰队，彻底终结它们正在进行的生物质采集行动。",
-  "text_source": "official_zh",
-  "engine": "arrowhead-official",
-  "mt": false,
-  "translated_at": "2026-12-16T03:29:01Z"
- },
+ "mo_brief": null,
  "items": [
+  {
+   "id": 4024,
+   "published_at": "2026-12-21T11:08:42Z",
+   "source": "dispatch",
+   "original": "MAJOR ORDER WON\n\nThe Helldivers have triumphed, protecting Emeria, crushing the remaining Automaton fleets, and dismantling the enemy’s inhuman activities across the sector.\n\nHowever, High Command will not tolerate the audacity of this invasion. The Federation will go to any length, expend any resource, and unleash unyielding retributive fury to exact total vengeance upon the attempted Automaton intrusion, and the heavy cost it has inflicted.",
+   "translated": "重要指令已完成\n\n绝地潜兵大获全胜，守住了埃梅里亚，歼灭了残存的机器人舰队，而且粉碎了整个分区内的敌方非人道行动。\n\n然而，最高指挥部绝不容忍此次入侵的狂妄行径。联邦一定会不遗余力、倾尽资源地展开报复，释放不屈的报复性怒火，对机器人的入侵企图及其造成的惨重代价进行彻底清算。",
+   "text_source": "official_zh",
+   "engine": "arrowhead-official",
+   "mt": false,
+   "published_war_seconds": 89910322,
+   "official_message": "<i=3>重要指令已完成</i>\n\n绝地潜兵大获全胜，守住了<i=1>埃梅里亚</i>，歼灭了残存的<i=1>机器人</i>舰队，而且粉碎了整个分区内的敌方非人道行动。\n\n然而，最高指挥部绝不容忍此次入侵的狂妄行径。联邦一定会不遗余力、倾尽资源地展开报复，释放不屈的报复性怒火，对机器人的入侵企图及其造成的惨重代价进行彻底清算。",
+   "translated_at": "2026-12-21T11:31:01Z"
+  },
   {
    "id": 4023,
    "published_at": "2026-12-18T22:42:50Z",
@@ -131,19 +135,6 @@
    "published_war_seconds": 88959114,
    "official_message": "<i=1>新重要指令</i>\n\n机器人舰队正向埃梅里亚推进，企图摧毁当地的最高安全级别城市：志向新城。\n\n绝地潜兵奉命<i=1>守住杜马提尔或塔尔什</i>，阻断机器人前往埃梅里亚的路径，取得在48小时内使用<i=1>“飞鹰”凝固汽油弹空袭战略配备</i>的权利；也可以选择<i=1>解放佛农井</i>，拯救幸存公民，让他们不要被加工成生化人肢体，从而获得在48小时内使用<i=1>热狗战略配备</i>的权利。",
    "translated_at": "2026-12-10T20:12:17Z"
-  },
-  {
-   "id": 4014,
-   "published_at": "2026-12-10T10:06:14Z",
-   "source": "dispatch",
-   "original": "MAJOR ORDER WON\n\nThrough resolute discipline, the Helldivers secured MARFARK, repelling the Automaton assault. However, this bittersweet victory has come at a heavy cost—both BEKVAM III and VERNEN WELLS have tragically fallen under socialist occupation. \n\nAutomaton forces on these stolen worlds are already pushing toward central Federation sectors; Ministry of Defense analysts are working to determine the Automatons’ ultimate intended target.",
-   "translated": "重要指令已完成\n\n绝地潜兵凭借坚定的纪律，保卫了玛尔法克，击退了机器人的进攻。然而，这场苦乐参半的胜利代价惨重——贝克温III和佛农井均已不幸沦陷到集权势力手中。\n\n这些遭侵占星球上的机器人部队已向联邦中心分区推进；国防部情报分析员正在设法查明机器人的最终预期目标。",
-   "text_source": "official_zh",
-   "engine": "arrowhead-official",
-   "mt": false,
-   "published_war_seconds": 88956297,
-   "official_message": "<i=3>重要指令已完成</i>\n\n绝地潜兵凭借坚定的纪律，保卫了<i=1>玛尔法克</i>，击退了<i=1>机器人</i>的进攻。然而，这场苦乐参半的胜利代价惨重——<i=1>贝克温III</i>和<i=1>佛农井</i>均已不幸沦陷到集权势力手中。\n\n这些遭侵占星球上的机器人部队已向联邦中心分区推进；国防部情报分析员正在设法查明机器人的最终预期目标。",
-   "translated_at": "2026-12-10T20:12:17Z"
   }
  ],
  "strategic": {
@@ -153,21 +144,21 @@
   "dispatch_id": 3971,
   "planet_en": null,
   "published": null,
-  "computed_at": "2026-12-21T11:01:15Z",
+  "computed_at": "2026-12-21T11:31:01Z",
   "planet_index": null
  },
  "text_source": "arrowhead_official",
- "mo_state": "active",
+ "mo_state": "none",
  "global_events": [
   {
-   "event_id": 1501139,
-   "id32": 2913960947,
-   "title": "坚定不屈",
-   "message": "尽管绝地潜兵的防御重创了敌人的后勤，残存的<i=1>机器人</i>战争舰队还是集结起来，对<i=1>埃梅里亚</i>发起了一场破损不堪却十分疯狂的猛攻。\n\n敌人企图夷平最高安全级别城市<i=1>志向新城</i>，粉碎联邦的意志，还要在极其接近超级地球的地方获得一个据点。我方虽然遭受了一些战略损失，但联邦绝不会再退让半步。流血牺牲就到今天为止。\n\n绝地潜兵接到命令，既要<i=1>守住埃梅里亚</i>，让那里成为屹立不倒的解放堡垒，又要在被集权机器非法窃取的星球上<i=1>完成9,000,000个任务</i>，摧毁敌方舰队，彻底终结它们正在进行的生物质采集行动。",
-   "plain_text": "尽管绝地潜兵的防御重创了敌人的后勤，残存的机器人战争舰队还是集结起来，对埃梅里亚发起了一场破损不堪却十分疯狂的猛攻。\n\n敌人企图夷平最高安全级别城市志向新城，粉碎联邦的意志，还要在极其接近超级地球的地方获得一个据点。我方虽然遭受了一些战略损失，但联邦绝不会再退让半步。流血牺牲就到今天为止。\n\n绝地潜兵接到命令，既要守住埃梅里亚，让那里成为屹立不倒的解放堡垒，又要在被集权机器非法窃取的星球上完成9,000,000个任务，摧毁敌方舰队，彻底终结它们正在进行的生物质采集行动。",
-   "message_id32": 3690189611,
-   "assignment_id32": 2806738706,
-   "expires_at_war_seconds": 89910253,
+   "event_id": 1501140,
+   "id32": 1897427413,
+   "title": "成功",
+   "message": "绝地潜兵大获全胜，守住了<i=1>埃梅里亚</i>，歼灭了残存的<i=1>机器人</i>舰队，而且粉碎了整个分区内的敌方非人道行动。\n\n最高安全级别城市<i=1>志向新城</i>傲然挺立、坚不可摧，当地的铁腕监控网络捕捉到了彻底消灭机器的历史性镜头，一定能在本季度成为最火爆的按次付费观影体验。\n\n然而，最高指挥部绝不容忍此次入侵的狂妄行径。联邦一定会不遗余力、倾尽资源地展开报复，释放不屈的报复性怒火，对机器人的入侵企图及其造成的惨重代价进行彻底清算。",
+   "plain_text": "绝地潜兵大获全胜，守住了埃梅里亚，歼灭了残存的机器人舰队，而且粉碎了整个分区内的敌方非人道行动。\n\n最高安全级别城市志向新城傲然挺立、坚不可摧，当地的铁腕监控网络捕捉到了彻底消灭机器的历史性镜头，一定能在本季度成为最火爆的按次付费观影体验。\n\n然而，最高指挥部绝不容忍此次入侵的狂妄行径。联邦一定会不遗余力、倾尽资源地展开报复，释放不屈的报复性怒火，对机器人的入侵企图及其造成的惨重代价进行彻底清算。",
+   "message_id32": 2032441446,
+   "assignment_id32": 0,
+   "expires_at_war_seconds": 90083117,
    "text_source": "official_zh",
    "mt": false
   }
@@ -175,41 +166,10 @@
  "source_status": {
   "source": "arrowhead_official",
   "language": "zh-Hans",
-  "source_version": "2026-12-21T11:01:14Z",
+  "source_version": "2026-12-21T11:31:00Z",
   "war_id": 801,
-  "war_time_seconds": 89909870,
-  "last_success_at": "2026-12-21T11:01:14Z",
+  "war_time_seconds": 89911660,
+  "last_success_at": "2026-12-21T11:31:00Z",
   "stale": false
- },
- "tasks": {
-  "id32": 2806738706,
-  "source": "arrowhead_official",
-  "source_version": "2026-12-21T11:01:14Z",
-  "retrieved_at": "2026-12-21T11:01:14Z",
-  "progress_semantics": "progress[i] 为该任务当前计数（2026-10-24 官方接口实测核对）",
-  "items": [
-   {
-    "index": 0,
-    "type": 13,
-    "type_en": "Control",
-    "action": "坚守",
-    "faction_id": null,
-    "faction_name": null,
-    "goal": 1,
-    "progress": 1,
-    "requirement": null
-   },
-   {
-    "index": 1,
-    "type": 7,
-    "type_en": "CompleteMissions",
-    "action": "完成任务",
-    "faction_id": 3,
-    "faction_name": "机器人",
-    "goal": 9000000,
-    "progress": 9000000,
-    "requirement": null
-   }
-  ]
  }
 }
