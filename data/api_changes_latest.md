@@ -1,61 +1,17 @@
 # HD2 API 内容变更
 
-- 检测时间（UTC）：2026-12-21T08:11:10Z
-- 检测时间（UTC+8，北京时间）：2026-12-21 16:11:10
+- 检测时间（UTC）：2026-12-21T11:11:08Z
+- 检测时间（UTC+8，北京时间）：2026-12-21 19:11:08
 - 当前银河效果定义：319 条
 
-## 变更：尤尔海姆
+## 全局事件 📣
 
-### 新增的星球效果 ✅
+### `1501140` · SUCCESS
 
-- `1248` — 炽灼部队
-- `1249` — 炽灼部队
+- 剩余 47 小时 57 分钟 · flag 2
 
-## 变更：贝克温III
-
-### 移除的星球效果 ❌
-
-- `1248` — 炽灼部队
-- `1249` — 炽灼部队
-
-## 变更：博尔岩
-
-### 移除的星球效果 ❌
-
-- `1306` — 蟑龙
-- `1309` — 蟑龙
-
-## 变更：艾列尔特III
-
-### 新增的星球效果 ✅
-
-- `1377` — 无脑群氓
-- `1378` — 无脑群氓
-
-## 变更：天大将军一VII
-
-### 移除的星球效果 ❌
-
-- `1377` — 无脑群氓
-- `1378` — 无脑群氓
-
-## 变更：玛尔法克
-
-### 新增的星球效果 ✅
-
-- `1360` — 生化人
-- `1361` — 生化人
-
-## 变更：玛尔特
-
-### 移除的星球效果 ❌
-
-- `1360` — 生化人
-- `1361` — 生化人
-
-## 变更：璨光
-
-### 新增的星球效果 ✅
-
-- `1306` — 蟑龙
-- `1309` — 蟑龙
+> The Helldivers have triumphed, protecting Emeria, crushing the remaining Automaton fleets, and dismantling the enemy’s inhuman activities across the sector.
+> 
+> Maximum Security City New Aspiration stands proud and unbroken, its ironclad surveillance networks capturing historical footage of total machine eradication, set to be this season’s premier pay-per-view viewing experience.
+> 
+> However, High Command will not tolerate the audacity of this invasion. The Federation will go to any length, expend any resource, and unleash unyielding retributive fury to exact total vengeance upon the attempted Automaton intrusion, and the heavy cost it has inflicted.
