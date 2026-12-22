@@ -37,7 +37,10 @@
     initialSnapshot.catch(() => {}); // 页面尚在解析时也可能失败，refresh 会显示这次错误。
   </script>
   <link rel="stylesheet" href="./css/tokens.css?v=20261109a">
-  <link rel="stylesheet" href="./css/home.css?v=20261219a">
+  <link rel="stylesheet" href="./css/home.css?v=20261222a">
+  <!-- 环境预览独立于首屏样式，下载时不阻塞战况简报。 -->
+  <link rel="preload" as="style" href="./assets/biomes/previews.css?v=20261222a"
+        onload="this.onload=null;this.rel='stylesheet'">
   <link id="home-fonts" rel="stylesheet" href="./css/home-fonts.css?v=20261219a" media="print">
   <link rel="stylesheet" href="./css/boot-splash.css?v=20261027b">
   <!-- HUD 皮肤层：必须最后加载（同特异度即可覆盖 home.css 的历史写法） -->
@@ -2341,14 +2344,9 @@ let PC_REGIONS = {}, PC_REGIONS_ZH = {};
       return `<svg class="${cls}"${cleaned}>`;
     });
   };
-  const pcBiomeImg = (biome) => {
-    if (!biome || !PC_BIOME_INDEX) return null;
-    const f = PC_BIOME_INDEX[biome];
-    return f ? "./assets/biomes/" + f : null;
-  };
-  // 环境图取法：优先 data.json 的 biome；缺失时按星球英文名查兜底表（见 PC_BIOME_FALLBACK 注释）
-  const pcBiomeOf = (p, nameEn) => pcBiomeImg(p.biome)
-    || pcBiomeImg((PC_BIOME_FALLBACK || {})[String(nameEn || "").trim().toUpperCase()]);
+  // 预览和原图以同一个文件名匹配，生态别名也能共用预览。
+  const pcBiomeFile = (p, nameKey) => PC_BIOME_INDEX?.[p.biome]
+    || PC_BIOME_INDEX?.[PC_BIOME_FALLBACK?.[nameKey]];
   // 环境图缺失时按星名取星图的球体贴图。只在需要时加载索引，同批卡片共享。
   let planetIconIndex;
   async function showPlanetIcon(box) {
@@ -2373,11 +2371,18 @@ let PC_REGIONS = {}, PC_REGIONS_ZH = {};
     img.onerror = showOwner;
     img.src = "./assets/planet-icons/" + file;
   }
+  // 星区展开、战线重排都会插入新卡片。捕获图片事件，缓存命中时也能直接显示原图。
+  document.addEventListener("load", event => {
+    const img = event.target;
+    if (img.matches?.(".pc-landmark > img.pc-biome")) img.classList.add("is-ready");
+  }, true);
   document.addEventListener("error", event => {
     const img = event.target;
     if (!img.matches?.(".pc-landmark > img.pc-biome")) return;
     const box = img.parentElement;
     img.remove();
+    // 原图失败时保留同一生态的预览。预览也缺失时才使用球体和阵营图标。
+    if (getComputedStyle(box).backgroundImage.startsWith("url(")) return;
     box.classList.add("pc-nobiome");
     showPlanetIcon(box);
   }, true);
@@ -2776,9 +2781,10 @@ let PC_REGIONS = {}, PC_REGIONS_ZH = {};
           details: currentEffectDetailMap,
         })
       : "";
-    const bImg = pcBiomeOf(p, name.en);
-    const landmark = `<div class="pc-landmark${bImg ? "" : " pc-nobiome"}" data-planet="${esc(String(name.en || "").trim().toUpperCase())}" data-owner="${esc(owner)}">` +
-      (bImg ? `<img class="pc-biome" src="${esc(bImg)}" alt="${esc(p.biome || "")}" decoding="async">` : "") +
+    const nameKey = String(name.en || "").trim().toUpperCase();
+    const file = pcBiomeFile(p, nameKey);
+    const landmark = `<div class="pc-landmark${file ? "" : " pc-nobiome"}" data-planet="${esc(nameKey)}" data-owner="${esc(owner)}" data-landscape="${esc(file)}">` +
+      (file ? `<img class="pc-biome" src="./assets/biomes/${esc(file)}" alt="${esc(p.biome || "")}" width="460" height="148" loading="lazy" decoding="async">` : "") +
       fxHtml +
       `</div>`;
 
