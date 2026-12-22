@@ -1,7 +1,7 @@
 {
  "_meta": {
   "source": "https://api.live.prod.thehelldiversgame.com/api/WarSeason/GalacticWarEffects",
-  "updated_at": "2026-12-22T17:02:01Z",
+  "updated_at": "2026-12-22T17:06:00Z",
   "version": 2,
   "war_id": 801
  },
@@ -5550,6 +5550,24 @@
     0
    ]
   },
+  "1439": {
+   "descriptionFluffHash": 0,
+   "descriptionGamePlayLongHash": 1569800370,
+   "descriptionGamePlayShortHash": 2151089975,
+   "effectType": 32,
+   "flags": 0,
+   "gameplayEffectId32": 0,
+   "id": 1439,
+   "nameHash": 1181673243,
+   "valueTypes": [
+    4,
+    1
+   ],
+   "values": [
+    2257364273,
+    0
+   ]
+  },
   "5": {
    "descriptionFluffHash": 0,
    "descriptionGamePlayLongHash": 3577056812,
@@ -6019,7 +6037,6 @@
    1426
   ],
   "201": [
-   1361,
    1387,
    1427
   ],
@@ -6139,6 +6156,8 @@
   "247": [],
   "248": [],
   "249": [
+   1360,
+   1361,
    1427
   ],
   "25": [],
