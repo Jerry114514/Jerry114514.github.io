@@ -1,5 +1,14 @@
 {
- "mo_brief": null,
+ "mo_brief": {
+  "id32": 157359738,
+  "title": "重要指令",
+  "original": "Reach and hold the designated planets in order to secure construction of production bays for the new Buzzard Bomber and its specialized anti-Tyranny payloads.",
+  "translated": "到达并守住指定行星，确保新型“秃鹫”轰炸机及其专用反暴政战斗部生产工坊的顺利建造。",
+  "text_source": "official_zh",
+  "engine": "arrowhead-official",
+  "mt": false,
+  "translated_at": "2026-12-22T18:01:09Z"
+ },
  "items": [
   {
    "id": 4024,
@@ -144,11 +153,11 @@
   "dispatch_id": 3971,
   "planet_en": null,
   "published": null,
-  "computed_at": "2026-12-22T17:46:06Z",
+  "computed_at": "2026-12-22T18:01:10Z",
   "planet_index": null
  },
  "text_source": "arrowhead_official",
- "mo_state": "none",
+ "mo_state": "active",
  "global_events": [
   {
    "event_id": 1501140,
@@ -173,15 +182,58 @@
    "expires_at_war_seconds": 90816975,
    "text_source": "official_untranslated",
    "mt": false
+  },
+  {
+   "event_id": 1501143,
+   "id32": 1632679815,
+   "title": "既定复仇",
+   "message": "最近，<i=1>机器人</i>对超级地球特大城市发动了袭击，试图破坏神圣的<i=1>清算节</i>筹备工作，企图剥夺忠诚孩童的节庆欢乐。公民们逐步迎来适合营商的时节，而绝地潜兵将对机器人发起真正的清算。\n\n为了进行合法的报复，最高指挥部已授权部署<i=1>“秃鹫”轰炸机</i>。我们要在敌方宙域建造前沿工坊，制造凝固汽油弹和迷你核弹专用的战斗部，让邻近的星球可以立即用上原型装备。\n\n绝地潜兵请注意，<i=1>守住贝克温III和X45</i>，保障两个工坊的建造工作。让整个星系明白清算节的真正含义：不是树下的礼物，不是入伍奖金，也不是举报不忠诚的亲属——而是对民主之敌发起迅速而又正义的复仇。",
+   "plain_text": "最近，机器人对超级地球特大城市发动了袭击，试图破坏神圣的清算节筹备工作，企图剥夺忠诚孩童的节庆欢乐。公民们逐步迎来适合营商的时节，而绝地潜兵将对机器人发起真正的清算。\n\n为了进行合法的报复，最高指挥部已授权部署“秃鹫”轰炸机。我们要在敌方宙域建造前沿工坊，制造凝固汽油弹和迷你核弹专用的战斗部，让邻近的星球可以立即用上原型装备。\n\n绝地潜兵请注意，守住贝克温III和X45，保障两个工坊的建造工作。让整个星系明白清算节的真正含义：不是树下的礼物，不是入伍奖金，也不是举报不忠诚的亲属——而是对民主之敌发起迅速而又正义的复仇。",
+   "message_id32": 2029158450,
+   "assignment_id32": 157359738,
+   "expires_at_war_seconds": 90280591,
+   "text_source": "official_zh",
+   "mt": false
   }
  ],
  "source_status": {
   "source": "arrowhead_official",
   "language": "zh-Hans",
-  "source_version": "2026-12-22T17:46:05Z",
+  "source_version": "2026-12-22T18:01:08Z",
   "war_id": 801,
-  "war_time_seconds": 90020560,
-  "last_success_at": "2026-12-22T17:46:05Z",
+  "war_time_seconds": 90021470,
+  "last_success_at": "2026-12-22T18:01:08Z",
   "stale": false
+ },
+ "tasks": {
+  "id32": 157359738,
+  "source": "arrowhead_official",
+  "source_version": "2026-12-22T18:01:08Z",
+  "retrieved_at": "2026-12-22T18:01:08Z",
+  "progress_semantics": "progress[i] 为该任务当前计数（2026-10-24 官方接口实测核对）",
+  "items": [
+   {
+    "index": 0,
+    "type": 13,
+    "type_en": "Control",
+    "action": "坚守",
+    "faction_id": null,
+    "faction_name": null,
+    "goal": 1,
+    "progress": 0,
+    "requirement": null
+   },
+   {
+    "index": 1,
+    "type": 13,
+    "type_en": "Control",
+    "action": "坚守",
+    "faction_id": null,
+    "faction_name": null,
+    "goal": 1,
+    "progress": 0,
+    "requirement": null
+   }
+  ]
  }
 }
