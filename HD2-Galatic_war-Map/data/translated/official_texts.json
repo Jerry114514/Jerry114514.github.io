@@ -2,10 +2,10 @@
  "source": "arrowhead_official",
  "language": "zh-Hans",
  "war_id": 801,
- "retrieved_at": "2026-12-24T10:01:03Z",
- "war_time_seconds": 90165460,
+ "retrieved_at": "2026-12-24T10:16:03Z",
+ "war_time_seconds": 90166360,
  "source_urls": {
-  "news": "https://api.live.prod.thehelldiversgame.com/api/NewsFeed/801?fromTimestamp=88955860&maxEntries=100",
+  "news": "https://api.live.prod.thehelldiversgame.com/api/NewsFeed/801?fromTimestamp=88956760&maxEntries=100",
   "events": "https://api.live.prod.thehelldiversgame.com/api/WarSeason/801/Status",
   "assignments": "https://api.live.prod.thehelldiversgame.com/api/v2/Assignment/War/801"
  },
@@ -119,16 +119,6 @@
    "original": "NEW MAJOR ORDER\n\nAutomaton fleets are advancing toward Emeria, seeking to dismantle its Maximum Security City, New Aspiration.\n\nHelldivers are ordered to either hold DUMA TYR or TARSH to impede the Automatons’ path to Emeria and secure the Eagle Napalm Airstrike Stratagem for 48 hours, or liberate VERNEN WELLS to save surviving citizens from being processed into Cyborg appendages, granting the Hot Dog Stratagem for 48 hours.",
    "translated": "新重要指令\n\n机器人舰队正向埃梅里亚推进，企图摧毁当地的最高安全级别城市：志向新城。\n\n绝地潜兵奉命守住杜马提尔或塔尔什，阻断机器人前往埃梅里亚的路径，取得在48小时内使用“飞鹰”凝固汽油弹空袭战略配备的权利；也可以选择解放佛农井，拯救幸存公民，让他们不要被加工成生化人肢体，从而获得在48小时内使用热狗战略配备的权利。",
    "official_zh": true
-  },
-  {
-   "id": 4014,
-   "type": 0,
-   "published_war_seconds": 88956297,
-   "published_at": "2026-12-10T10:08:20Z",
-   "raw_message": "<i=3>重要指令已完成</i>\n\n绝地潜兵凭借坚定的纪律，保卫了<i=1>玛尔法克</i>，击退了<i=1>机器人</i>的进攻。然而，这场苦乐参半的胜利代价惨重——<i=1>贝克温III</i>和<i=1>佛农井</i>均已不幸沦陷到集权势力手中。\n\n这些遭侵占星球上的机器人部队已向联邦中心分区推进；国防部情报分析员正在设法查明机器人的最终预期目标。",
-   "original": "MAJOR ORDER WON\n\nThrough resolute discipline, the Helldivers secured MARFARK, repelling the Automaton assault. However, this bittersweet victory has come at a heavy cost—both BEKVAM III and VERNEN WELLS have tragically fallen under socialist occupation. \n\nAutomaton forces on these stolen worlds are already pushing toward central Federation sectors; Ministry of Defense analysts are working to determine the Automatons’ ultimate intended target.",
-   "translated": "重要指令已完成\n\n绝地潜兵凭借坚定的纪律，保卫了玛尔法克，击退了机器人的进攻。然而，这场苦乐参半的胜利代价惨重——贝克温III和佛农井均已不幸沦陷到集权势力手中。\n\n这些遭侵占星球上的机器人部队已向联邦中心分区推进；国防部情报分析员正在设法查明机器人的最终预期目标。",
-   "official_zh": true
   }
  ],
  "assignments": [
@@ -171,7 +161,7 @@
     0,
     0
    ],
-   "expires_in": 115131
+   "expires_in": 114231
   }
  ],
  "global_events": [
@@ -201,13 +191,6 @@
   }
  ],
  "english_news": [
-  {
-   "id": 4014,
-   "published": 88956297,
-   "type": 0,
-   "tagIds": [],
-   "message": "<i=3>MAJOR ORDER WON</i>\n\nThrough resolute discipline, the Helldivers secured <i=1>MARFARK</i>, repelling the <i=1>Automaton</i> assault. However, this bittersweet victory has come at a heavy cost—both <i=1>BEKVAM III</i> and <i=1>VERNEN WELLS</i> have tragically fallen under socialist occupation. \n\nAutomaton forces on these stolen worlds are already pushing toward central Federation sectors; Ministry of Defense analysts are working to determine the Automatons’ ultimate intended target."
-  },
   {
    "id": 4015,
    "published": 88959114,
@@ -290,10 +273,10 @@
  "source_status": {
   "source": "arrowhead_official",
   "language": "zh-Hans",
-  "source_version": "2026-12-24T10:01:03Z",
+  "source_version": "2026-12-24T10:16:03Z",
   "war_id": 801,
-  "war_time_seconds": 90165460,
-  "last_success_at": "2026-12-24T10:01:03Z",
+  "war_time_seconds": 90166360,
+  "last_success_at": "2026-12-24T10:16:03Z",
   "stale": false
  }
 }
