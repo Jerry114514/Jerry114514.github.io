@@ -1,15 +1,19 @@
 {
- "mo_brief": {
-  "id32": 157359738,
-  "title": "重要指令",
-  "original": "Reach and hold the designated planets in order to secure construction of production bays for the new Buzzard Bomber and its specialized anti-Tyranny payloads.",
-  "translated": "到达并守住指定行星，确保新型“秃鹫”轰炸机及其专用反暴政战斗部生产工坊的顺利建造。",
-  "text_source": "official_zh",
-  "engine": "arrowhead-official",
-  "mt": false,
-  "translated_at": "2026-12-22T18:01:09Z"
- },
+ "mo_brief": null,
  "items": [
+  {
+   "id": 4028,
+   "published_at": "2026-12-25T18:00:16Z",
+   "source": "dispatch",
+   "original": "MAJOR ORDER WON\n\nHelldivers secured both X-45 and BEKVAM III, shattering Automaton counterattacks and enabling the completion of forward production bays for the Buzzard Bomber deep within the Automaton front.\n\nFabrication of specialized Napalm and Mini-Nuke bays proceeds on schedule. Initial Buzzard Bomber squadrons are already deploying to adjacent planets to accelerate offensive operations.",
+   "translated": "重要指令已完成\n\n绝地潜兵守住了X45和贝克温III，粉碎了机器人的反击，而且在机器人前线的纵深处完成了“秃鹫”轰炸机前线生产工坊的建造。\n\n凝固汽油弹和迷你核弹专用工坊的建造工作正在按计划进行。首批“秃鹫”轰炸机中队已经部署到邻近的星球，为进攻行动提供助力。",
+   "text_source": "official_zh",
+   "engine": "arrowhead-official",
+   "mt": false,
+   "published_war_seconds": 90280603,
+   "official_message": "<i=3>重要指令已完成</i>\n\n绝地潜兵守住了<i=1>X45</i>和<i=1>贝克温III</i>，粉碎了机器人的反击，而且在机器人前线的纵深处完成了<i=1>“秃鹫”轰炸机</i>前线生产工坊的建造。\n\n凝固汽油弹和迷你核弹专用工坊的建造工作正在按计划进行。首批“秃鹫”轰炸机中队已经部署到邻近的星球，为进攻行动提供助力。",
+   "translated_at": "2026-12-25T18:16:03Z"
+  },
   {
    "id": 4027,
    "published_at": "2026-12-25T12:55:01Z",
@@ -131,19 +135,6 @@
    "published_war_seconds": 89391876,
    "official_message": "<i=1>新重要指令</i>\n\n尽管绝地潜兵的防御重创了敌人的后勤，残存的<i=1>机器人</i>战争舰队还是集结起来，对<i=1>埃梅里亚</i>发起了一场破损不堪却十分疯狂的猛攻。\n\n绝地潜兵接到命令，既要<i=1>守住埃梅里亚</i>，让那里成为屹立不倒的解放堡垒，又要在被集权机器非法窃取的星球上<i=1>完成9,000,000个任务</i>，摧毁敌方舰队，彻底终结它们正在进行的生物质采集行动。",
    "translated_at": "2026-12-16T03:29:01Z"
-  },
-  {
-   "id": 4018,
-   "published_at": "2026-12-15T10:55:17Z",
-   "source": "dispatch",
-   "original": "MAJOR ORDER WON\n\nIn a flawless execution of tactical brilliance, Helldivers achieved a double victory, shielding Emeria, saving citizens from bioprocessing, and earning the Eagle Napalm Airstrike and HOT DOG Stratagems for 48 hours.\n\nThough the enemy's momentum is stalled, surviving Automaton war fleets are regrouping for a final, desperate assault.",
-   "translated": "重要指令已完成\n\n绝地潜兵完美地执行了战术，取得了双重胜利、拱卫了埃梅里亚、让公民免遭生物处理，还获得了48小时的“飞鹰”凝固汽油弹空袭和热狗战略配备使用权。\n\n敌人的势头虽已被遏制，但是残存的机器人战争舰队正在重新集结，准备发起孤注一掷的最终猛攻。",
-   "text_source": "official_zh",
-   "engine": "arrowhead-official",
-   "mt": false,
-   "published_war_seconds": 89391147,
-   "official_message": "<i=3>重要指令已完成</i>\n\n绝地潜兵完美地执行了战术，取得了双重胜利、拱卫了埃梅里亚、让公民免遭生物处理，还获得了48小时的<i=1>“飞鹰”凝固汽油弹空袭</i>和<i=1>热狗战略配备</i>使用权。\n\n敌人的势头虽已被遏制，但是残存的机器人战争舰队正在重新集结，准备发起孤注一掷的最终猛攻。",
-   "translated_at": "2026-12-16T03:29:01Z"
   }
  ],
  "strategic": {
@@ -153,11 +144,11 @@
   "dispatch_id": 3971,
   "planet_en": null,
   "published": null,
-  "computed_at": "2026-12-25T17:46:15Z",
+  "computed_at": "2026-12-25T18:16:03Z",
   "planet_index": null
  },
  "text_source": "arrowhead_official",
- "mo_state": "active",
+ "mo_state": "none",
  "global_events": [
   {
    "event_id": 1501141,
@@ -172,14 +163,14 @@
    "mt": false
   },
   {
-   "event_id": 1501143,
-   "id32": 1632679815,
-   "title": "既定复仇",
-   "message": "最近，<i=1>机器人</i>对超级地球特大城市发动了袭击，试图破坏神圣的<i=1>清算节</i>筹备工作，企图剥夺忠诚孩童的节庆欢乐。公民们逐步迎来适合营商的时节，而绝地潜兵将对机器人发起真正的清算。\n\n为了进行合法的报复，最高指挥部已授权部署<i=1>“秃鹫”轰炸机</i>。我们要在敌方宙域建造前沿工坊，制造凝固汽油弹和迷你核弹专用的战斗部，让邻近的星球可以立即用上原型装备。\n\n绝地潜兵请注意，<i=1>守住贝克温III和X45</i>，保障两个工坊的建造工作。让整个星系明白清算节的真正含义：不是树下的礼物，不是入伍奖金，也不是举报不忠诚的亲属——而是对民主之敌发起迅速而又正义的复仇。",
-   "plain_text": "最近，机器人对超级地球特大城市发动了袭击，试图破坏神圣的清算节筹备工作，企图剥夺忠诚孩童的节庆欢乐。公民们逐步迎来适合营商的时节，而绝地潜兵将对机器人发起真正的清算。\n\n为了进行合法的报复，最高指挥部已授权部署“秃鹫”轰炸机。我们要在敌方宙域建造前沿工坊，制造凝固汽油弹和迷你核弹专用的战斗部，让邻近的星球可以立即用上原型装备。\n\n绝地潜兵请注意，守住贝克温III和X45，保障两个工坊的建造工作。让整个星系明白清算节的真正含义：不是树下的礼物，不是入伍奖金，也不是举报不忠诚的亲属——而是对民主之敌发起迅速而又正义的复仇。",
-   "message_id32": 2029158450,
-   "assignment_id32": 157359738,
-   "expires_at_war_seconds": 90280591,
+   "event_id": 1501144,
+   "id32": 2142122656,
+   "title": "成功",
+   "message": "绝地潜兵凭借无与伦比的纪律，守住了<i=1>X45</i>和<i=1>贝克温III</i>，粉碎了机器人的反击，而且在机器人前线的纵深处完成了<i=1>“秃鹫”轰炸机</i>前线生产工坊的建造。\n\n凝固汽油弹和迷你核弹专用工坊的建造工作正在按计划进行。首批“秃鹫”轰炸机中队已经部署到邻近的星球，为进攻行动提供助力。\n\n我方在敌方宙域深处建立了前进据点，通往施展全面报复、重夺和平的道路已经铺就。纵观整个联邦，这场胜利刺激了国内市场，推动了创纪录的消费热情，而且清算节促销活动期间还会举办爱国清仓折扣甩卖。",
+   "plain_text": "绝地潜兵凭借无与伦比的纪律，守住了X45和贝克温III，粉碎了机器人的反击，而且在机器人前线的纵深处完成了“秃鹫”轰炸机前线生产工坊的建造。\n\n凝固汽油弹和迷你核弹专用工坊的建造工作正在按计划进行。首批“秃鹫”轰炸机中队已经部署到邻近的星球，为进攻行动提供助力。\n\n我方在敌方宙域深处建立了前进据点，通往施展全面报复、重夺和平的道路已经铺就。纵观整个联邦，这场胜利刺激了国内市场，推动了创纪录的消费热情，而且清算节促销活动期间还会举办爱国清仓折扣甩卖。",
+   "message_id32": 3770228149,
+   "assignment_id32": 0,
+   "expires_at_war_seconds": 90453403,
    "text_source": "official_zh",
    "mt": false
   }
@@ -187,41 +178,10 @@
  "source_status": {
   "source": "arrowhead_official",
   "language": "zh-Hans",
-  "source_version": "2026-12-25T17:46:14Z",
+  "source_version": "2026-12-25T18:16:03Z",
   "war_id": 801,
-  "war_time_seconds": 90279760,
-  "last_success_at": "2026-12-25T17:46:14Z",
+  "war_time_seconds": 90281550,
+  "last_success_at": "2026-12-25T18:16:03Z",
   "stale": false
- },
- "tasks": {
-  "id32": 157359738,
-  "source": "arrowhead_official",
-  "source_version": "2026-12-25T17:46:14Z",
-  "retrieved_at": "2026-12-25T17:46:14Z",
-  "progress_semantics": "progress[i] 为该任务当前计数（2026-10-24 官方接口实测核对）",
-  "items": [
-   {
-    "index": 0,
-    "type": 13,
-    "type_en": "Control",
-    "action": "坚守",
-    "faction_id": null,
-    "faction_name": null,
-    "goal": 1,
-    "progress": 1,
-    "requirement": null
-   },
-   {
-    "index": 1,
-    "type": 13,
-    "type_en": "Control",
-    "action": "坚守",
-    "faction_id": null,
-    "faction_name": null,
-    "goal": 1,
-    "progress": 1,
-    "requirement": null
-   }
-  ]
  }
 }
