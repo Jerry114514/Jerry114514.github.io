@@ -720,7 +720,7 @@
     BIOME_IDX = bioIdx || {}; BIOME_FB = bioFb || {}; EFFECT_CN = eff || {}; EFFECT_DESC = effDesc || {}; HISTORY = hist || null;
     // 行动变量表（tables/hd2_variables.json）：**词条权威源**——按 effect_ids 建索引，
     // 自带 中文名 cn / 中文描述 desc / 所属分组（终结族特殊个体/深域惧像/作战限制/环境条件…）。
-    // 覆盖 90 个行星词条 effect id；此前只查 effect_id_cn（名无述）+ galactic_effects（英文名述），
+    // 覆盖 91 个行星词条 effect id；此前只查 effect_id_cn（名无述）+ galactic_effects（英文名述），
     // 会漏掉「补给不足/缺少飞行员」这类只有该表收录的中文描述（2026-10-26 用户指出后修正）。
     (vars && vars.categories || []).forEach((c) => {
       const g = { cn: c.name || "", en: c.name_en || "" };
@@ -1212,18 +1212,16 @@
       ? `<div class="biome"><img src="./assets/biomes/${esc(file)}" alt="${esc(biomeName())}环境图" loading="lazy" decoding="async"
              onerror="this.parentElement.classList.add('noimg');this.remove()"><div class="cap">${esc(biomeName() || "环境")}</div></div>`
       : `<div class="biome noimg">${esc(biomeName() || "未知环境")}（无环境图）</div>`;
-    // 词条权威链（2026-10-26 修正）：hd2_variables（中文名+中文描述+分组，90 id）
-    //   → effect_id_cn（中文名，237 id）→ galactic_effects（英文名/英文描述）
+    // 词条权威链（2026-10-26 修正）：hd2_variables（中文名+中文描述+分组，91 id）
+    //   → effect_id_cn（中文名，254 id）→ galactic_effects（英文名/英文描述）
     //   → 原始 id。多个 id 映射同一词条时取链上第一个命中并去重（如霸王虫 1307/1308）。
     const seen = {};
     const fx = [];
     (P.activeEffects || []).forEach((id) => {
+      const meta = EFFECT_DESC[String(id)] || {};
       const v = EFFECT_VAR[id];
       const cn = (v && v.cn) || EFFECT_CN[String(id)] || "";
-      if (cn && seen[cn]) return;
-      if (cn) seen[cn] = true;
-      const meta = EFFECT_DESC[String(id)] || {};
-      fx.push({
+      const row = {
         id,
         cn: cn || ("效果 #" + id),
         known: !!cn,
@@ -1233,7 +1231,17 @@
         en: (v && v.en) || meta.name || "",
         enDesc: meta.description || "",                 // 英文描述（galactic_effects，补充用）
         group: v ? v.group : null,
-      });
+      };
+      if (cn && seen[cn]) {
+        // 同名但说明不同的通用效果（如多条武器试验 / 敌方生成调整）合并说明，不丢条目。
+        const prev = seen[cn];
+        if (row.desc && prev.desc !== row.desc) {
+          prev.desc = prev.desc ? prev.desc + "\n\n" + row.desc : row.desc;
+        }
+        return;
+      }
+      if (cn) seen[cn] = row;
+      fx.push(row);
     });
     // 占位符替换（#V_ONE/#V_TWO/#AMOUNT）：配备名类（ARSENAL AUGMENTATION）确定性替换为
     // 配备名（优先站内中文名）；数值类替换为 [动态值]——公开数据源均未下发实值，不猜。
@@ -1244,7 +1252,10 @@
     const fxCard = (f) => {
       const zh = fillFx(f.desc, f.en, f.id);
       const en2 = fillFx(f.enDesc, f.en, f.id);
-      const note = (zh.dynamic || en2.dynamic)
+      const template = zh.template || en2.template;
+      const note = template
+        ? `<div class="mini" style="margin-top:4px">注：这是尚未解析具体战备的占位模板，不是完整官方文案；战备载荷哈希不会当作数值展示。</div>`
+        : (zh.dynamic || en2.dynamic)
         ? `<div class="mini" style="margin-top:4px">注：[动态值] 为游戏运行时参数（撤离秒数 / 弹药百分比等），官方接口与公开数据源均未提供具体数值，本站不做猜测。</div>` : "";
       const descHtml = zh.text ? `<br>${esc(zh.text)}`
         : (en2.text ? `<br><span class="mini">${esc(en2.text)}</span>` : "<br>（站内表未收录该效果说明）");
@@ -1286,7 +1297,7 @@
         <div>${tags}</div>
         <p class="note" style="margin-top:10px">词条与中文说明优先取 <code>tables/hd2_variables.json</code>（行动变量对照表，
         自带分组：终结族特殊个体 / 深域惧像 / 作战限制 / 环境条件 / 设施与场所等）；中文名兜底 <code>tables/effect_id_cn.json</code>；
-        英文名与中文/英文说明取 <code>tables/galactic_effects.json</code>（其 <code>description_cn</code> 为官方中文描述）。
+        英文名与中文/英文说明取 <code>tables/galactic_effects.json</code>（<code>description_cn</code> 为已核实或补全的中文说明；尚未解析具体战备的武器试验保留为占位模板，不冒充完整官方文案）。
         三级都未收录的 id 照实显示原始编号，不猜测名称。描述中的 <code>#V_ONE/#V_TWO/#AMOUNT</code> 为游戏运行时占位符：
         配备名类（ARSENAL AUGMENTATION）确定性替换为配备名；数值类优先取 <code>tables/effect_values.json</code>
         （游戏 GalacticEffectSetting 数值透传，#V_ONE=values[0]、#V_TWO/#AMOUNT=values[1]，显示绝对值），无值时标为 [动态值]。</p>

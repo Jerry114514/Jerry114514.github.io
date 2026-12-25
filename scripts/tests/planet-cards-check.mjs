@@ -59,10 +59,14 @@ const vars = {
   1203: { cn: "喷气旅", desc: "低空协同突进。", cat: "机器人特殊单位" },
   1435: { cn: BOTNET_CN, desc: BOTNET_DESC, cat: "机器人特殊单位" },
   1436: { cn: BOTNET_CN, desc: BOTNET_DESC, cat: "机器人特殊单位" },
+  1437: { cn: "武器试验", desc: "“飞鹰”凝固汽油弹空袭战略配备可供所有绝地潜兵使用。", cat: "" },
+  1438: { cn: "武器试验", desc: "AX/FLAM-75“热狗”战略配备可供所有绝地潜兵使用。", cat: "" },
+  1439: { cn: "武器试验", desc: "[占位模板：未解析战备]战略配备可供所有绝地潜兵使用。", cat: "" },
+  1440: { cn: "武器试验", desc: "[占位模板：未解析战备]战略配备可供所有绝地潜兵使用。", cat: "" },
   1243: { cn: "掠食变种", desc: "极强攻击性。", cat: "终结族变种" },
   1188: { cn: "重度“阴霾”笼罩", desc: "厚阴霾遮住了这个世界。", cat: "深域惧像" },
-  1193: { cn: "阴影迷雾边界", desc: "位于阴霾星际墙边界。", cat: "深域惧像" },
-  1315: { cn: "班机延误", desc: "撤离延迟 40 秒。", cat: "作战限制" },
+  1193: { cn: "“阴霾”边界", desc: "位于阴霾星际墙边界。", cat: "深域惧像" },
+  1314: { cn: "缺少飞行员", desc: "重新装填时间增加 20%。", cat: "作战限制" },
   1236: { cn: "平民监控与安全中心", desc: "真理部在此分析公民数据。", cat: "设施与场所" },
   9001: { cn: "重复效果", desc: "第一条。", cat: "设施与场所" },
   9002: { cn: "重复效果", desc: "第二条。", cat: "设施与场所" },
@@ -78,6 +82,8 @@ check("同图标变种合并成一条（1202/1203 只留喷气旅）", () => {
 check("无专用图标的同名效果合并、不同名保留", () => {
   const plan = FX.effectBadges([9001, 9002, 9003], { vars });
   assert.deepEqual(plan.shown.map(f => f.cn), ["重复效果", "另一个效果"]);
+  assert.equal(plan.total, 2);
+  assert.equal(plan.shown[0].desc, "第一条。\n\n第二条。");
 });
 
 check("机器人网络中队 1435/1436 同名合并并保留完整中文说明", () => {
@@ -92,16 +98,55 @@ check("机器人网络中队 1435/1436 同名合并并保留完整中文说明",
   assert.ok(out.includes(`data-fx-desc="${BOTNET_DESC}"`));
 });
 
+check("多条武器试验同名但内容不同时合并说明，完全相同的占位仍去重", () => {
+  const resolved = FX.effectBadges([1437, 1438], { vars });
+  assert.equal(resolved.total, 1);
+  assert.equal(resolved.shown[0].cn, "武器试验");
+  assert.ok(resolved.shown[0].desc.includes("凝固汽油弹空袭"));
+  assert.ok(resolved.shown[0].desc.includes("热狗"));
+
+  const templates = FX.effectBadges([1439, 1440], { vars });
+  assert.equal(templates.total, 1);
+  assert.equal(templates.shown[0].desc.match(/占位模板/g).length, 1);
+});
+
+check("真实 2026-12-23 表：同名调整合并说明，未解析武器试验不泄露哈希", () => {
+  const actualNames = JSON.parse(fs.readFileSync(site("tables/effect_id_cn.json"), "utf8"));
+  const actualDetails = JSON.parse(fs.readFileSync(site("tables/galactic_effects.json"), "utf8"));
+  const actualVariables = JSON.parse(fs.readFileSync(site("tables/hd2_variables.json"), "utf8"));
+  const actualVars = {};
+  for (const category of actualVariables.categories) {
+    for (const entry of category.entries || []) {
+      for (const id of entry.effect_ids || []) {
+        actualVars[id] = { cn: entry.cn, desc: entry.desc, cat: category.name };
+      }
+    }
+  }
+  const ctx = { vars: actualVars, names: actualNames, details: actualDetails };
+  const adjustments = FX.effectBadges([1356, 1358, 1429], ctx);
+  assert.equal(adjustments.total, 1);
+  assert.equal(adjustments.shown[0].cn, "敌方生成调整");
+  for (const detail of ["巨型者", "蹂躏者", "食腐虫"]) {
+    assert.ok(adjustments.shown[0].desc.includes(detail), adjustments.shown[0].desc);
+  }
+
+  const template = FX.effectBadges([1331], ctx).shown[0];
+  assert.equal(template.cn, "武器试验");
+  assert.ok(template.desc.includes("[占位模板：未解析战备]"));
+  assert.ok(!template.desc.includes("1247082912"));
+});
+
 check("主页详情面板仍按中文名和中文说明去重", () => {
   const details = segment("const effGroups = {};", "const chipCls");
   assert.ok(details.includes("(effGroups[cn] = effGroups[cn] || []).push(id);"));
+  assert.ok(details.includes("fillDetail(v.desc, e || v)"));
   assert.ok(details.includes("const cnDescs = [...new Set(cnDets.map(d => d.desc))];"));
   assert.ok(details.includes("const detDesc = cnDescs.join"));
 });
 
 check("威胁类图标排在无图标效果之前，数据顺序在档内保持", () => {
-  const plan = FX.effectBadges([1188, 1202, 1315], { vars });
-  assert.deepEqual(plan.shown.map(f => f.cn), ["喷气旅", "重度“阴霾”笼罩", "班机延误"]);
+  const plan = FX.effectBadges([1188, 1202, 1314], { vars });
+  assert.deepEqual(plan.shown.map(f => f.cn), ["喷气旅", "重度“阴霾”笼罩", "缺少飞行员"]);
 });
 
 check("图标徽标带可读名称、完整说明、图标路径与映射色", () => {
@@ -134,7 +179,7 @@ check("未知效果 id 也有通用标记与说明兜底", () => {
 });
 
 check("作战限制（负面）带警示样式标记", () => {
-  const out = FX.effectsHtml([1315], { vars });
+  const out = FX.effectsHtml([1314], { vars });
   assert.match(out, /pc-fx-neg/);
   assert.match(out, /data-fx-cat="作战限制"/);
 });
@@ -188,7 +233,7 @@ check("补充图标按 tier 2 排在威胁之后，同图标仍去重", () => {
   assert.match(tcs, /data-fx-icon="tcs\.png"/);
   assert.match(tcs, /data-fx-cn="终结族遏制体系\+"/);
   // 没有确切素材的仍走短文字标签（不得凭空造图标）
-  const gloom = FX.effectsHtml([1188, 1193, 1315], { vars });
+  const gloom = FX.effectsHtml([1188, 1193, 1314], { vars });
   assert.doesNotMatch(gloom, /data-fx-icon/);
   assert.match(gloom, /pc-fx-txt/);
 });
@@ -519,5 +564,18 @@ console.log(`${checks} planet-card regression cases passed.`);
   assert.ok(g1.text.includes("减少10%"), g1.text);
   const f0 = F("撤离时间额外延迟 30 秒。", "FLIGHT DELAY");
   assert.equal(f0.text, "撤离时间额外延迟 30 秒。"); assert.equal(f0.dynamic, false);
+  const fLiteral = F("医疗包和补给箱中包含[动态值]个额外治疗剂。", "PLENTYFUL STIMS");
+  assert.equal(fLiteral.dynamic, true);
+  assert.equal(fLiteral.template, false);
+  // effectType=32 的 #V_ONE 是战备载荷哈希，未解析时只能是占位模板，不能显示成数字。
+  const t1 = F("<i=1>#V_ONE</i>战略配备可供所有绝地潜兵使用。", "WEAPONS EXPERIMENTATION",
+    null, { t: 32, vt: [4, 1], v: [2257364273, 0] });
+  assert.equal(t1.text, "[占位模板：未解析战备]战略配备可供所有绝地潜兵使用。");
+  assert.equal(t1.template, true); assert.equal(t1.dynamic, false);
+  assert.ok(!t1.text.includes("2257364273"));
+  const t2 = F("The <i=1>#V_ONE</i> stratagem is available.",
+    "WEAPONS EXPERIMENTATION");
+  assert.equal(t2.text, "The [占位模板：未解析战备] stratagem is available.");
+  assert.equal(t2.template, true);
 }
 console.log("planet-cards-check: fillEffectTemplate assertions passed");

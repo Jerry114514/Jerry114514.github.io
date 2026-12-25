@@ -21,11 +21,15 @@ assert.ok(html.includes('function etaOfNet'), 'ETA 计算必须保留');
 assert.ok(html.includes('rateModel(p)'), '实测优先的 rateModel 必须保留');
 assert.ok(html.includes('HD2Recent.load'), '实测帧加载必须保留');
 assert.ok(html.includes('hd2_variables.json'), '词条必须接入行动变量表（中文描述权威源）');
-assert.ok(html.includes('if (cn && seen[cn]) return;'), '星球详情词条必须按中文名去重');
+assert.ok(html.includes('if (cn && seen[cn]) {'), '星球详情词条必须按中文名去重');
+assert.ok(html.includes('prev.desc = prev.desc ? prev.desc + "\\n\\n" + row.desc : row.desc;'),
+  '同名但说明不同的词条必须合并说明，不能静默丢弃');
 assert.ok(
   html.includes('desc: (v && v.desc) || (meta.description_cn || ""),'),
   '星球详情词条必须保留行动变量表的完整中文描述'
 );
+assert.ok(html.includes('这是尚未解析具体战备的占位模板，不是完整官方文案'),
+  '未解析武器试验必须明确标注为占位模板');
 
 // ---- 3) 依赖模块与 SEO 基建 ----
 for (const src of ['./js/tactical.js', './js/forecast.js', './js/regions.js', './js/rate-source.js', './css/forecast.css']) {
