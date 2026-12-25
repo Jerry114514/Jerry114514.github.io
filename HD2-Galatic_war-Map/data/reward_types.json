@@ -1,12 +1,30 @@
 {
  "_meta": {
   "desc": "战役奖励 mixId → 类型明文/图标。**自动生成，勿手改**（改也下次刷新会覆盖）：跑 python scripts/fetch_reward_types.py 重新生成。",
-  "source": "https://helldiverscompanion.com 前端 bundle 的奖励解析函数（结构锚点提取，见脚本头部说明）",
+  "source": "https://helldiverscompanion.com 前端 bundle 的奖励解析函数（结构锚点提取，见脚本头部说明） + Arrowhead 官方 Progression/items（仅补全高置信类别）",
   "method": "scripts/fetch_reward_types.py",
-  "chunk": "BKrC7bYi.js",
-  "generated_at": "2026-10-21T01:32:11Z",
-  "count": 1249,
-  "override": "人工补充/覆盖走 HD2-Galatic_war-Map/data/campaign_zh.json 的 reward_types（优先级更高，可额外给 detail 说明「具体是哪件装备」——上游没有这个信息）"
+  "chunk": "CiM-GvbJ.js",
+  "generated_at": "2026-12-25T02:59:19Z",
+  "count": 1511,
+  "override": "人工补充/覆盖走 HD2-Galatic_war-Map/data/campaign_zh.json 的 reward_types（优先级更高，可额外给 detail 说明「具体是哪件装备」——上游没有这个信息）",
+  "progression": {
+   "url": "https://api.live.prod.thehelldiversgame.com/api/Progression/items",
+   "learned_categories": {
+    "4": {
+     "type": "Pattern",
+     "support": 63
+    },
+    "10": {
+     "type": "Stratagem",
+     "support": 110
+    },
+    "11": {
+     "type": "Stratagem",
+     "support": 110
+    }
+   },
+   "added": 149
+  }
  },
  "types": {
   "1004735217": {
@@ -37,6 +55,13 @@
    "img": "./assets/campaign/reward_cape.svg",
    "icBuild": "currency.item_cape2|#FBFAF5|0.8|0,-3"
   },
+  "1006265740": {
+   "en": "Body Armor",
+   "cn": "护甲",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "icBuild": "currency.item_armor|#FBFAF5|0.72"
+  },
   "1010744048": {
    "en": "Body Armor",
    "cn": "护甲",
@@ -57,6 +82,13 @@
    "icon": "stratagem",
    "img": "./assets/campaign/reward_stratagem.svg",
    "icBuild": "currency.item_stratagem|#FBFAF5|0.56"
+  },
+  "1029144668": {
+   "en": "Body Armor",
+   "cn": "护甲",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "icBuild": "currency.item_armor|#FBFAF5|0.72"
   },
   "1030888251": {
    "en": "Throwable",
@@ -128,6 +160,13 @@
    "img": "./assets/campaign/reward_item.svg",
    "icBuild": "currency.item_helmet|#FBFAF5|0.80"
   },
+  "1072267050": {
+   "en": "Stratagem",
+   "cn": "战略配备",
+   "icon": "stratagem",
+   "img": "./assets/campaign/reward_stratagem.svg",
+   "icBuild": "currency.item_stratagem|#FBFAF5|0.56"
+  },
   "1078307866": {
    "en": "Stratagem",
    "cn": "战略配备",
@@ -184,6 +223,13 @@
    "img": "./assets/campaign/reward_cape.svg",
    "icBuild": "currency.item_cape2|#FBFAF5|0.8|0,-3"
   },
+  "1091031176": {
+   "en": "Helmet",
+   "cn": "头盔",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "icBuild": "currency.item_helmet|#FBFAF5|0.80"
+  },
   "1091253198": {
    "en": "Stratagem",
    "cn": "战略配备",
@@ -219,6 +265,13 @@
    "img": "./assets/campaign/reward_item.svg",
    "icBuild": "currency.item_helmet|#FBFAF5|0.80"
   },
+  "1107284569": {
+   "en": "Pattern",
+   "cn": "涂装",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "icBuild": "entity.cosmetic_pattern|#FBFAF5|0.7"
+  },
   "1110811387": {
    "en": "Stratagem",
    "cn": "战略配备",
@@ -239,6 +292,13 @@
    "icon": "cape",
    "img": "./assets/campaign/reward_cape.svg",
    "icBuild": "currency.item_cape2|#FBFAF5|0.8|0,-3"
+  },
+  "1119259337": {
+   "en": "Stratagem",
+   "cn": "战略配备",
+   "icon": "stratagem",
+   "img": "./assets/campaign/reward_stratagem.svg",
+   "icBuild": "currency.item_stratagem|#FBFAF5|0.56"
   },
   "1122513689": {
    "en": "Helmet",
@@ -353,6 +413,13 @@
    "icBuild": "entity.cosmetic_pattern|#FBFAF5|0.7"
   },
   "1159284196": {
+   "en": "Stratagem",
+   "cn": "战略配备",
+   "icon": "stratagem",
+   "img": "./assets/campaign/reward_stratagem.svg",
+   "icBuild": "currency.item_stratagem|#FBFAF5|0.56"
+  },
+  "1160644752": {
    "en": "Stratagem",
    "cn": "战略配备",
    "icon": "stratagem",
@@ -625,6 +692,13 @@
    "img": "./assets/campaign/reward_stratagem.svg",
    "icBuild": "currency.item_stratagem|#FBFAF5|0.56"
   },
+  "1274662032": {
+   "en": "Helmet",
+   "cn": "头盔",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "icBuild": "currency.item_helmet|#FBFAF5|0.80"
+  },
   "127822328": {
    "en": "Stratagem",
    "cn": "战略配备",
@@ -702,6 +776,13 @@
    "img": "./assets/campaign/reward_item.svg",
    "icBuild": "currency.item_helmet|#FBFAF5|0.80"
   },
+  "1305396035": {
+   "en": "Cape",
+   "cn": "披风",
+   "icon": "cape",
+   "img": "./assets/campaign/reward_cape.svg",
+   "icBuild": "currency.item_cape2|#FBFAF5|0.8|0,-3"
+  },
   "1305954758": {
    "en": "Body Armor",
    "cn": "护甲",
@@ -771,6 +852,13 @@
    "icon": "stratagem",
    "img": "./assets/campaign/reward_stratagem.svg",
    "icBuild": "currency.item_stratagem|#FBFAF5|0.56"
+  },
+  "1329667678": {
+   "en": "Helmet",
+   "cn": "头盔",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "icBuild": "currency.item_helmet|#FBFAF5|0.80"
   },
   "1332530540": {
    "en": "Helmet",
@@ -876,6 +964,13 @@
    "icon": "item",
    "img": "./assets/campaign/reward_item.svg",
    "icBuild": "currency.item_helmet|#FBFAF5|0.80"
+  },
+  "1382081790": {
+   "en": "Stratagem",
+   "cn": "战略配备",
+   "icon": "stratagem",
+   "img": "./assets/campaign/reward_stratagem.svg",
+   "icBuild": "currency.item_stratagem|#FBFAF5|0.56"
   },
   "1382612374": {
    "en": "Stratagem",
@@ -1121,6 +1216,13 @@
    "icon": "item",
    "img": "./assets/campaign/reward_item.svg",
    "icBuild": "currency.item_helmet|#FBFAF5|0.80"
+  },
+  "1474696864": {
+   "en": "Primary",
+   "cn": "主武器",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "icBuild": "currency.item_rifle|#FBFAF5|0.8|0,-1"
   },
   "1475463359": {
    "en": "Helmet",
@@ -1388,6 +1490,20 @@
    "img": "./assets/campaign/reward_item.svg",
    "icBuild": "currency.item_armor|#FBFAF5|0.72"
   },
+  "1595311067": {
+   "en": "Stratagem",
+   "cn": "战略配备",
+   "icon": "stratagem",
+   "img": "./assets/campaign/reward_stratagem.svg",
+   "icBuild": "currency.item_stratagem|#FBFAF5|0.56"
+  },
+  "1596272942": {
+   "en": "Helmet",
+   "cn": "头盔",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "icBuild": "currency.item_helmet|#FBFAF5|0.80"
+  },
   "1597673685": {
    "en": "Stratagem",
    "cn": "战略配备",
@@ -1444,6 +1560,13 @@
    "img": "./assets/campaign/reward_stratagem.svg",
    "icBuild": "currency.item_stratagem|#FBFAF5|0.56"
   },
+  "1622418286": {
+   "en": "Body Armor",
+   "cn": "护甲",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "icBuild": "currency.item_armor|#FBFAF5|0.72"
+  },
   "162565828": {
    "en": "Body Armor",
    "cn": "护甲",
@@ -1478,6 +1601,13 @@
    "icon": "item",
    "img": "./assets/campaign/reward_item.svg",
    "icBuild": "currency.item_armor|#FBFAF5|0.72"
+  },
+  "1639485025": {
+   "en": "Primary",
+   "cn": "主武器",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "icBuild": "currency.item_rifle|#FBFAF5|0.8|0,-1"
   },
   "1639574879": {
    "en": "Throwable",
@@ -1604,6 +1734,13 @@
    "icon": "stratagem",
    "img": "./assets/campaign/reward_stratagem.svg",
    "icBuild": "currency.item_stratagem|#FBFAF5|0.56"
+  },
+  "1700410233": {
+   "en": "Sidearm",
+   "cn": "副武器",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "icBuild": "currency.item_pistol|#FBFAF5|0.80|1,-4"
   },
   "1703992205": {
    "en": "Stratagem",
@@ -1773,6 +1910,20 @@
    "img": "./assets/campaign/reward_cape.svg",
    "icBuild": "currency.item_cape2|#FBFAF5|0.8|0,-3"
   },
+  "1790243961": {
+   "en": "Stratagem",
+   "cn": "战略配备",
+   "icon": "stratagem",
+   "img": "./assets/campaign/reward_stratagem.svg",
+   "icBuild": "currency.item_stratagem|#FBFAF5|0.56"
+  },
+  "1793120038": {
+   "en": "Cape",
+   "cn": "披风",
+   "icon": "cape",
+   "img": "./assets/campaign/reward_cape.svg",
+   "icBuild": "currency.item_cape2|#FBFAF5|0.8|0,-3"
+  },
   "1794436168": {
    "en": "Primary",
    "cn": "主武器",
@@ -1794,6 +1945,13 @@
    "img": "./assets/campaign/reward_item.svg",
    "icBuild": "currency.item_helmet|#FBFAF5|0.80"
   },
+  "1808786641": {
+   "en": "Cape",
+   "cn": "披风",
+   "icon": "cape",
+   "img": "./assets/campaign/reward_cape.svg",
+   "icBuild": "currency.item_cape2|#FBFAF5|0.8|0,-3"
+  },
   "1809542137": {
    "en": "Body Armor",
    "cn": "护甲",
@@ -1807,6 +1965,13 @@
    "icon": "stratagem",
    "img": "./assets/campaign/reward_stratagem.svg",
    "icBuild": "currency.item_stratagem|#FBFAF5|0.56"
+  },
+  "1813909228": {
+   "en": "Body Armor",
+   "cn": "护甲",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "icBuild": "currency.item_armor|#FBFAF5|0.72"
   },
   "182347545": {
    "en": "Body Armor",
@@ -1885,12 +2050,26 @@
    "img": "./assets/campaign/reward_item.svg",
    "icBuild": "currency.item_grenade|#FBFAF5|0.64"
   },
+  "1861552069": {
+   "en": "Pattern",
+   "cn": "涂装",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "icBuild": "entity.cosmetic_pattern|#FBFAF5|0.7"
+  },
   "1864729208": {
    "en": "Pattern",
    "cn": "涂装",
    "icon": "item",
    "img": "./assets/campaign/reward_item.svg",
    "icBuild": "entity.cosmetic_pattern|#FBFAF5|0.7"
+  },
+  "186664391": {
+   "en": "Body Armor",
+   "cn": "护甲",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "icBuild": "currency.item_armor|#FBFAF5|0.72"
   },
   "1868571870": {
    "en": "Stratagem",
@@ -1941,6 +2120,13 @@
    "img": "./assets/campaign/reward_item.svg",
    "icBuild": "currency.item_armor|#FBFAF5|0.72"
   },
+  "1892237916": {
+   "en": "Throwable",
+   "cn": "投掷物",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "icBuild": "currency.item_grenade|#FBFAF5|0.64"
+  },
   "189227448": {
    "en": "Throwable",
    "cn": "投掷物",
@@ -1989,6 +2175,13 @@
    "icon": "item",
    "img": "./assets/campaign/reward_item.svg",
    "icBuild": "currency.item_helmet|#FBFAF5|0.80"
+  },
+  "1913472862": {
+   "en": "Pattern",
+   "cn": "涂装",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "icBuild": "entity.cosmetic_pattern|#FBFAF5|0.7"
   },
   "1917125054": {
    "en": "Cape",
@@ -2144,7 +2337,7 @@
    "img": "./assets/campaign/reward_item.svg",
    "icBuild": "currency.item_helmet|#FBFAF5|0.80"
   },
-  "1951513251": {
+  "1952614298": {
    "en": "Helmet",
    "cn": "头盔",
    "icon": "item",
@@ -2158,12 +2351,26 @@
    "img": "./assets/campaign/reward_item.svg",
    "icBuild": "currency.item_armor|#FBFAF5|0.72"
   },
+  "1964240160": {
+   "en": "Body Armor",
+   "cn": "护甲",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "icBuild": "currency.item_armor|#FBFAF5|0.72"
+  },
   "1967836924": {
    "en": "Helmet",
    "cn": "头盔",
    "icon": "item",
    "img": "./assets/campaign/reward_item.svg",
    "icBuild": "currency.item_helmet|#FBFAF5|0.80"
+  },
+  "1968585663": {
+   "en": "Body Armor",
+   "cn": "护甲",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "icBuild": "currency.item_armor|#FBFAF5|0.72"
   },
   "1969314276": {
    "en": "Body Armor",
@@ -2354,6 +2561,13 @@
    "img": "./assets/campaign/reward_stratagem.svg",
    "icBuild": "currency.item_stratagem|#FBFAF5|0.56"
   },
+  "2028427002": {
+   "en": "Stratagem",
+   "cn": "战略配备",
+   "icon": "stratagem",
+   "img": "./assets/campaign/reward_stratagem.svg",
+   "icBuild": "currency.item_stratagem|#FBFAF5|0.56"
+  },
   "2030836577": {
    "en": "Helmet",
    "cn": "头盔",
@@ -2452,6 +2666,13 @@
    "img": "./assets/campaign/reward_item.svg",
    "icBuild": "currency.item_helmet|#FBFAF5|0.80"
   },
+  "2068023776": {
+   "en": "Cape",
+   "cn": "披风",
+   "icon": "cape",
+   "img": "./assets/campaign/reward_cape.svg",
+   "icBuild": "currency.item_cape2|#FBFAF5|0.8|0,-3"
+  },
   "2070152922": {
    "en": "Helmet",
    "cn": "头盔",
@@ -2523,6 +2744,20 @@
    "icBuild": "entity.cosmetic_pattern|#FBFAF5|0.7"
   },
   "2090263706": {
+   "en": "Body Armor",
+   "cn": "护甲",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "icBuild": "currency.item_armor|#FBFAF5|0.72"
+  },
+  "2090398310": {
+   "en": "Pattern",
+   "cn": "涂装",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "icBuild": "entity.cosmetic_pattern|#FBFAF5|0.7"
+  },
+  "209171707": {
    "en": "Body Armor",
    "cn": "护甲",
    "icon": "item",
@@ -2732,6 +2967,13 @@
    "img": "./assets/campaign/reward_stratagem.svg",
    "icBuild": "currency.item_stratagem|#FBFAF5|0.56"
   },
+  "2189276962": {
+   "en": "Cape",
+   "cn": "披风",
+   "icon": "cape",
+   "img": "./assets/campaign/reward_cape.svg",
+   "icBuild": "currency.item_cape2|#FBFAF5|0.8|0,-3"
+  },
   "21904416": {
    "en": "Pattern",
    "cn": "涂装",
@@ -2754,6 +2996,13 @@
    "icBuild": "currency.item_stratagem|#FBFAF5|0.56"
   },
   "2207713849": {
+   "en": "Stratagem",
+   "cn": "战略配备",
+   "icon": "stratagem",
+   "img": "./assets/campaign/reward_stratagem.svg",
+   "icBuild": "currency.item_stratagem|#FBFAF5|0.56"
+  },
+  "2208437014": {
    "en": "Stratagem",
    "cn": "战略配备",
    "icon": "stratagem",
@@ -2795,12 +3044,26 @@
    "img": "./assets/campaign/reward_item.svg",
    "icBuild": "currency.item_helmet|#FBFAF5|0.80"
   },
+  "2218957487": {
+   "en": "Stratagem",
+   "cn": "战略配备",
+   "icon": "stratagem",
+   "img": "./assets/campaign/reward_stratagem.svg",
+   "icBuild": "currency.item_stratagem|#FBFAF5|0.56"
+  },
   "2229216190": {
    "en": "Stratagem",
    "cn": "战略配备",
    "icon": "stratagem",
    "img": "./assets/campaign/reward_stratagem.svg",
    "icBuild": "currency.item_stratagem|#FBFAF5|0.56"
+  },
+  "2229274607": {
+   "en": "Pattern",
+   "cn": "涂装",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "icBuild": "entity.cosmetic_pattern|#FBFAF5|0.7"
   },
   "2230051894": {
    "en": "Stratagem",
@@ -2900,6 +3163,13 @@
    "img": "./assets/campaign/reward_stratagem.svg",
    "icBuild": "currency.item_stratagem|#FBFAF5|0.56"
   },
+  "2266133478": {
+   "en": "Stratagem",
+   "cn": "战略配备",
+   "icon": "stratagem",
+   "img": "./assets/campaign/reward_stratagem.svg",
+   "icBuild": "currency.item_stratagem|#FBFAF5|0.56"
+  },
   "2266266587": {
    "en": "Stratagem",
    "cn": "战略配备",
@@ -2913,6 +3183,13 @@
    "icon": "stratagem",
    "img": "./assets/campaign/reward_stratagem.svg",
    "icBuild": "currency.item_stratagem|#FBFAF5|0.56"
+  },
+  "2272511873": {
+   "en": "Cape",
+   "cn": "披风",
+   "icon": "cape",
+   "img": "./assets/campaign/reward_cape.svg",
+   "icBuild": "currency.item_cape2|#FBFAF5|0.8|0,-3"
   },
   "2273006189": {
    "en": "Stratagem",
@@ -2984,6 +3261,13 @@
    "img": "./assets/campaign/reward_item.svg",
    "icBuild": "currency.item_helmet|#FBFAF5|0.80"
   },
+  "2317175836": {
+   "en": "Cape",
+   "cn": "披风",
+   "icon": "cape",
+   "img": "./assets/campaign/reward_cape.svg",
+   "icBuild": "currency.item_cape2|#FBFAF5|0.8|0,-3"
+  },
   "2319566343": {
    "en": "Stratagem",
    "cn": "战略配备",
@@ -3040,6 +3324,13 @@
    "img": "./assets/campaign/reward_item.svg",
    "icBuild": "currency.item_armor|#FBFAF5|0.72"
   },
+  "2355815292": {
+   "en": "Body Armor",
+   "cn": "护甲",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "icBuild": "currency.item_armor|#FBFAF5|0.72"
+  },
   "2355853539": {
    "en": "Helmet",
    "cn": "头盔",
@@ -3068,6 +3359,13 @@
    "img": "./assets/campaign/reward_item.svg",
    "icBuild": "currency.item_helmet|#FBFAF5|0.80"
   },
+  "2365871853": {
+   "en": "Body Armor",
+   "cn": "护甲",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "icBuild": "currency.item_armor|#FBFAF5|0.72"
+  },
   "2366040666": {
    "en": "Helmet",
    "cn": "头盔",
@@ -3088,6 +3386,13 @@
    "icon": "item",
    "img": "./assets/campaign/reward_item.svg",
    "icBuild": "currency.item_helmet|#FBFAF5|0.80"
+  },
+  "2381989410": {
+   "en": "Stratagem",
+   "cn": "战略配备",
+   "icon": "stratagem",
+   "img": "./assets/campaign/reward_stratagem.svg",
+   "icBuild": "currency.item_stratagem|#FBFAF5|0.56"
   },
   "238751935": {
    "en": "Helmet",
@@ -3138,12 +3443,26 @@
    "img": "./assets/campaign/reward_stratagem.svg",
    "icBuild": "currency.item_stratagem|#FBFAF5|0.56"
   },
+  "2402976002": {
+   "en": "Helmet",
+   "cn": "头盔",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "icBuild": "currency.item_helmet|#FBFAF5|0.80"
+  },
   "240614143": {
    "en": "Stratagem",
    "cn": "战略配备",
    "icon": "stratagem",
    "img": "./assets/campaign/reward_stratagem.svg",
    "icBuild": "currency.item_stratagem|#FBFAF5|0.56"
+  },
+  "2407633601": {
+   "en": "Helmet",
+   "cn": "头盔",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "icBuild": "currency.item_helmet|#FBFAF5|0.80"
   },
   "2409962036": {
    "en": "Helmet",
@@ -3165,6 +3484,13 @@
    "icon": "item",
    "img": "./assets/campaign/reward_item.svg",
    "icBuild": "entity.cosmetic_pattern|#FBFAF5|0.7"
+  },
+  "2428534546": {
+   "en": "Stratagem",
+   "cn": "战略配备",
+   "icon": "stratagem",
+   "img": "./assets/campaign/reward_stratagem.svg",
+   "icBuild": "currency.item_stratagem|#FBFAF5|0.56"
   },
   "2432087455": {
    "en": "Stratagem",
@@ -3195,6 +3521,13 @@
    "icBuild": "currency.item_stratagem|#FBFAF5|0.56"
   },
   "2446816200": {
+   "en": "Helmet",
+   "cn": "头盔",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "icBuild": "currency.item_helmet|#FBFAF5|0.80"
+  },
+  "2448276423": {
    "en": "Helmet",
    "cn": "头盔",
    "icon": "item",
@@ -3257,6 +3590,13 @@
    "img": "./assets/campaign/reward_item.svg",
    "icBuild": "entity.cosmetic_pattern|#FBFAF5|0.7"
   },
+  "2489441855": {
+   "en": "Pattern",
+   "cn": "涂装",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "icBuild": "entity.cosmetic_pattern|#FBFAF5|0.7"
+  },
   "2490694381": {
    "en": "Pattern",
    "cn": "涂装",
@@ -3313,6 +3653,13 @@
    "img": "./assets/campaign/reward_item.svg",
    "icBuild": "entity.cosmetic_pattern|#FBFAF5|0.7"
   },
+  "2546031410": {
+   "en": "Cape",
+   "cn": "披风",
+   "icon": "cape",
+   "img": "./assets/campaign/reward_cape.svg",
+   "icBuild": "currency.item_cape2|#FBFAF5|0.8|0,-3"
+  },
   "2546928266": {
    "en": "Body Armor",
    "cn": "护甲",
@@ -3342,6 +3689,13 @@
    "icBuild": "currency.item_stratagem|#FBFAF5|0.56"
   },
   "2553569133": {
+   "en": "Body Armor",
+   "cn": "护甲",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "icBuild": "currency.item_armor|#FBFAF5|0.72"
+  },
+  "2554075843": {
    "en": "Body Armor",
    "cn": "护甲",
    "icon": "item",
@@ -3424,6 +3778,13 @@
    "icon": "item",
    "img": "./assets/campaign/reward_item.svg",
    "icBuild": "currency.item_helmet|#FBFAF5|0.80"
+  },
+  "2587822579": {
+   "en": "Stratagem",
+   "cn": "战略配备",
+   "icon": "stratagem",
+   "img": "./assets/campaign/reward_stratagem.svg",
+   "icBuild": "currency.item_stratagem|#FBFAF5|0.56"
   },
   "2587901119": {
    "en": "Stratagem",
@@ -3698,6 +4059,20 @@
    "img": "./assets/campaign/reward_stratagem.svg",
    "icBuild": "currency.item_stratagem|#FBFAF5|0.56"
   },
+  "2687829093": {
+   "en": "Helmet",
+   "cn": "头盔",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "icBuild": "currency.item_helmet|#FBFAF5|0.80"
+  },
+  "2688443218": {
+   "en": "Cape",
+   "cn": "披风",
+   "icon": "cape",
+   "img": "./assets/campaign/reward_cape.svg",
+   "icBuild": "currency.item_cape2|#FBFAF5|0.8|0,-3"
+  },
   "269114829": {
    "en": "Body Armor",
    "cn": "护甲",
@@ -3740,6 +4115,13 @@
    "img": "./assets/campaign/reward_item.svg",
    "icBuild": "currency.item_armor|#FBFAF5|0.72"
   },
+  "2707945052": {
+   "en": "Pattern",
+   "cn": "涂装",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "icBuild": "entity.cosmetic_pattern|#FBFAF5|0.7"
+  },
   "2712908266": {
    "en": "Body Armor",
    "cn": "护甲",
@@ -3754,12 +4136,26 @@
    "img": "./assets/campaign/reward_stratagem.svg",
    "icBuild": "currency.item_stratagem|#FBFAF5|0.56"
   },
+  "2715641240": {
+   "en": "Stratagem",
+   "cn": "战略配备",
+   "icon": "stratagem",
+   "img": "./assets/campaign/reward_stratagem.svg",
+   "icBuild": "currency.item_stratagem|#FBFAF5|0.56"
+  },
   "2720892179": {
    "en": "Stratagem",
    "cn": "战略配备",
    "icon": "stratagem",
    "img": "./assets/campaign/reward_stratagem.svg",
    "icBuild": "currency.item_stratagem|#FBFAF5|0.56"
+  },
+  "2722369635": {
+   "en": "Body Armor",
+   "cn": "护甲",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "icBuild": "currency.item_armor|#FBFAF5|0.72"
   },
   "2724618555": {
    "en": "Stratagem",
@@ -3830,6 +4226,13 @@
    "icon": "item",
    "img": "./assets/campaign/reward_item.svg",
    "icBuild": "entity.cosmetic_pattern|#FBFAF5|0.7"
+  },
+  "2750498425": {
+   "en": "Primary",
+   "cn": "主武器",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "icBuild": "currency.item_rifle|#FBFAF5|0.8|0,-1"
   },
   "2754954732": {
    "en": "Helmet",
@@ -3957,6 +4360,13 @@
    "img": "./assets/campaign/reward_item.svg",
    "icBuild": "currency.item_helmet|#FBFAF5|0.80"
   },
+  "2794488789": {
+   "en": "Helmet",
+   "cn": "头盔",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "icBuild": "currency.item_helmet|#FBFAF5|0.80"
+  },
   "2794703739": {
    "en": "Helmet",
    "cn": "头盔",
@@ -4013,6 +4423,13 @@
    "img": "./assets/campaign/reward_item.svg",
    "icBuild": "currency.item_pistol|#FBFAF5|0.80|1,-4"
   },
+  "2814016726": {
+   "en": "Pattern",
+   "cn": "涂装",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "icBuild": "entity.cosmetic_pattern|#FBFAF5|0.7"
+  },
   "2819922064": {
    "en": "Pattern",
    "cn": "涂装",
@@ -4040,6 +4457,13 @@
    "icon": "item",
    "img": "./assets/campaign/reward_item.svg",
    "icBuild": "currency.item_grenade|#FBFAF5|0.64"
+  },
+  "2823981121": {
+   "en": "Helmet",
+   "cn": "头盔",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "icBuild": "currency.item_helmet|#FBFAF5|0.80"
   },
   "2828810781": {
    "en": "Stratagem",
@@ -4133,6 +4557,13 @@
    "icBuild": "currency.item_cape2|#FBFAF5|0.8|0,-3"
   },
   "2861095790": {
+   "en": "Stratagem",
+   "cn": "战略配备",
+   "icon": "stratagem",
+   "img": "./assets/campaign/reward_stratagem.svg",
+   "icBuild": "currency.item_stratagem|#FBFAF5|0.56"
+  },
+  "286504961": {
    "en": "Stratagem",
    "cn": "战略配备",
    "icon": "stratagem",
@@ -4286,13 +4717,6 @@
    "img": "./assets/campaign/reward_item.svg",
    "icBuild": "currency.item_armor|#FBFAF5|0.72"
   },
-  "2918647117": {
-   "en": "Stratagem",
-   "cn": "战略配备",
-   "icon": "stratagem",
-   "img": "./assets/campaign/reward_stratagem.svg",
-   "icBuild": "currency.item_stratagem|#FBFAF5|0.56"
-  },
   "2919842659": {
    "en": "Stratagem",
    "cn": "战略配备",
@@ -4329,6 +4753,13 @@
    "icBuild": "currency.item_armor|#FBFAF5|0.72"
   },
   "2934950455": {
+   "en": "Stratagem",
+   "cn": "战略配备",
+   "icon": "stratagem",
+   "img": "./assets/campaign/reward_stratagem.svg",
+   "icBuild": "currency.item_stratagem|#FBFAF5|0.56"
+  },
+  "2938888268": {
    "en": "Stratagem",
    "cn": "战略配备",
    "icon": "stratagem",
@@ -4432,6 +4863,13 @@
    "icon": "item",
    "img": "./assets/campaign/reward_item.svg",
    "icBuild": "currency.item_helmet|#FBFAF5|0.80"
+  },
+  "2979303494": {
+   "en": "Primary",
+   "cn": "主武器",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "icBuild": "currency.item_rifle|#FBFAF5|0.8|0,-1"
   },
   "2979884042": {
    "en": "Helmet",
@@ -4706,6 +5144,13 @@
    "img": "./assets/campaign/reward_item.svg",
    "icBuild": "currency.item_armor|#FBFAF5|0.72"
   },
+  "3082503125": {
+   "en": "Stratagem",
+   "cn": "战略配备",
+   "icon": "stratagem",
+   "img": "./assets/campaign/reward_stratagem.svg",
+   "icBuild": "currency.item_stratagem|#FBFAF5|0.56"
+  },
   "3085503322": {
    "en": "Stratagem",
    "cn": "战略配备",
@@ -4819,6 +5264,13 @@
    "icBuild": "currency.item_cape2|#FBFAF5|0.8|0,-3"
   },
   "3145502630": {
+   "en": "Pattern",
+   "cn": "涂装",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "icBuild": "entity.cosmetic_pattern|#FBFAF5|0.7"
+  },
+  "3148883374": {
    "en": "Pattern",
    "cn": "涂装",
    "icon": "item",
@@ -5091,6 +5543,13 @@
    "img": "./assets/campaign/reward_item.svg",
    "icBuild": "currency.item_armor|#FBFAF5|0.72"
   },
+  "3252086504": {
+   "en": "Pattern",
+   "cn": "涂装",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "icBuild": "entity.cosmetic_pattern|#FBFAF5|0.7"
+  },
   "3253029690": {
    "en": "Stratagem",
    "cn": "战略配备",
@@ -5161,12 +5620,26 @@
    "img": "./assets/campaign/reward_stratagem.svg",
    "icBuild": "currency.item_stratagem|#FBFAF5|0.56"
   },
+  "3281702796": {
+   "en": "Stratagem",
+   "cn": "战略配备",
+   "icon": "stratagem",
+   "img": "./assets/campaign/reward_stratagem.svg",
+   "icBuild": "currency.item_stratagem|#FBFAF5|0.56"
+  },
   "3285635529": {
    "en": "Helmet",
    "cn": "头盔",
    "icon": "item",
    "img": "./assets/campaign/reward_item.svg",
    "icBuild": "currency.item_helmet|#FBFAF5|0.80"
+  },
+  "3286567865": {
+   "en": "Sidearm",
+   "cn": "副武器",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "icBuild": "currency.item_pistol|#FBFAF5|0.80|1,-4"
   },
   "3288352984": {
    "en": "Stratagem",
@@ -5216,6 +5689,13 @@
    "icon": "item",
    "img": "./assets/campaign/reward_item.svg",
    "icBuild": "currency.item_helmet|#FBFAF5|0.80"
+  },
+  "3318281709": {
+   "en": "Stratagem",
+   "cn": "战略配备",
+   "icon": "stratagem",
+   "img": "./assets/campaign/reward_stratagem.svg",
+   "icBuild": "currency.item_stratagem|#FBFAF5|0.56"
   },
   "3322703981": {
    "en": "Body Armor",
@@ -5378,6 +5858,13 @@
    "img": "./assets/campaign/reward_item.svg",
    "icBuild": "currency.item_armor|#FBFAF5|0.72"
   },
+  "3391936481": {
+   "en": "Pattern",
+   "cn": "涂装",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "icBuild": "entity.cosmetic_pattern|#FBFAF5|0.7"
+  },
   "339272294": {
    "en": "Primary",
    "cn": "主武器",
@@ -5497,6 +5984,13 @@
    "img": "./assets/campaign/reward_item.svg",
    "icBuild": "currency.item_helmet|#FBFAF5|0.80"
   },
+  "344455342": {
+   "en": "Stratagem",
+   "cn": "战略配备",
+   "icon": "stratagem",
+   "img": "./assets/campaign/reward_stratagem.svg",
+   "icBuild": "currency.item_stratagem|#FBFAF5|0.56"
+  },
   "3455841218": {
    "en": "Stratagem",
    "cn": "战略配备",
@@ -5587,6 +6081,13 @@
    "icon": "stratagem",
    "img": "./assets/campaign/reward_stratagem.svg",
    "icBuild": "currency.item_stratagem|#FBFAF5|0.56"
+  },
+  "351568294": {
+   "en": "Helmet",
+   "cn": "头盔",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "icBuild": "currency.item_helmet|#FBFAF5|0.80"
   },
   "3517336259": {
    "en": "Helmet",
@@ -5707,6 +6208,13 @@
    "img": "./assets/campaign/reward_stratagem.svg",
    "icBuild": "currency.item_stratagem|#FBFAF5|0.56"
   },
+  "3572230808": {
+   "en": "Cape",
+   "cn": "披风",
+   "icon": "cape",
+   "img": "./assets/campaign/reward_cape.svg",
+   "icBuild": "currency.item_cape2|#FBFAF5|0.8|0,-3"
+  },
   "3575510428": {
    "en": "Stratagem",
    "cn": "战略配备",
@@ -5798,6 +6306,13 @@
    "img": "./assets/campaign/reward_item.svg",
    "icBuild": "entity.cosmetic_pattern|#FBFAF5|0.7"
   },
+  "3620158227": {
+   "en": "Helmet",
+   "cn": "头盔",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "icBuild": "currency.item_helmet|#FBFAF5|0.80"
+  },
   "3623018063": {
    "en": "Primary",
    "cn": "主武器",
@@ -5811,6 +6326,13 @@
    "icon": "item",
    "img": "./assets/campaign/reward_item.svg",
    "icBuild": "currency.item_armor|#FBFAF5|0.72"
+  },
+  "363224733": {
+   "en": "Stratagem",
+   "cn": "战略配备",
+   "icon": "stratagem",
+   "img": "./assets/campaign/reward_stratagem.svg",
+   "icBuild": "currency.item_stratagem|#FBFAF5|0.56"
   },
   "3639806567": {
    "en": "Body Armor",
@@ -5910,6 +6432,13 @@
    "img": "./assets/campaign/reward_cape.svg",
    "icBuild": "currency.item_cape2|#FBFAF5|0.8|0,-3"
   },
+  "3692911285": {
+   "en": "Helmet",
+   "cn": "头盔",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "icBuild": "currency.item_helmet|#FBFAF5|0.80"
+  },
   "3696494697": {
    "en": "Body Armor",
    "cn": "护甲",
@@ -5944,6 +6473,13 @@
    "icon": "item",
    "img": "./assets/campaign/reward_item.svg",
    "icBuild": "currency.item_helmet|#FBFAF5|0.80"
+  },
+  "3705419442": {
+   "en": "Stratagem",
+   "cn": "战略配备",
+   "icon": "stratagem",
+   "img": "./assets/campaign/reward_stratagem.svg",
+   "icBuild": "currency.item_stratagem|#FBFAF5|0.56"
   },
   "3705573268": {
    "en": "Pattern",
@@ -6064,6 +6600,13 @@
    "img": "./assets/campaign/reward_item.svg",
    "icBuild": "currency.item_helmet|#FBFAF5|0.80"
   },
+  "3753216434": {
+   "en": "Stratagem",
+   "cn": "战略配备",
+   "icon": "stratagem",
+   "img": "./assets/campaign/reward_stratagem.svg",
+   "icBuild": "currency.item_stratagem|#FBFAF5|0.56"
+  },
   "3757606668": {
    "en": "Primary",
    "cn": "主武器",
@@ -6077,6 +6620,13 @@
    "icon": "item",
    "img": "./assets/campaign/reward_item.svg",
    "icBuild": "currency.item_rifle|#FBFAF5|0.8|0,-1"
+  },
+  "376245393": {
+   "en": "Stratagem",
+   "cn": "战略配备",
+   "icon": "stratagem",
+   "img": "./assets/campaign/reward_stratagem.svg",
+   "icBuild": "currency.item_stratagem|#FBFAF5|0.56"
   },
   "3763370343": {
    "en": "Pattern",
@@ -6190,6 +6740,13 @@
    "img": "./assets/campaign/reward_stratagem.svg",
    "icBuild": "currency.item_stratagem|#FBFAF5|0.56"
   },
+  "3800614722": {
+   "en": "Primary",
+   "cn": "主武器",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "icBuild": "currency.item_rifle|#FBFAF5|0.8|0,-1"
+  },
   "3806884545": {
    "en": "Throwable",
    "cn": "投掷物",
@@ -6259,6 +6816,13 @@
    "icon": "stratagem",
    "img": "./assets/campaign/reward_stratagem.svg",
    "icBuild": "currency.item_stratagem|#FBFAF5|0.56"
+  },
+  "3834082560": {
+   "en": "Body Armor",
+   "cn": "护甲",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "icBuild": "currency.item_armor|#FBFAF5|0.72"
   },
   "3835433172": {
    "en": "Pattern",
@@ -6512,6 +7076,20 @@
    "img": "./assets/campaign/reward_item.svg",
    "icBuild": "currency.item_armor|#FBFAF5|0.72"
   },
+  "3941786368": {
+   "en": "Stratagem",
+   "cn": "战略配备",
+   "icon": "stratagem",
+   "img": "./assets/campaign/reward_stratagem.svg",
+   "icBuild": "currency.item_stratagem|#FBFAF5|0.56"
+  },
+  "3944765128": {
+   "en": "Helmet",
+   "cn": "头盔",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "icBuild": "currency.item_helmet|#FBFAF5|0.80"
+  },
   "3947634927": {
    "en": "Pattern",
    "cn": "涂装",
@@ -6596,13 +7174,6 @@
    "img": "./assets/campaign/reward_item.svg",
    "icBuild": "entity.cosmetic_pattern|#FBFAF5|0.7"
   },
-  "397581595": {
-   "en": "Stratagem",
-   "cn": "战略配备",
-   "icon": "stratagem",
-   "img": "./assets/campaign/reward_stratagem.svg",
-   "icBuild": "currency.item_stratagem|#FBFAF5|0.56"
-  },
   "3977158988": {
    "en": "Stratagem",
    "cn": "战略配备",
@@ -6638,6 +7209,13 @@
    "img": "./assets/campaign/reward_item.svg",
    "icBuild": "currency.item_armor|#FBFAF5|0.72"
   },
+  "3991525047": {
+   "en": "Helmet",
+   "cn": "头盔",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "icBuild": "currency.item_helmet|#FBFAF5|0.80"
+  },
   "3992382197": {
    "en": "Common Sample",
    "cn": "普通样本",
@@ -6658,6 +7236,13 @@
    "icon": "item",
    "img": "./assets/campaign/reward_item.svg",
    "icBuild": "currency.item_helmet|#FBFAF5|0.80"
+  },
+  "3997705262": {
+   "en": "Sidearm",
+   "cn": "副武器",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "icBuild": "currency.item_pistol|#FBFAF5|0.80|1,-4"
   },
   "4000324077": {
    "en": "Helmet",
@@ -6694,6 +7279,13 @@
    "img": "./assets/campaign/reward_item.svg",
    "icBuild": "currency.item_helmet|#FBFAF5|0.80"
   },
+  "4007058507": {
+   "en": "Stratagem",
+   "cn": "战略配备",
+   "icon": "stratagem",
+   "img": "./assets/campaign/reward_stratagem.svg",
+   "icBuild": "currency.item_stratagem|#FBFAF5|0.56"
+  },
   "4010403312": {
    "en": "Stratagem",
    "cn": "战略配备",
@@ -6729,12 +7321,26 @@
    "img": "./assets/campaign/reward_stratagem.svg",
    "icBuild": "currency.item_stratagem|#FBFAF5|0.56"
   },
+  "4016816876": {
+   "en": "Pattern",
+   "cn": "涂装",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "icBuild": "entity.cosmetic_pattern|#FBFAF5|0.7"
+  },
   "4016909011": {
    "en": "Helmet",
    "cn": "头盔",
    "icon": "item",
    "img": "./assets/campaign/reward_item.svg",
    "icBuild": "currency.item_helmet|#FBFAF5|0.80"
+  },
+  "4017613378": {
+   "en": "Stratagem",
+   "cn": "战略配备",
+   "icon": "stratagem",
+   "img": "./assets/campaign/reward_stratagem.svg",
+   "icBuild": "currency.item_stratagem|#FBFAF5|0.56"
   },
   "4025022007": {
    "en": "Stratagem",
@@ -6798,6 +7404,13 @@
    "icon": "item",
    "img": "./assets/campaign/reward_item.svg",
    "icBuild": "entity.cosmetic_pattern|#FBFAF5|0.7"
+  },
+  "4057060964": {
+   "en": "Stratagem",
+   "cn": "战略配备",
+   "icon": "stratagem",
+   "img": "./assets/campaign/reward_stratagem.svg",
+   "icBuild": "currency.item_stratagem|#FBFAF5|0.56"
   },
   "4059250722": {
    "en": "Pattern",
@@ -6897,6 +7510,13 @@
    "img": "./assets/campaign/reward_item.svg",
    "icBuild": "currency.item_helmet|#FBFAF5|0.80"
   },
+  "4092289539": {
+   "en": "Stratagem",
+   "cn": "战略配备",
+   "icon": "stratagem",
+   "img": "./assets/campaign/reward_stratagem.svg",
+   "icBuild": "currency.item_stratagem|#FBFAF5|0.56"
+  },
   "4095488231": {
    "en": "Stratagem",
    "cn": "战略配备",
@@ -6917,6 +7537,13 @@
    "icon": "item",
    "img": "./assets/campaign/reward_item.svg",
    "icBuild": "currency.item_helmet|#FBFAF5|0.80"
+  },
+  "4101644410": {
+   "en": "Primary",
+   "cn": "主武器",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "icBuild": "currency.item_rifle|#FBFAF5|0.8|0,-1"
   },
   "4102799034": {
    "en": "Stratagem",
@@ -7009,6 +7636,13 @@
    "img": "./assets/campaign/reward_stratagem.svg",
    "icBuild": "currency.item_stratagem|#FBFAF5|0.56"
   },
+  "4120395268": {
+   "en": "Body Armor",
+   "cn": "护甲",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "icBuild": "currency.item_armor|#FBFAF5|0.72"
+  },
   "4123751987": {
    "en": "Helmet",
    "cn": "头盔",
@@ -7065,6 +7699,13 @@
    "img": "./assets/campaign/reward_item.svg",
    "icBuild": "entity.cosmetic_pattern|#FBFAF5|0.7"
   },
+  "4146034362": {
+   "en": "Stratagem",
+   "cn": "战略配备",
+   "icon": "stratagem",
+   "img": "./assets/campaign/reward_stratagem.svg",
+   "icBuild": "currency.item_stratagem|#FBFAF5|0.56"
+  },
   "4152191751": {
    "en": "Stratagem",
    "cn": "战略配备",
@@ -7120,6 +7761,20 @@
    "icon": "cape",
    "img": "./assets/campaign/reward_cape.svg",
    "icBuild": "currency.item_cape2|#FBFAF5|0.8|0,-3"
+  },
+  "4171744167": {
+   "en": "Helmet",
+   "cn": "头盔",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "icBuild": "currency.item_helmet|#FBFAF5|0.80"
+  },
+  "4172861339": {
+   "en": "Body Armor",
+   "cn": "护甲",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "icBuild": "currency.item_armor|#FBFAF5|0.72"
   },
   "4173215452": {
    "en": "Pattern",
@@ -7218,6 +7873,13 @@
    "icon": "item",
    "img": "./assets/campaign/reward_item.svg",
    "icBuild": "currency.item_armor|#FBFAF5|0.72"
+  },
+  "4221359661": {
+   "en": "Helmet",
+   "cn": "头盔",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "icBuild": "currency.item_helmet|#FBFAF5|0.80"
   },
   "4237429476": {
    "en": "Cape",
@@ -7331,6 +7993,13 @@
    "img": "./assets/campaign/reward_stratagem.svg",
    "icBuild": "currency.item_stratagem|#FBFAF5|0.56"
   },
+  "4267557474": {
+   "en": "Stratagem",
+   "cn": "战略配备",
+   "icon": "stratagem",
+   "img": "./assets/campaign/reward_stratagem.svg",
+   "icBuild": "currency.item_stratagem|#FBFAF5|0.56"
+  },
   "4277455125": {
    "en": "Stratagem",
    "cn": "战略配备",
@@ -7372,6 +8041,13 @@
    "icon": "stratagem",
    "img": "./assets/campaign/reward_stratagem.svg",
    "icBuild": "currency.item_stratagem|#FBFAF5|0.56"
+  },
+  "436377568": {
+   "en": "Cape",
+   "cn": "披风",
+   "icon": "cape",
+   "img": "./assets/campaign/reward_cape.svg",
+   "icBuild": "currency.item_cape2|#FBFAF5|0.8|0,-3"
   },
   "452377187": {
    "en": "Cape",
@@ -7429,6 +8105,13 @@
    "img": "./assets/campaign/reward_item.svg",
    "icBuild": "currency.item_armor|#FBFAF5|0.72"
   },
+  "460870572": {
+   "en": "Stratagem",
+   "cn": "战略配备",
+   "icon": "stratagem",
+   "img": "./assets/campaign/reward_stratagem.svg",
+   "icBuild": "currency.item_stratagem|#FBFAF5|0.56"
+  },
   "461580715": {
    "en": "Body Armor",
    "cn": "护甲",
@@ -7442,6 +8125,13 @@
    "icon": "stratagem",
    "img": "./assets/campaign/reward_stratagem.svg",
    "icBuild": "currency.item_stratagem|#FBFAF5|0.56"
+  },
+  "462774884": {
+   "en": "Cape",
+   "cn": "披风",
+   "icon": "cape",
+   "img": "./assets/campaign/reward_cape.svg",
+   "icBuild": "currency.item_cape2|#FBFAF5|0.8|0,-3"
   },
   "463066946": {
    "en": "Cape",
@@ -7513,6 +8203,13 @@
    "img": "./assets/campaign/reward_stratagem.svg",
    "icBuild": "currency.item_stratagem|#FBFAF5|0.56"
   },
+  "486180791": {
+   "en": "Cape",
+   "cn": "披风",
+   "icon": "cape",
+   "img": "./assets/campaign/reward_cape.svg",
+   "icBuild": "currency.item_cape2|#FBFAF5|0.8|0,-3"
+  },
   "487470129": {
    "en": "Body Armor",
    "cn": "护甲",
@@ -7533,6 +8230,13 @@
    "icon": "item",
    "img": "./assets/campaign/reward_item.svg",
    "icBuild": "currency.item_armor|#FBFAF5|0.72"
+  },
+  "493744254": {
+   "en": "Helmet",
+   "cn": "头盔",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "icBuild": "currency.item_helmet|#FBFAF5|0.80"
   },
   "495842462": {
    "en": "Body Armor",
@@ -7624,6 +8328,13 @@
    "icon": "item",
    "img": "./assets/campaign/reward_item.svg",
    "icBuild": "currency.item_armor|#FBFAF5|0.72"
+  },
+  "533071556": {
+   "en": "Cape",
+   "cn": "披风",
+   "icon": "cape",
+   "img": "./assets/campaign/reward_cape.svg",
+   "icBuild": "currency.item_cape2|#FBFAF5|0.8|0,-3"
   },
   "533156442": {
    "en": "Body Armor",
@@ -7849,6 +8560,13 @@
    "img": "./assets/campaign/reward_item.svg",
    "icBuild": "currency.item_helmet|#FBFAF5|0.80"
   },
+  "620783172": {
+   "en": "Body Armor",
+   "cn": "护甲",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "icBuild": "currency.item_armor|#FBFAF5|0.72"
+  },
   "621795009": {
    "en": "Body Armor",
    "cn": "护甲",
@@ -7892,6 +8610,13 @@
    "icBuild": "currency.item_armor|#FBFAF5|0.72"
   },
   "632014929": {
+   "en": "Helmet",
+   "cn": "头盔",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "icBuild": "currency.item_helmet|#FBFAF5|0.80"
+  },
+  "637919067": {
    "en": "Helmet",
    "cn": "头盔",
    "icon": "item",
@@ -7981,6 +8706,13 @@
    "icon": "item",
    "img": "./assets/campaign/reward_item.svg",
    "icBuild": "currency.item_armor|#FBFAF5|0.72"
+  },
+  "680299061": {
+   "en": "Pattern",
+   "cn": "涂装",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "icBuild": "entity.cosmetic_pattern|#FBFAF5|0.7"
   },
   "681028671": {
    "en": "Stratagem",
@@ -8080,6 +8812,13 @@
    "img": "./assets/campaign/reward_item.svg",
    "icBuild": "currency.item_helmet|#FBFAF5|0.80"
   },
+  "71548051": {
+   "en": "Stratagem",
+   "cn": "战略配备",
+   "icon": "stratagem",
+   "img": "./assets/campaign/reward_stratagem.svg",
+   "icBuild": "currency.item_stratagem|#FBFAF5|0.56"
+  },
   "716088572": {
    "en": "Stratagem",
    "cn": "战略配备",
@@ -8171,6 +8910,13 @@
    "img": "./assets/campaign/reward_item.svg",
    "icBuild": "currency.item_armor|#FBFAF5|0.72"
   },
+  "761393401": {
+   "en": "Helmet",
+   "cn": "头盔",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "icBuild": "currency.item_helmet|#FBFAF5|0.80"
+  },
   "762584056": {
    "en": "Stratagem",
    "cn": "战略配备",
@@ -8205,6 +8951,13 @@
    "icon": "item",
    "img": "./assets/campaign/reward_item.svg",
    "icBuild": "currency.item_armor|#FBFAF5|0.72"
+  },
+  "780093772": {
+   "en": "Stratagem",
+   "cn": "战略配备",
+   "icon": "stratagem",
+   "img": "./assets/campaign/reward_stratagem.svg",
+   "icBuild": "currency.item_stratagem|#FBFAF5|0.56"
   },
   "783152568": {
    "en": "Stratagem",
@@ -8269,6 +9022,13 @@
    "img": "./assets/campaign/reward_item.svg",
    "icBuild": "entity.cosmetic_pattern|#FBFAF5|0.7"
   },
+  "814730392": {
+   "en": "Pattern",
+   "cn": "涂装",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "icBuild": "entity.cosmetic_pattern|#FBFAF5|0.7"
+  },
   "815654998": {
    "en": "Stratagem",
    "cn": "战略配备",
@@ -8311,6 +9071,13 @@
    "img": "./assets/campaign/reward_stratagem.svg",
    "icBuild": "currency.item_stratagem|#FBFAF5|0.56"
   },
+  "835380827": {
+   "en": "Body Armor",
+   "cn": "护甲",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "icBuild": "currency.item_armor|#FBFAF5|0.72"
+  },
   "838155692": {
    "en": "Stratagem",
    "cn": "战略配备",
@@ -8345,6 +9112,13 @@
    "icon": "cape",
    "img": "./assets/campaign/reward_cape.svg",
    "icBuild": "currency.item_cape2|#FBFAF5|0.8|0,-3"
+  },
+  "843717858": {
+   "en": "Stratagem",
+   "cn": "战略配备",
+   "icon": "stratagem",
+   "img": "./assets/campaign/reward_stratagem.svg",
+   "icBuild": "currency.item_stratagem|#FBFAF5|0.56"
   },
   "8469881": {
    "en": "Stratagem",
@@ -8415,6 +9189,13 @@
    "icon": "stratagem",
    "img": "./assets/campaign/reward_stratagem.svg",
    "icBuild": "currency.item_stratagem|#FBFAF5|0.56"
+  },
+  "873657828": {
+   "en": "Body Armor",
+   "cn": "护甲",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "icBuild": "currency.item_armor|#FBFAF5|0.72"
   },
   "875551083": {
    "en": "Stratagem",
@@ -8570,12 +9351,26 @@
    "img": "./assets/campaign/reward_item.svg",
    "icBuild": "currency.item_rifle|#FBFAF5|0.8|0,-1"
   },
+  "932374702": {
+   "en": "Throwable",
+   "cn": "投掷物",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "icBuild": "currency.item_grenade|#FBFAF5|0.64"
+  },
   "934703916": {
    "en": "Stratagem",
    "cn": "战略配备",
    "icon": "stratagem",
    "img": "./assets/campaign/reward_stratagem.svg",
    "icBuild": "currency.item_stratagem|#FBFAF5|0.56"
+  },
+  "935728706": {
+   "en": "Helmet",
+   "cn": "头盔",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "icBuild": "currency.item_helmet|#FBFAF5|0.80"
   },
   "939953131": {
    "en": "Cape",
@@ -8689,12 +9484,26 @@
    "img": "./assets/campaign/reward_cape.svg",
    "icBuild": "currency.item_cape2|#FBFAF5|0.8|0,-3"
   },
+  "979393816": {
+   "en": "Stratagem",
+   "cn": "战略配备",
+   "icon": "stratagem",
+   "img": "./assets/campaign/reward_stratagem.svg",
+   "icBuild": "currency.item_stratagem|#FBFAF5|0.56"
+  },
   "979422228": {
    "en": "Helmet",
    "cn": "头盔",
    "icon": "item",
    "img": "./assets/campaign/reward_item.svg",
    "icBuild": "currency.item_helmet|#FBFAF5|0.80"
+  },
+  "980386353": {
+   "en": "Stratagem",
+   "cn": "战略配备",
+   "icon": "stratagem",
+   "img": "./assets/campaign/reward_stratagem.svg",
+   "icBuild": "currency.item_stratagem|#FBFAF5|0.56"
   },
   "98922213": {
    "en": "Body Armor",
@@ -8751,6 +9560,1198 @@
    "icon": "item",
    "img": "./assets/campaign/reward_item.svg",
    "icBuild": "currency.item_rifle|#FBFAF5|0.8|0,-1"
+  },
+  "3231326388": {
+   "en": "Pattern",
+   "cn": "涂装",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "source": "arrowhead_progression_category",
+   "progressionCategory": 4
+  },
+  "3156506855": {
+   "en": "Pattern",
+   "cn": "涂装",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "source": "arrowhead_progression_category",
+   "progressionCategory": 4
+  },
+  "1778204756": {
+   "en": "Pattern",
+   "cn": "涂装",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "source": "arrowhead_progression_category",
+   "progressionCategory": 4
+  },
+  "523672487": {
+   "en": "Pattern",
+   "cn": "涂装",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "source": "arrowhead_progression_category",
+   "progressionCategory": 4
+  },
+  "646463911": {
+   "en": "Pattern",
+   "cn": "涂装",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "source": "arrowhead_progression_category",
+   "progressionCategory": 4
+  },
+  "2578478819": {
+   "en": "Pattern",
+   "cn": "涂装",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "source": "arrowhead_progression_category",
+   "progressionCategory": 4
+  },
+  "3923064864": {
+   "en": "Pattern",
+   "cn": "涂装",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "source": "arrowhead_progression_category",
+   "progressionCategory": 4
+  },
+  "3385747670": {
+   "en": "Pattern",
+   "cn": "涂装",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "source": "arrowhead_progression_category",
+   "progressionCategory": 4
+  },
+  "2767069833": {
+   "en": "Pattern",
+   "cn": "涂装",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "source": "arrowhead_progression_category",
+   "progressionCategory": 4
+  },
+  "2202584672": {
+   "en": "Pattern",
+   "cn": "涂装",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "source": "arrowhead_progression_category",
+   "progressionCategory": 4
+  },
+  "4037904357": {
+   "en": "Pattern",
+   "cn": "涂装",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "source": "arrowhead_progression_category",
+   "progressionCategory": 4
+  },
+  "4009655719": {
+   "en": "Stratagem",
+   "cn": "战略配备",
+   "icon": "stratagem",
+   "img": "./assets/campaign/reward_stratagem.svg",
+   "source": "arrowhead_progression_category",
+   "progressionCategory": 10
+  },
+  "3838322268": {
+   "en": "Stratagem",
+   "cn": "战略配备",
+   "icon": "stratagem",
+   "img": "./assets/campaign/reward_stratagem.svg",
+   "source": "arrowhead_progression_category",
+   "progressionCategory": 10
+  },
+  "2194525688": {
+   "en": "Stratagem",
+   "cn": "战略配备",
+   "icon": "stratagem",
+   "img": "./assets/campaign/reward_stratagem.svg",
+   "source": "arrowhead_progression_category",
+   "progressionCategory": 10
+  },
+  "2341239029": {
+   "en": "Stratagem",
+   "cn": "战略配备",
+   "icon": "stratagem",
+   "img": "./assets/campaign/reward_stratagem.svg",
+   "source": "arrowhead_progression_category",
+   "progressionCategory": 10
+  },
+  "1891296042": {
+   "en": "Pattern",
+   "cn": "涂装",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "source": "arrowhead_progression_category",
+   "progressionCategory": 4
+  },
+  "243909138": {
+   "en": "Pattern",
+   "cn": "涂装",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "source": "arrowhead_progression_category",
+   "progressionCategory": 4
+  },
+  "1489723920": {
+   "en": "Pattern",
+   "cn": "涂装",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "source": "arrowhead_progression_category",
+   "progressionCategory": 4
+  },
+  "1974605164": {
+   "en": "Pattern",
+   "cn": "涂装",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "source": "arrowhead_progression_category",
+   "progressionCategory": 4
+  },
+  "4214648806": {
+   "en": "Pattern",
+   "cn": "涂装",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "source": "arrowhead_progression_category",
+   "progressionCategory": 4
+  },
+  "2714795170": {
+   "en": "Pattern",
+   "cn": "涂装",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "source": "arrowhead_progression_category",
+   "progressionCategory": 4
+  },
+  "123262070": {
+   "en": "Pattern",
+   "cn": "涂装",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "source": "arrowhead_progression_category",
+   "progressionCategory": 4
+  },
+  "3810121533": {
+   "en": "Pattern",
+   "cn": "涂装",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "source": "arrowhead_progression_category",
+   "progressionCategory": 4
+  },
+  "4071036147": {
+   "en": "Pattern",
+   "cn": "涂装",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "source": "arrowhead_progression_category",
+   "progressionCategory": 4
+  },
+  "2404560759": {
+   "en": "Pattern",
+   "cn": "涂装",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "source": "arrowhead_progression_category",
+   "progressionCategory": 4
+  },
+  "3749151573": {
+   "en": "Pattern",
+   "cn": "涂装",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "source": "arrowhead_progression_category",
+   "progressionCategory": 4
+  },
+  "3715278879": {
+   "en": "Pattern",
+   "cn": "涂装",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "source": "arrowhead_progression_category",
+   "progressionCategory": 4
+  },
+  "1911525420": {
+   "en": "Pattern",
+   "cn": "涂装",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "source": "arrowhead_progression_category",
+   "progressionCategory": 4
+  },
+  "1573077054": {
+   "en": "Pattern",
+   "cn": "涂装",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "source": "arrowhead_progression_category",
+   "progressionCategory": 4
+  },
+  "954476402": {
+   "en": "Pattern",
+   "cn": "涂装",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "source": "arrowhead_progression_category",
+   "progressionCategory": 4
+  },
+  "4039679520": {
+   "en": "Pattern",
+   "cn": "涂装",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "source": "arrowhead_progression_category",
+   "progressionCategory": 4
+  },
+  "697843790": {
+   "en": "Pattern",
+   "cn": "涂装",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "source": "arrowhead_progression_category",
+   "progressionCategory": 4
+  },
+  "2921962038": {
+   "en": "Pattern",
+   "cn": "涂装",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "source": "arrowhead_progression_category",
+   "progressionCategory": 4
+  },
+  "4235215644": {
+   "en": "Pattern",
+   "cn": "涂装",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "source": "arrowhead_progression_category",
+   "progressionCategory": 4
+  },
+  "2055273974": {
+   "en": "Pattern",
+   "cn": "涂装",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "source": "arrowhead_progression_category",
+   "progressionCategory": 4
+  },
+  "2049280843": {
+   "en": "Pattern",
+   "cn": "涂装",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "source": "arrowhead_progression_category",
+   "progressionCategory": 4
+  },
+  "1780170724": {
+   "en": "Pattern",
+   "cn": "涂装",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "source": "arrowhead_progression_category",
+   "progressionCategory": 4
+  },
+  "3054894405": {
+   "en": "Pattern",
+   "cn": "涂装",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "source": "arrowhead_progression_category",
+   "progressionCategory": 4
+  },
+  "4114158063": {
+   "en": "Pattern",
+   "cn": "涂装",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "source": "arrowhead_progression_category",
+   "progressionCategory": 4
+  },
+  "3039720745": {
+   "en": "Pattern",
+   "cn": "涂装",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "source": "arrowhead_progression_category",
+   "progressionCategory": 4
+  },
+  "3192410325": {
+   "en": "Pattern",
+   "cn": "涂装",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "source": "arrowhead_progression_category",
+   "progressionCategory": 4
+  },
+  "2121804577": {
+   "en": "Pattern",
+   "cn": "涂装",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "source": "arrowhead_progression_category",
+   "progressionCategory": 4
+  },
+  "1127705369": {
+   "en": "Pattern",
+   "cn": "涂装",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "source": "arrowhead_progression_category",
+   "progressionCategory": 4
+  },
+  "484660299": {
+   "en": "Pattern",
+   "cn": "涂装",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "source": "arrowhead_progression_category",
+   "progressionCategory": 4
+  },
+  "1141506217": {
+   "en": "Pattern",
+   "cn": "涂装",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "source": "arrowhead_progression_category",
+   "progressionCategory": 4
+  },
+  "349827648": {
+   "en": "Pattern",
+   "cn": "涂装",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "source": "arrowhead_progression_category",
+   "progressionCategory": 4
+  },
+  "1793248137": {
+   "en": "Pattern",
+   "cn": "涂装",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "source": "arrowhead_progression_category",
+   "progressionCategory": 4
+  },
+  "4143618132": {
+   "en": "Pattern",
+   "cn": "涂装",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "source": "arrowhead_progression_category",
+   "progressionCategory": 4
+  },
+  "2153740594": {
+   "en": "Pattern",
+   "cn": "涂装",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "source": "arrowhead_progression_category",
+   "progressionCategory": 4
+  },
+  "3688342539": {
+   "en": "Pattern",
+   "cn": "涂装",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "source": "arrowhead_progression_category",
+   "progressionCategory": 4
+  },
+  "1671153284": {
+   "en": "Pattern",
+   "cn": "涂装",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "source": "arrowhead_progression_category",
+   "progressionCategory": 4
+  },
+  "2130834911": {
+   "en": "Pattern",
+   "cn": "涂装",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "source": "arrowhead_progression_category",
+   "progressionCategory": 4
+  },
+  "2174788060": {
+   "en": "Pattern",
+   "cn": "涂装",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "source": "arrowhead_progression_category",
+   "progressionCategory": 4
+  },
+  "3201373673": {
+   "en": "Pattern",
+   "cn": "涂装",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "source": "arrowhead_progression_category",
+   "progressionCategory": 4
+  },
+  "1849408484": {
+   "en": "Pattern",
+   "cn": "涂装",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "source": "arrowhead_progression_category",
+   "progressionCategory": 4
+  },
+  "19638478": {
+   "en": "Pattern",
+   "cn": "涂装",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "source": "arrowhead_progression_category",
+   "progressionCategory": 4
+  },
+  "4110438812": {
+   "en": "Pattern",
+   "cn": "涂装",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "source": "arrowhead_progression_category",
+   "progressionCategory": 4
+  },
+  "429418825": {
+   "en": "Pattern",
+   "cn": "涂装",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "source": "arrowhead_progression_category",
+   "progressionCategory": 4
+  },
+  "3634470442": {
+   "en": "Pattern",
+   "cn": "涂装",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "source": "arrowhead_progression_category",
+   "progressionCategory": 4
+  },
+  "1191482970": {
+   "en": "Pattern",
+   "cn": "涂装",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "source": "arrowhead_progression_category",
+   "progressionCategory": 4
+  },
+  "508371225": {
+   "en": "Pattern",
+   "cn": "涂装",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "source": "arrowhead_progression_category",
+   "progressionCategory": 4
+  },
+  "512304244": {
+   "en": "Pattern",
+   "cn": "涂装",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "source": "arrowhead_progression_category",
+   "progressionCategory": 4
+  },
+  "258336222": {
+   "en": "Pattern",
+   "cn": "涂装",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "source": "arrowhead_progression_category",
+   "progressionCategory": 4
+  },
+  "2057529955": {
+   "en": "Pattern",
+   "cn": "涂装",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "source": "arrowhead_progression_category",
+   "progressionCategory": 4
+  },
+  "4154519974": {
+   "en": "Pattern",
+   "cn": "涂装",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "source": "arrowhead_progression_category",
+   "progressionCategory": 4
+  },
+  "238406680": {
+   "en": "Pattern",
+   "cn": "涂装",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "source": "arrowhead_progression_category",
+   "progressionCategory": 4
+  },
+  "2064721420": {
+   "en": "Pattern",
+   "cn": "涂装",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "source": "arrowhead_progression_category",
+   "progressionCategory": 4
+  },
+  "1906784189": {
+   "en": "Pattern",
+   "cn": "涂装",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "source": "arrowhead_progression_category",
+   "progressionCategory": 4
+  },
+  "2262632468": {
+   "en": "Pattern",
+   "cn": "涂装",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "source": "arrowhead_progression_category",
+   "progressionCategory": 4
+  },
+  "2331883313": {
+   "en": "Pattern",
+   "cn": "涂装",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "source": "arrowhead_progression_category",
+   "progressionCategory": 4
+  },
+  "754713587": {
+   "en": "Pattern",
+   "cn": "涂装",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "source": "arrowhead_progression_category",
+   "progressionCategory": 4
+  },
+  "398962867": {
+   "en": "Pattern",
+   "cn": "涂装",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "source": "arrowhead_progression_category",
+   "progressionCategory": 4
+  },
+  "2070089097": {
+   "en": "Pattern",
+   "cn": "涂装",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "source": "arrowhead_progression_category",
+   "progressionCategory": 4
+  },
+  "974823169": {
+   "en": "Pattern",
+   "cn": "涂装",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "source": "arrowhead_progression_category",
+   "progressionCategory": 4
+  },
+  "1940228359": {
+   "en": "Pattern",
+   "cn": "涂装",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "source": "arrowhead_progression_category",
+   "progressionCategory": 4
+  },
+  "4084485056": {
+   "en": "Pattern",
+   "cn": "涂装",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "source": "arrowhead_progression_category",
+   "progressionCategory": 4
+  },
+  "554721760": {
+   "en": "Pattern",
+   "cn": "涂装",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "source": "arrowhead_progression_category",
+   "progressionCategory": 4
+  },
+  "4163936276": {
+   "en": "Pattern",
+   "cn": "涂装",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "source": "arrowhead_progression_category",
+   "progressionCategory": 4
+  },
+  "3834821681": {
+   "en": "Pattern",
+   "cn": "涂装",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "source": "arrowhead_progression_category",
+   "progressionCategory": 4
+  },
+  "2878057137": {
+   "en": "Pattern",
+   "cn": "涂装",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "source": "arrowhead_progression_category",
+   "progressionCategory": 4
+  },
+  "1344547133": {
+   "en": "Pattern",
+   "cn": "涂装",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "source": "arrowhead_progression_category",
+   "progressionCategory": 4
+  },
+  "3369710781": {
+   "en": "Pattern",
+   "cn": "涂装",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "source": "arrowhead_progression_category",
+   "progressionCategory": 4
+  },
+  "751580517": {
+   "en": "Pattern",
+   "cn": "涂装",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "source": "arrowhead_progression_category",
+   "progressionCategory": 4
+  },
+  "1193561212": {
+   "en": "Pattern",
+   "cn": "涂装",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "source": "arrowhead_progression_category",
+   "progressionCategory": 4
+  },
+  "1862062687": {
+   "en": "Pattern",
+   "cn": "涂装",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "source": "arrowhead_progression_category",
+   "progressionCategory": 4
+  },
+  "4168091754": {
+   "en": "Pattern",
+   "cn": "涂装",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "source": "arrowhead_progression_category",
+   "progressionCategory": 4
+  },
+  "3720864448": {
+   "en": "Pattern",
+   "cn": "涂装",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "source": "arrowhead_progression_category",
+   "progressionCategory": 4
+  },
+  "1646804523": {
+   "en": "Pattern",
+   "cn": "涂装",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "source": "arrowhead_progression_category",
+   "progressionCategory": 4
+  },
+  "291233402": {
+   "en": "Pattern",
+   "cn": "涂装",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "source": "arrowhead_progression_category",
+   "progressionCategory": 4
+  },
+  "39053980": {
+   "en": "Pattern",
+   "cn": "涂装",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "source": "arrowhead_progression_category",
+   "progressionCategory": 4
+  },
+  "4260901027": {
+   "en": "Pattern",
+   "cn": "涂装",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "source": "arrowhead_progression_category",
+   "progressionCategory": 4
+  },
+  "2282174683": {
+   "en": "Pattern",
+   "cn": "涂装",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "source": "arrowhead_progression_category",
+   "progressionCategory": 4
+  },
+  "773100905": {
+   "en": "Pattern",
+   "cn": "涂装",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "source": "arrowhead_progression_category",
+   "progressionCategory": 4
+  },
+  "2640188026": {
+   "en": "Pattern",
+   "cn": "涂装",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "source": "arrowhead_progression_category",
+   "progressionCategory": 4
+  },
+  "966166797": {
+   "en": "Pattern",
+   "cn": "涂装",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "source": "arrowhead_progression_category",
+   "progressionCategory": 4
+  },
+  "3139482038": {
+   "en": "Pattern",
+   "cn": "涂装",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "source": "arrowhead_progression_category",
+   "progressionCategory": 4
+  },
+  "4107528266": {
+   "en": "Pattern",
+   "cn": "涂装",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "source": "arrowhead_progression_category",
+   "progressionCategory": 4
+  },
+  "348232818": {
+   "en": "Pattern",
+   "cn": "涂装",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "source": "arrowhead_progression_category",
+   "progressionCategory": 4
+  },
+  "897878050": {
+   "en": "Pattern",
+   "cn": "涂装",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "source": "arrowhead_progression_category",
+   "progressionCategory": 4
+  },
+  "4166793195": {
+   "en": "Pattern",
+   "cn": "涂装",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "source": "arrowhead_progression_category",
+   "progressionCategory": 4
+  },
+  "3871263645": {
+   "en": "Pattern",
+   "cn": "涂装",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "source": "arrowhead_progression_category",
+   "progressionCategory": 4
+  },
+  "1106702558": {
+   "en": "Pattern",
+   "cn": "涂装",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "source": "arrowhead_progression_category",
+   "progressionCategory": 4
+  },
+  "1687716686": {
+   "en": "Pattern",
+   "cn": "涂装",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "source": "arrowhead_progression_category",
+   "progressionCategory": 4
+  },
+  "615935088": {
+   "en": "Pattern",
+   "cn": "涂装",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "source": "arrowhead_progression_category",
+   "progressionCategory": 4
+  },
+  "3544189888": {
+   "en": "Pattern",
+   "cn": "涂装",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "source": "arrowhead_progression_category",
+   "progressionCategory": 4
+  },
+  "609548208": {
+   "en": "Pattern",
+   "cn": "涂装",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "source": "arrowhead_progression_category",
+   "progressionCategory": 4
+  },
+  "628829860": {
+   "en": "Pattern",
+   "cn": "涂装",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "source": "arrowhead_progression_category",
+   "progressionCategory": 4
+  },
+  "1247433980": {
+   "en": "Pattern",
+   "cn": "涂装",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "source": "arrowhead_progression_category",
+   "progressionCategory": 4
+  },
+  "341431138": {
+   "en": "Stratagem",
+   "cn": "战略配备",
+   "icon": "stratagem",
+   "img": "./assets/campaign/reward_stratagem.svg",
+   "source": "arrowhead_progression_category",
+   "progressionCategory": 10
+  },
+  "4268037133": {
+   "en": "Pattern",
+   "cn": "涂装",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "source": "arrowhead_progression_category",
+   "progressionCategory": 4
+  },
+  "2094431791": {
+   "en": "Pattern",
+   "cn": "涂装",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "source": "arrowhead_progression_category",
+   "progressionCategory": 4
+  },
+  "1083850217": {
+   "en": "Pattern",
+   "cn": "涂装",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "source": "arrowhead_progression_category",
+   "progressionCategory": 4
+  },
+  "3162205529": {
+   "en": "Pattern",
+   "cn": "涂装",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "source": "arrowhead_progression_category",
+   "progressionCategory": 4
+  },
+  "3179547092": {
+   "en": "Pattern",
+   "cn": "涂装",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "source": "arrowhead_progression_category",
+   "progressionCategory": 4
+  },
+  "1818195886": {
+   "en": "Pattern",
+   "cn": "涂装",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "source": "arrowhead_progression_category",
+   "progressionCategory": 4
+  },
+  "745769075": {
+   "en": "Pattern",
+   "cn": "涂装",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "source": "arrowhead_progression_category",
+   "progressionCategory": 4
+  },
+  "3688509497": {
+   "en": "Pattern",
+   "cn": "涂装",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "source": "arrowhead_progression_category",
+   "progressionCategory": 4
+  },
+  "59056904": {
+   "en": "Pattern",
+   "cn": "涂装",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "source": "arrowhead_progression_category",
+   "progressionCategory": 4
+  },
+  "4179032602": {
+   "en": "Pattern",
+   "cn": "涂装",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "source": "arrowhead_progression_category",
+   "progressionCategory": 4
+  },
+  "3130922382": {
+   "en": "Pattern",
+   "cn": "涂装",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "source": "arrowhead_progression_category",
+   "progressionCategory": 4
+  },
+  "2694624568": {
+   "en": "Pattern",
+   "cn": "涂装",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "source": "arrowhead_progression_category",
+   "progressionCategory": 4
+  },
+  "3312372088": {
+   "en": "Pattern",
+   "cn": "涂装",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "source": "arrowhead_progression_category",
+   "progressionCategory": 4
+  },
+  "349689661": {
+   "en": "Pattern",
+   "cn": "涂装",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "source": "arrowhead_progression_category",
+   "progressionCategory": 4
+  },
+  "1039497336": {
+   "en": "Pattern",
+   "cn": "涂装",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "source": "arrowhead_progression_category",
+   "progressionCategory": 4
+  },
+  "4127206955": {
+   "en": "Pattern",
+   "cn": "涂装",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "source": "arrowhead_progression_category",
+   "progressionCategory": 4
+  },
+  "2560846491": {
+   "en": "Pattern",
+   "cn": "涂装",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "source": "arrowhead_progression_category",
+   "progressionCategory": 4
+  },
+  "1294320752": {
+   "en": "Pattern",
+   "cn": "涂装",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "source": "arrowhead_progression_category",
+   "progressionCategory": 4
+  },
+  "3551839067": {
+   "en": "Pattern",
+   "cn": "涂装",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "source": "arrowhead_progression_category",
+   "progressionCategory": 4
+  },
+  "3622341476": {
+   "en": "Pattern",
+   "cn": "涂装",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "source": "arrowhead_progression_category",
+   "progressionCategory": 4
+  },
+  "1480271844": {
+   "en": "Pattern",
+   "cn": "涂装",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "source": "arrowhead_progression_category",
+   "progressionCategory": 4
+  },
+  "1307349876": {
+   "en": "Pattern",
+   "cn": "涂装",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "source": "arrowhead_progression_category",
+   "progressionCategory": 4
+  },
+  "213643299": {
+   "en": "Pattern",
+   "cn": "涂装",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "source": "arrowhead_progression_category",
+   "progressionCategory": 4
+  },
+  "4267565180": {
+   "en": "Pattern",
+   "cn": "涂装",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "source": "arrowhead_progression_category",
+   "progressionCategory": 4
+  },
+  "1744194640": {
+   "en": "Pattern",
+   "cn": "涂装",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "source": "arrowhead_progression_category",
+   "progressionCategory": 4
+  },
+  "3620476453": {
+   "en": "Pattern",
+   "cn": "涂装",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "source": "arrowhead_progression_category",
+   "progressionCategory": 4
+  },
+  "638408431": {
+   "en": "Pattern",
+   "cn": "涂装",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "source": "arrowhead_progression_category",
+   "progressionCategory": 4
+  },
+  "4177137496": {
+   "en": "Pattern",
+   "cn": "涂装",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "source": "arrowhead_progression_category",
+   "progressionCategory": 4
+  },
+  "2206583872": {
+   "en": "Pattern",
+   "cn": "涂装",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "source": "arrowhead_progression_category",
+   "progressionCategory": 4
+  },
+  "3147206359": {
+   "en": "Pattern",
+   "cn": "涂装",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "source": "arrowhead_progression_category",
+   "progressionCategory": 4
+  },
+  "2590222802": {
+   "en": "Pattern",
+   "cn": "涂装",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "source": "arrowhead_progression_category",
+   "progressionCategory": 4
+  },
+  "3066544893": {
+   "en": "Pattern",
+   "cn": "涂装",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "source": "arrowhead_progression_category",
+   "progressionCategory": 4
+  },
+  "3710087385": {
+   "en": "Pattern",
+   "cn": "涂装",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "source": "arrowhead_progression_category",
+   "progressionCategory": 4
+  },
+  "2578577070": {
+   "en": "Pattern",
+   "cn": "涂装",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "source": "arrowhead_progression_category",
+   "progressionCategory": 4
+  },
+  "3320396122": {
+   "en": "Pattern",
+   "cn": "涂装",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "source": "arrowhead_progression_category",
+   "progressionCategory": 4
+  },
+  "271897780": {
+   "en": "Pattern",
+   "cn": "涂装",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "source": "arrowhead_progression_category",
+   "progressionCategory": 4
+  },
+  "129268743": {
+   "en": "Pattern",
+   "cn": "涂装",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "source": "arrowhead_progression_category",
+   "progressionCategory": 4
+  },
+  "262572204": {
+   "en": "Pattern",
+   "cn": "涂装",
+   "icon": "item",
+   "img": "./assets/campaign/reward_item.svg",
+   "source": "arrowhead_progression_category",
+   "progressionCategory": 4
+  },
+  "3713958336": {
+   "en": "Stratagem",
+   "cn": "战略配备",
+   "icon": "stratagem",
+   "img": "./assets/campaign/reward_stratagem.svg",
+   "source": "arrowhead_progression_category",
+   "progressionCategory": 11
+  },
+  "2148988016": {
+   "en": "Stratagem",
+   "cn": "战略配备",
+   "icon": "stratagem",
+   "img": "./assets/campaign/reward_stratagem.svg",
+   "source": "arrowhead_progression_category",
+   "progressionCategory": 11
   }
  }
 }

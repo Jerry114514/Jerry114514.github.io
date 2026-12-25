@@ -11,6 +11,7 @@ published=ISO 时间、planet 含 name/currentOwner/maxHealth 等）：
   { "fetchedAt", "source", "war", "planets", "campaigns", "assignments", "dispatches" }
 """
 import json
+import hashlib
 import os
 import re
 import sys
@@ -784,7 +785,11 @@ def _ensure_reward_types(companion):
         print(f"  [REWARD] 未登记的奖励 mixId：{', '.join(missing)} → 刷新类型表")
         sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
         import fetch_reward_types
-        payload = fetch_reward_types.refresh(out_path=_reward_types_path())
+        try:
+            payload = fetch_reward_types.refresh(out_path=_reward_types_path())
+        except Exception as bundle_error:   # noqa: BLE001 - 官方目录可独立补全
+            print(f"  [WARN] Companion 奖励表刷新失败，改用官方目录补全: {bundle_error}")
+            payload = fetch_reward_types.refresh_from_progression(out_path=_reward_types_path())
         _AUTO_REWARD_TYPES = payload.get("types") or {}
         still = [m for m in missing if m not in _AUTO_REWARD_TYPES]
         print("  [REWARD] 刷新完成：%d 条；仍未登记：%s"
@@ -952,17 +957,29 @@ CAMPAIGN_ASSET_SUBDIR = "assets/campaign"
 CAMPAIGN_ASSET_DIR = os.path.abspath(os.path.join(
     SITE_ROOT, "HD2-Galatic_war-Map",
     "assets", "campaign"))
+LOCAL_CAMPAIGN_MANIFEST = os.path.join(CAMPAIGN_ASSET_DIR, "local.json")
 
 # 未收录的战役图按媒体 id32 随站发布。旧快照可能只有 ID，首页也读这份表。
 # 「坚决之盾」三章原图来自 https://truthenforcers.com/campaigns/resolute-shield
 # 对照 https://helldivers.wiki.gg/wiki/Campaigns#Resolute_Shield 核验顺序。
 try:
-    with open(os.path.join(CAMPAIGN_ASSET_DIR, "local.json"), encoding="utf-8") as f:
-        LOCAL_CAMPAIGN_BANNERS = {int(k): v for k, v in json.load(f).items()
-                                  if k.isdigit() and re.fullmatch(r"[A-Za-z0-9_-]+", v)}
+    with open(LOCAL_CAMPAIGN_MANIFEST, encoding="utf-8") as f:
+        _local_manifest = json.load(f)
+    LOCAL_CAMPAIGN_BANNERS = {}
+    LOCAL_CAMPAIGN_EXTS = {}
+    for _key, _value in _local_manifest.items():
+        if not str(_key).isdigit():
+            continue
+        _meta = {"name": _value, "ext": "webp"} if isinstance(_value, str) else _value
+        _name = _meta.get("name") if isinstance(_meta, dict) else None
+        _ext = str(_meta.get("ext") or "webp").lower() if isinstance(_meta, dict) else "webp"
+        if re.fullmatch(r"[A-Za-z0-9_-]+", str(_name or "")) and _ext in ("webp", "png", "jpg", "jpeg"):
+            LOCAL_CAMPAIGN_BANNERS[int(_key)] = _name
+            LOCAL_CAMPAIGN_EXTS[int(_key)] = _ext
 except (OSError, ValueError, TypeError, AttributeError) as e:
     print(f"  [WARN] 读取本地战役插画表失败: {e}")
     LOCAL_CAMPAIGN_BANNERS = {}
+    LOCAL_CAMPAIGN_EXTS = {}
 
 # ---------------- companion 前端媒体表（自动发现；脚本地址随每次发布变化） ----------------
 # companion 的 SvelteKit 构建每次发布都会改 chunk 名，所以不能只靠硬编码的
@@ -996,6 +1013,146 @@ def _fetch_text(url, timeout=25):
     })
     with urllib.request.urlopen(req, timeout=timeout) as resp:
         return resp.read().decode("utf-8", "replace")
+
+
+CAMPAIGN_WIKI_API = "https://helldivers.wiki.gg/api.php"
+CAMPAIGN_WIKI_PAGE = "Campaigns"
+
+
+def _wiki_api(params, timeout=30):
+    """Read-only MediaWiki API (public; no login or inventory token)."""
+    query = urllib.parse.urlencode({**params, "format": "json", "formatversion": "2"})
+    req = urllib.request.Request(CAMPAIGN_WIKI_API + "?" + query, headers={
+        "User-Agent": "HD2-TruthMinistry/1.0 (campaign media fallback)",
+        "Accept": "application/json",
+    })
+    with urllib.request.urlopen(req, timeout=timeout) as resp:
+        doc = json.load(resp)
+    if not isinstance(doc, dict) or doc.get("error"):
+        raise ValueError("MediaWiki API error: %s" % ((doc or {}).get("error") if isinstance(doc, dict) else doc))
+    return doc
+
+
+def _wiki_key(text):
+    return re.sub(r"[^a-z0-9]+", " ", _plain(text).lower()).strip()
+
+
+def _wiki_file(raw):
+    value = re.sub(r"<!--[\s\S]*?-->", "", str(raw or "")).split("\n", 1)[0].strip()
+    link = re.match(r"^\[\[([^\]|]+)", value)
+    if link:
+        value = link.group(1).strip()
+    value = re.sub(r"^(?:\[\[)?(?:File|Image):", "", value, flags=re.I).replace("_", " ").strip()
+    return value if re.search(r"\.(?:png|jpe?g|webp)$", value, re.I) else None
+
+
+def parse_wiki_campaign_images(wikitext, campaign_title, phase_titles):
+    """Extract file names from a Campaigns-page section (pure parser, unit-testable)."""
+    heading = re.compile(r"^(={2,6})\s*([^=\n][^\n]*?)\s*\1\s*$", re.M)
+    marks = list(heading.finditer(wikitext))
+    section = ""
+    for index, mark in enumerate(marks):
+        if _wiki_key(mark.group(2)) != _wiki_key(campaign_title):
+            continue
+        level = len(mark.group(1))
+        end = len(wikitext)
+        for following in marks[index + 1:]:
+            if len(following.group(1)) <= level:
+                end = following.start()
+                break
+        section = wikitext[mark.end():end]
+        break
+    if not section:
+        return {}
+    banner_field = re.search(r"^\s*\|\s*banner_image\s*=\s*(.+?)\s*$", section, re.M | re.I)
+    result = {"banner": _wiki_file(banner_field.group(1) if banner_field else "")}
+    names = list(re.finditer(r"^\s*\|\s*name\s*=\s*(.+?)\s*$", section, re.M | re.I))
+    phases = {}
+    for position, match in enumerate(names):
+        end = names[position + 1].start() if position + 1 < len(names) else len(section)
+        block = section[match.end():end]
+        image = re.search(r"^\s*\|\s*image\s*=\s*(.+?)\s*$", block, re.M | re.I)
+        filename = _wiki_file(image.group(1) if image else "")
+        if not filename:
+            continue
+        phase_key = _wiki_key(match.group(1))
+        for wanted in phase_titles or []:
+            if phase_key == _wiki_key(wanted):
+                phases[wanted] = filename
+    result["phases"] = phases
+    return result
+
+
+def resolve_wiki_campaign_images(episode, missing_ids=None, timeout=30):
+    """Resolve missing Episode media IDs through the public wiki.gg MediaWiki API.
+
+    Official Episode/companion responses only expose opaque id32 values. When a
+    new campaign reaches the game API before Companion ships its frontend map,
+    Campaigns-page wikitext + imageinfo provide the same header asset. Results
+    retain their real URL/MIME and are cached as local files by the caller.
+    """
+    episode = episode if isinstance(episode, dict) else {}
+    campaign_title = _plain(episode.get("title"))
+    phases = [p for p in (episode.get("phases") or []) if isinstance(p, dict)]
+    phase_titles = [_plain(p.get("introTitle")) for p in phases if _plain(p.get("introTitle"))]
+    if not campaign_title:
+        return {}
+    page = _wiki_api({
+        "action": "parse", "page": CAMPAIGN_WIKI_PAGE,
+        "prop": "wikitext", "formatversion": "2",
+    }, timeout=timeout)
+    wikitext = ((page.get("parse") or {}).get("wikitext")) or ""
+    files = parse_wiki_campaign_images(wikitext, campaign_title, phase_titles)
+    wanted_pairs = []
+    banner_id = episode.get("bannerImageId32")
+    if banner_id and files.get("banner"):
+        wanted_pairs.append((banner_id, files["banner"]))
+    for phase in phases:
+        filename = (files.get("phases") or {}).get(_plain(phase.get("introTitle")))
+        media_id = phase.get("introMediaId32")
+        if media_id and filename:
+            wanted_pairs.append((media_id, filename))
+    wanted = {int(media_id) for media_id, _name in wanted_pairs if str(media_id).isdigit()}
+    if missing_ids is not None:
+        wanted &= {int(x) for x in missing_ids if str(x).isdigit()}
+    wanted_pairs = [(media_id, name) for media_id, name in wanted_pairs
+                    if str(media_id).isdigit() and int(media_id) in wanted]
+    if not wanted_pairs:
+        return {}
+    filenames = list(dict.fromkeys(name for _media_id, name in wanted_pairs))
+    info = _wiki_api({
+        "action": "query", "titles": "|".join("File:" + name for name in filenames),
+        "prop": "imageinfo", "iiprop": "url|size|mime", "formatversion": "2",
+    }, timeout=timeout)
+    by_name = {}
+    for row in ((info.get("query") or {}).get("pages") or []):
+        details = (row.get("imageinfo") or [None])[0]
+        if not isinstance(details, dict) or not details.get("url"):
+            continue
+        mime = str(details.get("mime") or "").lower()
+        ext = {"image/webp": "webp", "image/png": "png",
+               "image/jpeg": "jpg", "image/jpg": "jpg"}.get(mime)
+        if not ext:
+            ext = (re.search(r"\.(webp|png|jpe?g)(?:\?|$)", details["url"], re.I) or [None, None])[1]
+        if not ext:
+            continue
+        key = re.sub(r"\s+", " ", re.sub(r"^File:", "", row.get("title", ""), flags=re.I)).replace("_", " ").strip().lower()
+        by_name[key] = (details["url"], "jpg" if ext.lower() in ("jpg", "jpeg") else ext.lower())
+    result = {}
+    for media_id, filename in wanted_pairs:
+        found = by_name.get(filename.replace("_", " ").lower())
+        if not found:
+            continue
+        url, ext = found
+        digest = hashlib.sha1(filename.lower().encode("utf-8")).hexdigest()[:6]
+        stem = re.sub(r"[^a-z0-9]+", "_", filename.rsplit(".", 1)[0].lower()).strip("_")[:44]
+        name = ("wiki_%s_%s" % (stem, digest)).strip("_")
+        result[int(media_id)] = {
+            "name": name, "path": None, "url": url, "media_id": int(media_id),
+            "ext": ext, "local": False, "remember_local": True,
+            "source": "helldivers.wiki.gg MediaWiki API",
+        }
+    return result
 
 
 def _script_refs(base_url, text):
@@ -1156,11 +1313,26 @@ def _image_kind(blob):
     return ""
 
 
-def campaign_banner_of(media_id):
+def _remember_local_campaign_banner(media_id, name, ext):
+    """Persist an auto-discovered wiki image so subsequent fetches stay offline."""
+    try:
+        with open(LOCAL_CAMPAIGN_MANIFEST, encoding="utf-8") as handle:
+            manifest = json.load(handle)
+        if not isinstance(manifest, dict):
+            manifest = {}
+    except Exception:
+        manifest = {}
+    manifest[str(int(media_id))] = {"name": name, "ext": ext}
+    write_json_atomic(LOCAL_CAMPAIGN_MANIFEST, manifest)
+    LOCAL_CAMPAIGN_BANNERS[int(media_id)] = name
+    LOCAL_CAMPAIGN_EXTS[int(media_id)] = ext
+
+
+def campaign_banner_of(media_id, warn=True):
     """media id32 -> {"name","path","url"}；未收录返回 None（前端回退阵营渐变）。
 
-    三级表：EPISODE_BANNERS（硬编码已知）/ LOCAL_CAMPAIGN_BANNERS（随仓库提交）/
-    动态发现的 companion 媒体表（缓存在 data/companion_media_table.json）。
+    查找：EPISODE_BANNERS（硬编码已知）→ LOCAL_CAMPAIGN_BANNERS（随仓库提交或
+    wiki API 自动缓存）→ 动态 companion 媒体表 → 调用方的 wiki API 兜底。
     """
     try:
         key = int(media_id)
@@ -1172,19 +1344,21 @@ def campaign_banner_of(media_id):
                 "url": f"{CAMPAIGN_BANNER_BASE}/{name}.webp"}
     name = LOCAL_CAMPAIGN_BANNERS.get(key)
     if name:
-        return {"name": name, "path": None, "url": None, "local": True}
+        return {"name": name, "path": None, "url": None, "local": True,
+                "ext": LOCAL_CAMPAIGN_EXTS.get(key, "webp"), "media_id": key}
     name = _media_name(key)
     if name:
         return {"name": name, "path": f"/news/{name}.webp",
-                "url": f"{CAMPAIGN_BANNER_BASE}/{name}.webp"}
-    if key and key not in _MEDIA_WARNED:
+                "url": f"{CAMPAIGN_BANNER_BASE}/{name}.webp",
+                "ext": "webp", "media_id": key}
+    if warn and key and key not in _MEDIA_WARNED:
         _MEDIA_WARNED.add(key)
         print(f"  [WARN] 战役媒体 id {key} 未收录（companion 动态表/静态表/本地表都没有），前端回退阵营渐变")
     return None
 
 
 def download_campaign_banner(banner, retries=3, delay=2.0, timeout=25):
-    """把横幅位图本地化到 assets/campaign/banner_<name>.webp，返回可写进 data.json 的
+    """把横幅位图本地化到 assets/campaign/banner_<name>.<ext>，返回可写进 data.json 的
     相对路径；失败返回 None（前端自动回退上游 URL，再回退阵营渐变，绝不留破图）。
 
     为什么本地化：companion 走 Cloudflare 会限流，站内既有的星球图标/环境图/英雄图也
@@ -1193,13 +1367,16 @@ def download_campaign_banner(banner, retries=3, delay=2.0, timeout=25):
     if not banner:
         return None
     name = banner["name"]
-    fname = f"banner_{name}.webp"
+    ext = str(banner.get("ext") or "webp").lower()
+    fname = f"banner_{name}.{ext}"
     rel = f"{CAMPAIGN_ASSET_SUBDIR}/{fname}"
     dest = os.path.join(CAMPAIGN_ASSET_DIR, fname)
     try:
         if os.path.exists(dest):
             with open(dest, "rb") as f:
                 if _image_kind(f.read(16)):
+                    if banner.get("remember_local") and banner.get("media_id"):
+                        _remember_local_campaign_banner(banner["media_id"], name, ext)
                     return rel
     except Exception:
         pass
@@ -1223,6 +1400,8 @@ def download_campaign_banner(banner, retries=3, delay=2.0, timeout=25):
             os.makedirs(CAMPAIGN_ASSET_DIR, exist_ok=True)
             with open(dest, "wb") as f:
                 f.write(blob)
+            if banner.get("remember_local") and banner.get("media_id"):
+                _remember_local_campaign_banner(banner["media_id"], name, ext)
             print(f"  [OK] 战役横幅本地化 {rel}（{kind}, {len(blob)} 字节）")
             return rel
         except Exception as e:
@@ -1266,6 +1445,38 @@ def build_active_campaign(companion, zh=None, official_episodes=None):
     except Exception as e:
         print(f"  [WARN] 战役媒体表自动发现失败: {type(e).__name__}: {e}")
 
+    # Companion's frontend usually knows a new media id shortly after release, but
+    # game APIs can ship first. Fill only still-missing ids from wiki.gg's public
+    # MediaWiki API; the downloaded image is then cached in local.json + assets/.
+    missing_media = [int(key) for key in media_ids
+                     if str(key).isdigit() and not campaign_banner_of(key, warn=False)]
+    wiki_art = {}
+    if missing_media:
+        try:
+            wiki_art = resolve_wiki_campaign_images(ep, missing_media)
+            if wiki_art:
+                print("  [MEDIA] wiki.gg MediaWiki API 补齐 %d 个新战役媒体 id：%s"
+                      % (len(wiki_art), ", ".join(str(k) for k in sorted(wiki_art))))
+        except Exception as e:
+            print(f"  [WARN] wiki.gg 战役媒体 API 兜底失败: {type(e).__name__}: {e}")
+    wiki_used = [False]
+
+    def campaign_art(media_id):
+        banner = campaign_banner_of(media_id, warn=False)
+        if banner:
+            return banner
+        try:
+            fallback = dict(wiki_art.get(int(media_id)) or {})
+        except (TypeError, ValueError):
+            fallback = {}
+        if fallback:
+            wiki_used[0] = True
+            return fallback
+        if media_id and media_id not in _MEDIA_WARNED:
+            _MEDIA_WARNED.add(media_id)
+            print(f"  [WARN] 战役媒体 id {media_id} 未收录（companion、本地表与 wiki API 都没有），前端回退阵营渐变")
+        return None
+
     latest_phase = None
     for s in (companion.get("episodesStatus") or []):
         if isinstance(s, dict) and s.get("episodeId32") == ep.get("id32"):
@@ -1284,7 +1495,7 @@ def build_active_campaign(companion, zh=None, official_episodes=None):
         fb_key, fb_cn = _PHASE_STATUS_FALLBACK.get(st, ("unknown", "未知"))
         key = sm.get("key") or fb_key
         zph = _zh_by_id_or_title(zh_phases, p.get("id32"), _plain(p.get("introTitle")))
-        p_img = campaign_banner_of(p.get("introMediaId32"))
+        p_img = campaign_art(p.get("introMediaId32"))
         p_img_local = download_campaign_banner(p_img)
         phases.append({
             "id": p.get("id32"),
@@ -1323,7 +1534,7 @@ def build_active_campaign(companion, zh=None, official_episodes=None):
     race_cn = (zh_fac.get(str(race)) or {}).get("cn") or fb_race_cn
 
     # 横幅：bannerImageId32 -> companion 图标表 -> /news/<name>.webp，并本地化到 assets/campaign/
-    banner = campaign_banner_of(ep.get("bannerImageId32"))
+    banner = campaign_art(ep.get("bannerImageId32"))
     banner_local = download_campaign_banner(banner)
 
     return {
@@ -1361,8 +1572,9 @@ def build_active_campaign(companion, zh=None, official_episodes=None):
         "banner_image_path": (banner or {}).get("path"),
         # data.json 与 index.html 同在 HD2-Galatic_war-Map/ 下，故用 "./assets/..." 相对路径
         "banner_image_local": ("./" + banner_local) if banner_local else None,
-        "source": ("官方 Episode API · companion 媒体表自动发现" if official_eps
-                   else "helldiverscompanion.com live API · episodes"),
+        "source": (("官方 Episode API · companion 媒体表自动发现" if official_eps
+                    else "helldiverscompanion.com live API · episodes")
+                   + (" · wiki.gg 媒体 API 兜底" if wiki_used[0] else "")),
         "computed_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
     }
 

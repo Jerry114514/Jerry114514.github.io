@@ -9,8 +9,10 @@
 
 import importlib.util
 import json
+import re
 import tempfile
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -72,6 +74,24 @@ class ParseBundleTests(unittest.TestCase):
         self.assertIsNone(TABLE.get("1"))
         self.assertIsNone(TABLE.get("2237630341"))
 
+    def test_compact_backtick_bundle_and_enum_currencies(self):
+        """2026-12 companion 换压缩写法后，不能再只认双引号和旧函数头。"""
+        text = FIXTURE.read_text(encoding="utf-8")
+        text = re.sub(r"^const catalog=.*?;\n", "", text, flags=re.M)
+        text = re.sub(
+            r"const nhe=\{897894480:catalog\.WarbondMedal,3608481516:catalog\.RequisitionSlip\},\$de=",
+            "const Vl={WarbondMedal:0,RequisitionSlip:0};"
+            "const nhe={897894480:Vl.WarbondMedal,3608481516:Vl.RequisitionSlip},$de=",
+            text,
+        )
+        text = text.replace("const yg=e=>{const t=nhe[e];return t||(", "const yg=e=>nhe[e]||(")
+        text = re.sub(r'(text|icBuild|icon):"([^"]*)"', r"\1:`\2`", text)
+        table = frt.parse_bundle(text)
+        self.assertEqual(table["3890208935"]["en"], "Cape")
+        self.assertEqual(table["2237630340"]["en"], "Stratagem")
+        self.assertEqual(table["897894480"]["en"], "Warbond Medal")
+        self.assertEqual(table["3608481516"]["en"], "Requisition Slip")
+
     def test_broken_bundle_raises_instead_of_writing_half_table(self):
         with self.assertRaises(RuntimeError):
             frt.parse_bundle("const x=[1,2,3];")
@@ -132,6 +152,77 @@ class RewardResolutionTests(unittest.TestCase):
                                                 "phases": [{"rewards": [{"mixId": 897894480}]}]}]})
         # 表里都有 → 不该改动任何东西、也不该抛错
         self.assertIn("2237630340", site._AUTO_REWARD_TYPES)
+
+    def test_existing_display_resolution_prefers_manual_base(self):
+        """Compatibility guard: adding catalogue metadata cannot alter old rows."""
+        r = site._reward_of({"mixId": 3890208935, "amount": 1}, {})
+        self.assertEqual((r["name"], r["name_cn"], r["icon"]),
+                         ("Cape", "披风", "cape"))
+
+
+class OfficialProgressionTests(unittest.TestCase):
+    """官方目录补充表：只学习无分歧类别，绝不给未知混合类别猜类型。"""
+
+    def test_learns_unambiguous_stratagem_category_and_fills_new_reward(self):
+        types = {k: dict(v) for k, v in TABLE.items()}
+        known = [k for k, v in types.items() if v["en"] == "Stratagem"][:3]
+        self.assertGreaterEqual(len(known), 3)
+        items = [{"itemId": int(k), "progressionCategory": 11, "isConsumable": False}
+                 for k in known]
+        items += [
+            {"itemId": 3713958336, "progressionCategory": 11, "isConsumable": False},
+            # category 3 在已知表里同时有 Cape/Body Armor/Helmet，不能被学成单类型
+            {"itemId": 3890208935, "progressionCategory": 3},
+            {"itemId": 3999999999, "progressionCategory": 3},
+        ]
+        info = frt.augment_from_progression(types, items, log=lambda *_args: None)
+        added = types["3713958336"]
+        self.assertEqual((added["en"], added["cn"], added["icon"]),
+                         ("Stratagem", "战略配备", "stratagem"))
+        self.assertEqual(added["source"], "arrowhead_progression_category")
+        self.assertEqual(added["progressionCategory"], 11)
+        self.assertNotIn("3999999999", types)
+        self.assertEqual(info["added"], 1)
+        self.assertEqual(info["learned_categories"]["11"]["type"], "Stratagem")
+
+    def test_category_needs_three_known_examples(self):
+        types = {k: dict(v) for k, v in TABLE.items() if v["en"] == "Stratagem"}
+        first = next(iter(types))
+        items = [{"itemId": int(first), "progressionCategory": 23},
+                 {"itemId": 3777777777, "progressionCategory": 23}]
+        info = frt.augment_from_progression(types, items, log=lambda *_args: None)
+        self.assertNotIn("3777777777", types)
+        self.assertEqual(info["added"], 0)
+
+    def test_combined_resolution_yields_concrete_stratagem(self):
+        types = {k: dict(v) for k, v in TABLE.items()}
+        known = [k for k, v in types.items() if v["en"] == "Stratagem"][:3]
+        items = [{"itemId": int(k), "progressionCategory": 11} for k in known]
+        items.append({"itemId": 3713958336, "progressionCategory": 11})
+        frt.augment_from_progression(types, items, log=lambda *_args: None)
+        old = site._AUTO_REWARD_TYPES
+        try:
+            site._AUTO_REWARD_TYPES = types
+            reward = site._reward_of({"mixId": 3713958336, "amount": 1}, {})
+        finally:
+            site._AUTO_REWARD_TYPES = old
+        self.assertEqual((reward["name"], reward["name_cn"], reward["icon"], reward["icon_img"]),
+                         ("Stratagem", "战略配备", "stratagem",
+                          "./assets/campaign/reward_stratagem.svg"))
+
+    def test_bundle_outage_keeps_old_table_and_still_uses_official_catalogue(self):
+        known = [k for k, v in TABLE.items() if v["en"] == "Stratagem"][:3]
+        items = [{"itemId": int(k), "progressionCategory": 11} for k in known]
+        items.append({"itemId": 3713958336, "progressionCategory": 11})
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "reward_types.json"
+            path.write_text(json.dumps({"_meta": {"count": len(TABLE)}, "types": TABLE}),
+                            encoding="utf-8")
+            with patch.object(frt, "fetch_progression_items", return_value=items):
+                payload = frt.refresh_from_progression(str(path), log=lambda *_args: None)
+            self.assertEqual(payload["types"]["3713958336"]["en"], "Stratagem")
+            self.assertEqual(payload["types"]["3890208935"]["en"], "Cape")
+            self.assertIn("bundle 解析失败", payload["_meta"]["source"])
 
 
 class GeneratedTableShapeTests(unittest.TestCase):

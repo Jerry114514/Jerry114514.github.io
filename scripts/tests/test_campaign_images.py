@@ -1,4 +1,5 @@
 import importlib.util
+import json
 import os
 from pathlib import Path
 import sys
@@ -154,6 +155,116 @@ class CampaignImageTests(unittest.TestCase):
         self.assertIn("官方 Episode API", camp["source"])
         self.assertEqual(camp["banner_image"],
                          "https://helldiverscompanion.com/news/tcsplus6.webp")
+
+    def test_parse_wiki_campaign_section_extracts_banner_and_phase_images(self):
+        wikitext = """
+== Previous ==
+{{Campaign|name=Old|banner_image=Old.png}}
+=== Incandescent Wrath ===
+{{Campaign
+| name = Incandescent Wrath
+| description = d
+| banner_image = Galactic War Campaigns Header Incandescent Wrath.png
+| 1_mo = {{Campaign MO
+ | name = Scheduled Vengeance
+ | image = Galactic War Campaigns Header Incandescent Wrath.png
+}}
+}}
+== Trivia ==
+{{Gallery|image=Wrong.png}}
+"""
+        files = fetch.parse_wiki_campaign_images(
+            wikitext, "INCANDESCENT WRATH", ["SCHEDULED VENGEANCE"])
+        self.assertEqual(files["banner"], "Galactic War Campaigns Header Incandescent Wrath.png")
+        self.assertEqual(files["phases"]["SCHEDULED VENGEANCE"],
+                         "Galactic War Campaigns Header Incandescent Wrath.png")
+        self.assertEqual(fetch.parse_wiki_campaign_images(wikitext, "ABSENT", []), {})
+
+    def test_wiki_api_resolves_missing_episode_media_and_mime(self):
+        ep = {
+            "id32": 9, "title": "INCANDESCENT WRATH", "bannerImageId32": 2987361113,
+            "phases": [{"introTitle": "SCHEDULED VENGEANCE", "introMediaId32": 2987361113}],
+        }
+        pages = [
+            {"parse": {"wikitext": """
+=== Incandescent Wrath ===
+{{Campaign
+| banner_image = Galactic War Campaigns Header Incandescent Wrath.png
+| 1_mo = {{Campaign MO
+ | name = Scheduled Vengeance
+ | image = Galactic War Campaigns Header Incandescent Wrath.png
+}}
+}}
+"""}},
+            {"query": {"pages": [{
+                "title": "File:Galactic War Campaigns Header Incandescent Wrath.png",
+                "imageinfo": [{"url": "https://helldivers.wiki.gg/images/Incandescent.png",
+                               "mime": "image/png", "width": 752, "height": 348}],
+            }]}},
+        ]
+        with patch.object(fetch, "_wiki_api", side_effect=pages) as api:
+            art = fetch.resolve_wiki_campaign_images(ep, [2987361113])
+        banner = art[2987361113]
+        self.assertEqual(banner["url"], "https://helldivers.wiki.gg/images/Incandescent.png")
+        self.assertEqual((banner["ext"], banner["media_id"], banner["remember_local"]),
+                         ("png", 2987361113, True))
+        self.assertTrue(banner["name"].startswith("wiki_galactic_war_campaigns_header_incandescent_"))
+        self.assertEqual(api.call_count, 2)
+
+    def test_active_campaign_uses_wiki_fallback_when_companion_lacks_new_id(self):
+        ep = {
+            "id32": 9, "title": "NEW CAMPAIGN", "status": 0, "race": 1,
+            "bannerImageId32": 3987000001, "rewards": [],
+            "phases": [{"id32": 10, "introTitle": "NEW PHASE", "introMessage": "b",
+                        "status": 0, "introMediaId32": 3987000001, "rewards": []}],
+        }
+        wiki = {3987000001: {
+            "name": "wiki_new_campaign_123456", "path": None,
+            "url": "https://helldivers.wiki.gg/images/New.png", "ext": "png",
+            "media_id": 3987000001, "local": False, "remember_local": True,
+            "source": "helldivers.wiki.gg MediaWiki API",
+        }}
+        with patch.object(fetch, "_ensure_media_table_for"), \
+                patch.object(fetch, "resolve_wiki_campaign_images", return_value=wiki), \
+                patch.object(fetch, "download_campaign_banner",
+                             return_value="assets/campaign/banner_wiki_new_campaign_123456.png"):
+            camp = fetch.build_active_campaign({}, {}, [ep])
+        self.assertEqual(camp["banner_image_local"],
+                         "./assets/campaign/banner_wiki_new_campaign_123456.png")
+        self.assertEqual(camp["phases"][0]["intro_image_local"], camp["banner_image_local"])
+        self.assertIn("wiki.gg 媒体 API 兜底", camp["source"])
+
+    def test_wiki_download_preserves_png_and_remembers_local_mapping(self):
+        class Response:
+            def __enter__(self): return self
+            def __exit__(self, *_args): pass
+            def read(self): return b"\x89PNG\r\n\x1a\n" + b"x" * 2048
+
+        old_dir, old_manifest = fetch.CAMPAIGN_ASSET_DIR, fetch.LOCAL_CAMPAIGN_MANIFEST
+        media_id = 3987000099
+        try:
+            with tempfile.TemporaryDirectory() as tmp:
+                fetch.CAMPAIGN_ASSET_DIR = tmp
+                fetch.LOCAL_CAMPAIGN_MANIFEST = os.path.join(tmp, "local.json")
+                banner = {
+                    "name": "wiki_test_art_abcdef", "url": "https://example.invalid/art.png",
+                    "ext": "png", "media_id": media_id, "remember_local": True,
+                }
+                with patch.object(fetch.urllib.request, "urlopen", return_value=Response()):
+                    rel = fetch.download_campaign_banner(banner, retries=1, delay=0)
+                self.assertEqual(rel, "assets/campaign/banner_wiki_test_art_abcdef.png")
+                with open(os.path.join(tmp, "banner_wiki_test_art_abcdef.png"), "rb") as stream:
+                    self.assertEqual(fetch._image_kind(stream.read(16)), "png")
+                with open(fetch.LOCAL_CAMPAIGN_MANIFEST, encoding="utf-8") as stream:
+                    manifest = json.load(stream)
+                self.assertEqual(manifest[str(media_id)],
+                                 {"name": "wiki_test_art_abcdef", "ext": "png"})
+                self.assertEqual(fetch.LOCAL_CAMPAIGN_EXTS[media_id], "png")
+                self.assertEqual(fetch.campaign_banner_of(media_id)["ext"], "png")
+        finally:
+            fetch.CAMPAIGN_ASSET_DIR, fetch.LOCAL_CAMPAIGN_MANIFEST = old_dir, old_manifest
+            fetch.LOCAL_CAMPAIGN_BANNERS.pop(media_id, None)
+            fetch.LOCAL_CAMPAIGN_EXTS.pop(media_id, None)
 
 
 if __name__ == "__main__":
