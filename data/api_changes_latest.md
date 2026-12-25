@@ -1,53 +1,17 @@
 # HD2 API 内容变更
 
-- 检测时间（UTC）：2026-12-25T12:46:09Z
-- 检测时间（UTC+8，北京时间）：2026-12-25 20:46:09
+- 检测时间（UTC）：2026-12-25T18:01:26Z
+- 检测时间（UTC+8，北京时间）：2026-12-26 02:01:26
 - 当前银河效果定义：321 条
 
-## 变更：尤尔海姆
+## 全局事件 📣
 
-### 移除的星球效果 ❌
+### `1501144` · SUCCESS
 
-- `1202` — 喷气旅
-- `1203` — 喷气旅
-- `1248` — 炽灼部队
-- `1249` — 炽灼部队
-- `1362` — 银河地图标记
-- `1435` — 机器人网络中队
-- `1436` — 机器人网络中队
+- 剩余 47 小时 58 分钟 · flag 2
 
-## 变更：珀普利IX
-
-### 新增的星球效果 ✅
-
-- `1400` — 超级地球武装部队驻守
-- `1401` — 超级地球武装部队驻守
-
-## 变更：多尔夫
-
-### 新增的星球效果 ✅
-
-- `1202` — 喷气旅
-- `1203` — 喷气旅
-- `1248` — 炽灼部队
-- `1249` — 炽灼部队
-- `1362` — 银河地图标记
-- `1400` — 超级地球武装部队驻守
-- `1401` — 超级地球武装部队驻守
-- `1435` — 机器人网络中队
-- `1436` — 机器人网络中队
-- `1440` — 武器试验
-
-## 变更：英格玛
-
-### 新增的星球效果 ✅
-
-- `1400` — 超级地球武装部队驻守
-- `1401` — 超级地球武装部队驻守
-
-## 变更：万达隆IV
-
-### 新增的星球效果 ✅
-
-- `1400` — 超级地球武装部队驻守
-- `1401` — 超级地球武装部队驻守
+> Through peerless discipline, Helldivers secured both X-45 and BEKVAM III, shattering Automaton counterattacks and enabling the completion of forward production bays for the Buzzard Bomber deep within the Automaton front.
+> 
+> Fabrication of specialized Napalm and Mini-Nuke bays proceeds on schedule. Initial Buzzard Bomber squadrons are already deploying to adjacent planets to accelerate offensive operations.
+> 
+> With forward strongholds secured deep in enemy space, the route to total retaliatory peace has been paved. Across the Federation, this triumph has stimulated domestic markets, driving record-breaking consumer enthusiasm and patriotic stock-clearing discounts across ongoing Festival of Reckoning sales events.
