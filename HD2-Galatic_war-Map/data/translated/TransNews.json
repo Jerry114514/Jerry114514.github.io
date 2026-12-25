@@ -11,6 +11,20 @@
  },
  "items": [
   {
+   "id": 4027,
+   "published_at": "2026-12-25T12:55:01Z",
+   "source": "dispatch",
+   "original": "SEAF MOBILIZATION\n\nSuper Earth Armed Forces have deployed heavy units along a defensive line from Vandalon IV through Ingmar, Pöpli IX and Dolph, where the Automaton assault is now striking. SEAF troops will hold the line and fight alongside Helldivers to drive the machines back. Citizens are reminded that SEAF enlistment remains open, and that the recruitment office on Dolph is currently offering an expedited, hands-on training program.",
+   "translated": "SEAF 动员\n超级地球武装部队已沿防线部署重装部队，防线自万达隆IV起，经英格玛、珀普利IX直至多尔夫，机器人正于此处发起猛攻。SEAF 部队将坚守防线，与绝地潜兵并肩作战，把机器赶回去。谨此提醒公民：SEAF 征兵通道持续开放，多尔夫征兵处现正推出速成实战训练课程。",
+   "translated_rich": "<i=3>SEAF 动员</i>\n超级地球武装部队已沿防线部署重装部队，防线自<i=1>万达隆IV</i>起，经<i=1>英格玛</i>、<i=1>珀普利IX</i>直至<i=1>多尔夫</i>，机器人正于此处发起猛攻。SEAF 部队将坚守防线，与绝地潜兵并肩作战，把机器赶回去。谨此提醒公民：SEAF 征兵通道持续开放，<i=1>多尔夫</i>征兵处现正推出速成实战训练课程。",
+   "text_source": "machine_translation",
+   "engine": "deepseek-chat",
+   "mt": true,
+   "published_war_seconds": 90262293,
+   "official_message": "<i=3>SEAF MOBILIZATION</i>\nSuper Earth Armed Forces have deployed heavy units along a defensive line from <i=1>Vandalon IV</i> through <i=1>Ingmar</i>, <i=1>Pöpli IX</i> and <i=1>Dolph</i>, where the Automaton assault is now striking. SEAF troops will hold the line and fight alongside Helldivers to drive the machines back. Citizens are reminded that SEAF enlistment remains open, and that the recruitment office on <i=1>Dolph</i> is currently offering an expedited, hands-on training program.",
+   "translated_at": "2026-12-25T13:16:14Z"
+  },
+  {
    "id": 4026,
    "published_at": "2026-12-24T14:56:26Z",
    "source": "dispatch",
@@ -130,20 +144,6 @@
    "published_war_seconds": 89391147,
    "official_message": "<i=3>重要指令已完成</i>\n\n绝地潜兵完美地执行了战术，取得了双重胜利、拱卫了埃梅里亚、让公民免遭生物处理，还获得了48小时的<i=1>“飞鹰”凝固汽油弹空袭</i>和<i=1>热狗战略配备</i>使用权。\n\n敌人的势头虽已被遏制，但是残存的机器人战争舰队正在重新集结，准备发起孤注一掷的最终猛攻。",
    "translated_at": "2026-12-16T03:29:01Z"
-  },
-  {
-   "id": 4017,
-   "published_at": "2026-12-14T15:37:56Z",
-   "source": "dispatch",
-   "original": "THE 77TH VOLUNTEERS\n\nFreshly cleared of their neural implants, soldiers of the 77th Mobile Infantry Corps have requested to join the Helldivers on DUMA TYR. High Command has approved the request. The Ministry of Truth confirms the 77th's enthusiasm is entirely their own.\n\nHeavy SEAF Presence is now active on DUMA TYR.",
-   "translated": "第77师志愿兵\n\n第77机动步兵军的士兵刚刚摘除神经植入体，便请求随绝地潜兵一同前往杜马提尔。最高指挥部已批准该请求。真理部确认，第77师的热情完全出于自愿。\n\nSEAF重兵驻守现已在杜马提尔生效。",
-   "text_source": "machine_translation",
-   "engine": "deepseek-chat",
-   "mt": true,
-   "published_war_seconds": 89321736,
-   "official_message": "<i=3>THE 77TH VOLUNTEERS</i>\n\nFreshly cleared of their neural implants, soldiers of the <i=1>77th Mobile Infantry Corps</i> have requested to join the Helldivers on <i=1>DUMA TYR</i>. High Command has approved the request. The Ministry of Truth confirms the 77th's enthusiasm is entirely their own.\n\n<i=1>Heavy SEAF Presence</i> is now active on <i=1>DUMA TYR</i>.",
-   "translated_at": "2026-12-17T22:42:12Z",
-   "translated_rich": "<i=3>第77师志愿兵</i>\n\n<i=1>第77机动步兵军</i>的士兵刚刚摘除神经植入体，便请求随绝地潜兵一同前往<i=1>杜马提尔</i>。最高指挥部已批准该请求。真理部确认，第77师的热情完全出于自愿。\n\n<i=1>SEAF重兵驻守</i>现已在<i=1>杜马提尔</i>生效。"
   }
  ],
  "strategic": {
@@ -153,7 +153,7 @@
   "dispatch_id": 3971,
   "planet_en": null,
   "published": null,
-  "computed_at": "2026-12-25T12:46:06Z",
+  "computed_at": "2026-12-25T13:16:15Z",
   "planet_index": null
  },
  "text_source": "arrowhead_official",
@@ -187,17 +187,17 @@
  "source_status": {
   "source": "arrowhead_official",
   "language": "zh-Hans",
-  "source_version": "2026-12-25T12:46:04Z",
+  "source_version": "2026-12-25T13:16:08Z",
   "war_id": 801,
-  "war_time_seconds": 90261750,
-  "last_success_at": "2026-12-25T12:46:04Z",
+  "war_time_seconds": 90263560,
+  "last_success_at": "2026-12-25T13:16:08Z",
   "stale": false
  },
  "tasks": {
   "id32": 157359738,
   "source": "arrowhead_official",
-  "source_version": "2026-12-25T12:46:04Z",
-  "retrieved_at": "2026-12-25T12:46:04Z",
+  "source_version": "2026-12-25T13:16:08Z",
+  "retrieved_at": "2026-12-25T13:16:08Z",
   "progress_semantics": "progress[i] 为该任务当前计数（2026-10-24 官方接口实测核对）",
   "items": [
    {
