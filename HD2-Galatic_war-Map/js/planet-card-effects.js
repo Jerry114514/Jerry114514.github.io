@@ -82,8 +82,8 @@
        FACTORY HUB            → factory_hub.png
        CENTER OF SCIENCE      → center_of_science.png
        TERMINID CONTROL SYSTEM → tcs.png（TCS 即该系统的游戏内缩写）
-     没有确切素材的效果（重度“阴霾”笼罩 / 阴影迷雾边界 / 班机延误 / 缺少飞行员 /
-     补给不足 / 预算削减 / 无法抵达 / 非军事化 / 各类设施 …）**一律留短文字标签**：
+     没有确切素材的效果（各级“阴霾”笼罩 / “阴霾”边界 / 缺少飞行员 /
+     补给不足 / 无法抵达 / 非军事化 / 各类设施 …）**一律留短文字标签**：
      星图那边的既有结论也是「由雾层 / 红色 chip 表现」，本站不臆造图标。
      DSS 战术行动（1208-1216 / 1237 / 1425）与 DSS 停靠（1217）**不放进本表**：
      · data.json 的 planets[].activeEffects 里从不出现这些 id（当前 273 颗星 0 次），
@@ -114,27 +114,31 @@
   }
 
   /* ------------------------------------------------ 效果描述占位符替换 ----
-     galactic_effects 的部分描述带游戏运行时占位符（#V_ONE / #V_TWO / #AMOUNT，
-     实测 106 处）。公开数据源（官方 API 只回 effect id；RawData 未导出
-     GalacticEffect 参数表；helldivers-2/json 只有名字与模板）都拿不到实值，
-     因此分两类处理，绝不猜数：
+     galactic_effects 的部分描述带占位符（#V_ONE / #V_TWO / #AMOUNT）。
+     数值表的值随 companion live API 同步，因此分三类处理，绝不猜：
        · 配备名类：effect 英文名形如 "ARSENAL AUGMENTATION: RS-422 RAILGUN" 时，
          #V_ONE 确定性地等于冒号后的配备名（游戏运行时填的也是它）→ 原文替换，
          可选 lookup(EN)->CN 做中文译名；
-       · 数值类（撤离秒数 / 弹药百分比 / 治疗剂数等）→ 替换为 [动态值] 并置
-         dynamic=true，由调用方追加「接口未下发」的说明。
-     2026-10-26：修复极光湾 #1363「撤离所需时间延长#V_TWO秒。」裸占位符问题。 */
+       · effectType=32 的 WEAPONS EXPERIMENTATION：#V_ONE 是战备载荷哈希，
+         不是可显示数字。Discord / 解包仍未解析出具体战备时置于占位模板状态，
+         由调用方明确说明「非完整官方文案」；
+       · 数值类（撤离秒数 / 弹药百分比 / 治疗剂数等）→ 用 t/vt/v 表替换；
+         无值或值为 0 → [动态值] 并置 dynamic=true。 */
   var PLACEHOLDER_RE = /#[A-Z][A-Z0-9_]+/g;
   /* values 表（tables/effect_values.json，id → {t,vt,v}）：游戏 GalacticEffectSetting
-     数值透传。取值规则（实测归纳）：#V_ONE=v[0]，#V_TWO=v[1]，#AMOUNT=v[1]；
-     显示 |值|（方向词由模板自带，如「延长/缩短」），v 槽位为 0 视为实例未定不替换。 */
+     数值透传。#V_ONE=v[0]，#V_TWO=#AMOUNT=v[1]；显示 |值|，方向词由模板自带。
+     t=32 时 v[0] 是战备载荷哈希、v[1] 是每局可用次数，绝不能把哈希当数值显示。 */
   function fillEffectTemplate(text, enName, lookup, valuesRow) {
-    if (!text) return { text: text, dynamic: false, named: false };
+    if (!text) return { text: text, dynamic: false, named: false, template: false };
     // 游戏富文本标签（<i=N>强调</i> 等）在纯文本展示层剥离，保留内文
     if (/<[a-z]=\d+>|<\/[a-z]>/i.test(text)) text = text.replace(/<\/?[a-z]=?\d*>/gi, "");
-    if (text.indexOf("#") < 0) return { text: text, dynamic: false, named: false };
-    let named = false, dynamic = false;
+    if (text.indexOf("#") < 0) {
+      return { text: text, dynamic: text.includes("[动态值]"), named: false, template: false };
+    }
+    let named = false, dynamic = false, template = false;
     const arsenal = /^ARSENAL AUGMENTATION:\s*(.+)$/.exec(String(enName || ""));
+    const unresolvedWeapons = String(enName || "").trim() === "WEAPONS EXPERIMENTATION"
+      || (valuesRow && valuesRow.t === 32);
     const val = (row, slot) => {
       const v = row && row.v;
       if (!v) return null;
@@ -148,13 +152,17 @@
         const cn = lookup ? lookup(item) : "";
         return cn || item;
       }
+      if (ph === "#V_ONE" && unresolvedWeapons) {
+        template = true;
+        return "[占位模板：未解析战备]";
+      }
       const n = ph === "#V_ONE" ? val(valuesRow, 0)
         : (ph === "#V_TWO" || ph === "#AMOUNT") ? val(valuesRow, 1) : null;
       if (n != null) return String(n);
       dynamic = true;
       return "[动态值]";
     });
-    return { text: out, dynamic: dynamic, named: named };
+    return { text: out, dynamic: dynamic, named: named, template: template };
   }
 
   function shortLabel(cn) {
@@ -184,6 +192,7 @@
       cn,
       desc,
       descDynamic: descFill.dynamic,
+      descTemplate: descFill.template,
       cat,
       neg: cat === "作战限制" || cat === "combat_restriction",
       icon: icon ? icon.icon : "",
@@ -194,7 +203,8 @@
 
   // 变种/增益 → 去重后的徽标列表。
   //   同图标去重：1202/1203（喷气旅）、1413/1414/1417（入侵舰队）这类同组 id
-  //   只留一个图标，说明取第一个带描述的 id；同名效果（不同 id、都没图标）也合并。
+  //   只留一个图标。无图标效果按中文名合并；同名但说明不同的 ID 将说明合并，
+  //   避免多个「武器试验」或「敌方生成调整」只显示第一条而丢失差异。
   //   排序：tier 1（威胁/变种）→ 其余图标项 → 无图标项；同档保持数据顺序。
   function effectBadges(ids, ctx) {
     const list = [], seenIcon = {}, seenName = {};
@@ -205,8 +215,14 @@
         if (seenIcon[f.icon]) continue;
         seenIcon[f.icon] = 1;
       } else {
-        if (seenName[f.cn]) continue;
-        seenName[f.cn] = 1;
+        const existing = seenName[f.cn];
+        if (existing !== undefined) {
+          if (f.desc && existing.desc !== f.desc) {
+            existing.desc = existing.desc ? existing.desc + "\n\n" + f.desc : f.desc;
+          }
+          continue;
+        }
+        seenName[f.cn] = f;
       }
       list.push(f);
     }

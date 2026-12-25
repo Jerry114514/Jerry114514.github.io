@@ -32,7 +32,7 @@ class Effect1219Tests(unittest.TestCase):
         details = json.loads((TABLES / "galactic_effects.json").read_text(encoding="utf-8"))
         variables = json.loads((TABLES / "hd2_variables.json").read_text(encoding="utf-8"))
 
-        self.assertEqual(len(names), 237)
+        self.assertEqual(len(names), 254)
         expected = {
             "12": "额外奖励",
             "71": "情报包裹遭泄露",
@@ -107,10 +107,10 @@ class BotNetSquadronTests(unittest.TestCase):
             "1435": {"t": 40, "vt": [16, 0], "v": [3178831684, 0]},
             "1436": {"t": 71, "vt": [16, 0], "v": [2780311998, 0]},
         }
-        self.assertEqual(len(self.names), 237)
-        self.assertEqual(len(self.details), 225)
-        self.assertEqual(len(self.values["effects"]), 316)
-        self.assertEqual(self.values["_meta"]["count"], 316)
+        self.assertEqual(len(self.names), 254)
+        self.assertEqual(len(self.details), 245)
+        self.assertEqual(len(self.values["effects"]), 321)
+        self.assertEqual(self.values["_meta"]["count"], 321)
 
         for effect_id, row in expected.items():
             with self.subTest(effect_id=effect_id):
