@@ -11,7 +11,7 @@ on:
   workflow_dispatch:
     inputs:
       force_api_change_report:
-        description: "强制生成并提交本次 API 侦测报告（即使没有变化）"
+        description: "强制生成报告，并用最新版 EffectID 对照表刷新 Issue #60 正文（无 API 变化时不追加评论）"
         type: boolean
         default: false
       force_translate_sync:
@@ -130,24 +130,32 @@ jobs:
         run: |
           echo "::notice title=HD2 API content changed::${{ steps.api-changes.outputs.change_count }} change(s) detected"
 
-      # 常驻 issue 保存最新正文，并为本轮变化追加一条评论。只编辑正文时
-      # 不一定产生订阅通知；评论更接近截图里的逐轮消息，也保留变更历史。
+      # 常驻 issue 保存最新正文，并为本轮真实 API 变化追加一条评论。手动
+      # force_api_change_report 可在“API 没变、本地 EffectID 对照表更新”时
+      # 只刷新正文，不制造无变化的评论噪音。scripts/detect_api_changes.py 的
+      # publication_mode 统一决定 publish_issue / append_comment，降级轮不发布。
       - name: Publish API content change issue
-        if: steps.api-changes.outputs.has_changes == 'true'
+        if: steps.api-changes.outputs.publish_issue == 'true'
         continue-on-error: true
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          APPEND_COMMENT: ${{ steps.api-changes.outputs.append_comment }}
         run: |
           n="$(gh issue list --state open --search 'HD2 API 内容变更 in:title' \
             --json number --jq '.[0].number // empty')"
           if [ -n "$n" ]; then
             gh issue edit "$n" --body-file data/api_changes_latest.md
-            gh issue comment "$n" --body-file data/api_changes_latest.md
-            echo "已刷新 issue #$n 并追加本轮评论"
+            if [ "$APPEND_COMMENT" = "true" ]; then
+              gh issue comment "$n" --body-file data/api_changes_latest.md
+              echo "issue #$n 已刷新正文，并追加本轮真实 API 变化评论"
+            else
+              echo "issue #$n 已用最新版 EffectID 对照表刷新正文；本轮无 API 变化，不追加评论"
+            fi
           else
             gh issue create \
               --title "🔔 HD2 API 内容变更（自动刷新）" \
               --body-file data/api_changes_latest.md
+            echo "已创建 HD2 API 内容变更常驻 issue"
           fi
 
       - name: Commit and push

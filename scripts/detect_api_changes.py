@@ -391,10 +391,19 @@ def effect_label(
     meta: dict[str, Any],
     effect_cn: dict[str, str] | None = None,
 ) -> str:
-    cn = (effect_cn or {}).get(str(effect_id))
-    if cn:
-        return cn
+    """Return the short EffectID name plus its published Chinese detail.
+
+    The 2026-12-23 catalogue deliberately classifies effects such as 1426 as
+    "武器试验" while preserving "飞鹰掠过战略配备可供..." in description_cn.
+    Showing only the short name makes automated reports look generic and loses
+    the actual effect, so combine both when available. Never invent a detail for
+    entries that only have a short classification name (e.g. 1439/1440).
+    """
+    cn = _clean_inline((effect_cn or {}).get(str(effect_id)))
     item = meta.get(effect_id)
+    if cn:
+        detail = _clean_inline(item.get("description_cn")) if isinstance(item, dict) else ""
+        return f"{cn}：{detail}" if detail and detail != cn else cn
     if isinstance(item, dict):
         for key in ("name_cn", "description_cn", "name", "description"):
             text = _clean_inline(item.get(key))
@@ -478,6 +487,7 @@ def render_report(
         f"- 检测时间（UTC）：{checked_at}",
         f"- 检测时间（UTC+8，北京时间）：{beijing_time(checked_at)}",
         f"- 当前银河效果定义：{len(effects)} 条",
+        f"- 本地 EffectID 对照表：短名 {len(effect_cn)} 条 · 详情 {len(meta)} 条",
         "",
     ]
     if initial:
@@ -598,6 +608,23 @@ def _write_github_output(path: str | None, values: dict[str, Any]) -> None:
         for key, value in values.items():
             text = str(value).lower() if isinstance(value, bool) else str(value)
             stream.write(f"{key}={text}\n")
+
+
+def publication_mode(
+    changes: ChangeSet, status: str, force: bool = False
+) -> dict[str, bool]:
+    """Decide whether this run edits Issue #60 and whether it appends a comment.
+
+    Normal runs only publish real semantic changes. A healthy forced report may
+    refresh the permanent issue body after the local EffectID catalogue changes
+    even when the upstream API did not; it must not add a noisy "no changes"
+    comment. Degraded runs never publish a partial/stale report as authoritative.
+    """
+    healthy = status == "ok"
+    return {
+        "publish_issue": healthy and (changes.has_changes or force),
+        "append_comment": healthy and changes.has_changes,
+    }
 
 
 def _data_is_fresh(data: dict[str, Any], max_age_hours: float) -> bool:
@@ -735,6 +762,8 @@ def main() -> int:
                 "has_changes": False,
                 "change_count": 0,
                 "status": "degraded",
+                "publish_issue": False,
+                "append_comment": False,
             },
         )
         print(report, end="")
@@ -828,12 +857,16 @@ def main() -> int:
         if effects_ok and planets_ok and global_events_ok
         else "degraded"
     )
+    publication = publication_mode(
+        changes, status, force=args.force_latest_report
+    )
     _write_github_output(
         args.github_output,
         {
             "has_changes": changes.has_changes,
             "change_count": changes.count,
             "status": status,
+            **publication,
         },
     )
     print(report, end="")

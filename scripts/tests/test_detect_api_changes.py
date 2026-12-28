@@ -85,6 +85,33 @@ class ApiChangeDetectionTests(unittest.TestCase):
         self.assertIn("新增的银河效果", report)
         self.assertIn("增加作战兵力", report)
 
+    def test_report_combines_latest_short_name_with_chinese_detail(self):
+        report = changes.render_report(
+            changes.ChangeSet(new_effects=["1426", "1439"]),
+            {
+                "1426": {"id": 1426, "effectType": 32},
+                "1439": {"id": 1439, "effectType": 32},
+            },
+            {},
+            {
+                "1426": {
+                    "name": "WEAPONS EXPERIMENTATION",
+                    "description_cn": "飞鹰掠过战略配备可供所有绝地潜兵使用。",
+                },
+                # 1439 只有类别短名，没有已发布详情，不得把占位模板冒充详情。
+            },
+            "2026-12-25T03:00:00Z",
+            [],
+            effect_cn={"1426": "武器试验", "1439": "武器试验"},
+        )
+        self.assertIn(
+            "- `1426` — 武器试验：飞鹰掠过战略配备可供所有绝地潜兵使用。",
+            report,
+        )
+        self.assertIn("- `1439` — 武器试验\n", report)
+        self.assertNotIn("1439` — 武器试验：", report)
+        self.assertIn("- 本地 EffectID 对照表：短名 2 条 · 详情 1 条", report)
+
     def test_report_prints_beijing_time_below_utc(self):
         report = changes.render_report(
             changes.ChangeSet(), {}, {}, {}, "2026-10-28T16:30:05Z", []
@@ -190,6 +217,44 @@ class ApiChangeDetectionTests(unittest.TestCase):
     def test_invalid_empty_effect_payload_is_rejected(self):
         with self.assertRaises(ValueError):
             changes.normalize_effects([])
+
+    def test_publication_mode_refreshes_body_without_comment_noise(self):
+        clean = changes.ChangeSet()
+        dirty = changes.ChangeSet(new_effects=["1439"])
+        self.assertEqual(
+            changes.publication_mode(clean, "ok"),
+            {"publish_issue": False, "append_comment": False},
+        )
+        self.assertEqual(
+            changes.publication_mode(dirty, "ok"),
+            {"publish_issue": True, "append_comment": True},
+        )
+        self.assertEqual(
+            changes.publication_mode(clean, "ok", force=True),
+            {"publish_issue": True, "append_comment": False},
+        )
+        self.assertEqual(
+            changes.publication_mode(dirty, "degraded", force=True),
+            {"publish_issue": False, "append_comment": False},
+        )
+
+    def test_workflow_honours_publication_outputs(self):
+        workflow = (
+            Path(__file__).resolve().parents[2]
+            / ".github"
+            / "workflows"
+            / "fetch-data.yml"
+        ).read_text(encoding="utf-8")
+        self.assertIn(
+            "if: steps.api-changes.outputs.publish_issue == 'true'", workflow
+        )
+        self.assertIn(
+            'APPEND_COMMENT: ${{ steps.api-changes.outputs.append_comment }}',
+            workflow,
+        )
+        self.assertIn('if [ "$APPEND_COMMENT" = "true" ]; then', workflow)
+        self.assertIn("gh issue edit", workflow)
+        self.assertIn("gh issue comment", workflow)
 
 
 if __name__ == "__main__":
