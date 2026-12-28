@@ -110,7 +110,7 @@ check("多条武器试验同名但内容不同时合并说明，完全相同的�
   assert.equal(templates.shown[0].desc.match(/占位模板/g).length, 1);
 });
 
-check("真实 2026-12-23 表：同名调整合并说明，未解析武器试验不泄露哈希", () => {
+check("真实 2026-12-28 表能合并同名效果且保留两种秃鹫配备", () => {
   const actualNames = JSON.parse(fs.readFileSync(site("tables/effect_id_cn.json"), "utf8"));
   const actualDetails = JSON.parse(fs.readFileSync(site("tables/galactic_effects.json"), "utf8"));
   const actualVariables = JSON.parse(fs.readFileSync(site("tables/hd2_variables.json"), "utf8"));
@@ -130,10 +130,17 @@ check("真实 2026-12-23 表：同名调整合并说明，未解析武器试验�
     assert.ok(adjustments.shown[0].desc.includes(detail), adjustments.shown[0].desc);
   }
 
-  const template = FX.effectBadges([1331], ctx).shown[0];
-  assert.equal(template.cn, "武器试验");
-  assert.ok(template.desc.includes("[占位模板：未解析战备]"));
-  assert.ok(!template.desc.includes("1247082912"));
+  const flag = FX.effectBadges([1331], ctx).shown[0];
+  assert.equal(flag.cn, "武器试验");
+  assert.ok(flag.desc.includes("唯一真旗"));
+  assert.ok(!flag.desc.includes("1247082912"));
+
+  const buzzard = FX.effectBadges([1439, 1440, 1441], ctx);
+  assert.equal(buzzard.total, 2);
+  const strike = buzzard.shown.find(f => f.cn === "武器试验");
+  assert.ok(strike.desc.includes("迷你核打击") && strike.desc.includes("凝固汽油弹火力网"));
+  assert.ok(buzzard.shown.some(f => f.desc.includes("联机效果待确认")));
+  assert.doesNotMatch(JSON.stringify(buzzard.shown), /2257364273|1402882285|4294006725|占位模板|#V_ONE/);
 });
 
 check("主页详情面板仍按中文名和中文说明去重", () => {

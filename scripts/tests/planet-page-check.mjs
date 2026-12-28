@@ -24,6 +24,8 @@ assert.ok(html.includes('hd2_variables.json'), '词条必须接入行动变量�
 assert.ok(html.includes('if (cn && seen[cn]) {'), '星球详情词条必须按中文名去重');
 assert.ok(html.includes('prev.desc = prev.desc ? prev.desc + "\\n\\n" + row.desc : row.desc;'),
   '同名但说明不同的词条必须合并说明，不能静默丢弃');
+assert.ok(html.includes('prev.ids.push(String(id))') && html.includes('esc(f.ids.join("、"))'),
+  '合并武器试验等同名词条时必须保留所有效果 ID');
 assert.ok(
   html.includes('desc: (v && v.desc) || (meta.description_cn || ""),'),
   '星球详情词条必须保留行动变量表的完整中文描述'
