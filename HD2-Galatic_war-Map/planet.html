@@ -1213,7 +1213,7 @@
              onerror="this.parentElement.classList.add('noimg');this.remove()"><div class="cap">${esc(biomeName() || "环境")}</div></div>`
       : `<div class="biome noimg">${esc(biomeName() || "未知环境")}（无环境图）</div>`;
     // 词条权威链（2026-10-26 修正）：hd2_variables（中文名+中文描述+分组，91 id）
-    //   → effect_id_cn（中文名，254 id）→ galactic_effects（英文名/英文描述）
+    //   → effect_id_cn（中文名，257 id）→ galactic_effects（英文名/英文描述）
     //   → 原始 id。多个 id 映射同一词条时取链上第一个命中并去重（如霸王虫 1307/1308）。
     const seen = {};
     const fx = [];
@@ -1222,7 +1222,7 @@
       const v = EFFECT_VAR[id];
       const cn = (v && v.cn) || EFFECT_CN[String(id)] || "";
       const row = {
-        id,
+        id, ids: [String(id)],
         cn: cn || ("效果 #" + id),
         known: !!cn,
         // 中文描述链：hd2_variables（行动变量表）→ galactic_effects.description_cn（2026-10-26
@@ -1235,6 +1235,7 @@
       if (cn && seen[cn]) {
         // 同名但说明不同的通用效果（如多条武器试验 / 敌方生成调整）合并说明，不丢条目。
         const prev = seen[cn];
+        if (!prev.ids.includes(String(id))) prev.ids.push(String(id));
         if (row.desc && prev.desc !== row.desc) {
           prev.desc = prev.desc ? prev.desc + "\n\n" + row.desc : row.desc;
         }
@@ -1260,7 +1261,7 @@
       const descHtml = zh.text ? `<br>${esc(zh.text)}`
         : (en2.text ? `<br><span class="mini">${esc(en2.text)}</span>` : "<br>（站内表未收录该效果说明）");
       return `<details class="fx"><summary>⚡ ${esc(f.cn)}</summary>
-          <div class="fxd">效果 ID <b>${f.id}</b>${f.en ? ` · EN <b>${esc(f.en)}</b>` : ""}${descHtml}${note}</div></details>`;
+          <div class="fxd">效果 ID <b>${esc(f.ids.join("、"))}</b>${f.en ? ` · EN <b>${esc(f.en)}</b>` : ""}${descHtml}${note}</div></details>`;
     };
     // 分组（2026-10-26 用户口径）：只给「变种类」与「作战限制」两组保留分组标题；
     // 其余词条（深域惧像/环境条件/设施与场所/DSS战略行动/入侵等级等）不分类，
