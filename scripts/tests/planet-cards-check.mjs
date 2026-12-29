@@ -48,6 +48,34 @@ check("生态新旧名称均指向同一张本地图，西斯缺少生态字段�
   }
 });
 
+check("星球卡预览覆盖每张环境图，原图按需加载并在成功后显示", () => {
+  const files = new Set(Object.values(JSON.parse(fs.readFileSync(site("assets/biomes/index.json"), "utf8"))));
+  const previews = fs.readFileSync(site("assets/biomes/previews.css"), "utf8");
+  const seen = new Set();
+  for (const [, file, encoded] of previews.matchAll(/\[data-landscape="([^"]+)"\]\{background-image:url\("data:image\/webp;base64,([^"]+)"\)/g)) {
+    assert.ok(!seen.has(file), file);
+    seen.add(file);
+    const image = Buffer.from(encoded, "base64");
+    assert.equal(image.toString("ascii", 0, 4), "RIFF", file);
+    assert.equal(image.readUInt32LE(4) + 8, image.length, file);
+    assert.equal(image.toString("ascii", 8, 12), "WEBP", file);
+  }
+  assert.deepEqual(seen, files, "环境图有更新，请运行 python scripts/build_planet_previews.py");
+  assert.match(html, /href="\.\/assets\/biomes\/previews\.css\?v=/);
+  assert.match(html, /class="pc-biome"[^>]*loading="lazy"/);
+  assert.match(css, /\.pc-biome:not\(\.is-ready\)\{opacity:0\}/);
+});
+
+check("环境图优先使用快照中的生态名，缺失和未知时按星名匹配", () => {
+  const index = JSON.parse(fs.readFileSync(site("assets/biomes/index.json"), "utf8"));
+  const code = segment("const pcBiomeFile =", "// 环境图缺失时按星名");
+  const file = new Function("PC_BIOME_INDEX", "PC_BIOME_FALLBACK", code + "\nreturn pcBiomeFile;")(index, { SEASSE: "Void Forest" });
+  assert.equal(file({ biome: "Moon" }, "SEASSE"), index.Moon);
+  assert.equal(file({}, "SEASSE"), index["Void Forest"]);
+  assert.equal(file({ biome: "Unknown" }, "SEASSE"), index["Void Forest"]);
+  assert.equal(file({}, "UNKNOWN"), undefined);
+});
+
 // ---- 词条 → 徽标 ----------------------------------------------------------
 const BOTNET_CN = "机器人网络中队";
 const BOTNET_DESC =

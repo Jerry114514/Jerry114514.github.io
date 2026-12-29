@@ -821,13 +821,10 @@
       color: var(--text-mute);
       font-size: 0.8rem;
     }
-    .sector-body {
+    /* 窄屏单列和展开详情都可能超出固定高度。展开时由卡片内容撑开星区。 */
+    .sector-group:not(.open) .sector-body {
       max-height: 0;
       overflow: hidden;
-      transition: max-height 0.3s ease;
-    }
-    .sector-group.open .sector-body {
-      max-height: 4000px;
     }
     .sector-body-inner {
       padding: 0 12px 12px;
@@ -836,6 +833,8 @@
       gap: 8px;
     }
     .sector-body .planet-card {
+      width: 100%;
+      min-width: 0;
       padding: 10px 12px;
     }
     .sector-body .planet-name { font-size: 0.9rem; }
@@ -1628,8 +1627,10 @@
     /* ---- ② 环境图（按 biome 取 assets/biomes/，460×148） ---- */
     .planet-card .pc-landmark{
       position:relative;height:148px;flex:0 0 148px;overflow:hidden;
-      border-bottom:1px solid var(--border);background:#0D1118;
+      border-bottom:1px solid var(--border);background:#0D1118 center / cover no-repeat;
     }
+    /* 原图加载完成后再盖住预览，避免慢网下出现半张 PNG。 */
+    .pc-landmark[data-landscape] > .pc-biome:not(.is-ready){opacity:0}
     .planet-card .pc-landmark img{width:100%;height:100%;object-fit:cover;display:block}
     .planet-card .pc-landmark .pc-planet-icon {
       object-fit: contain;
