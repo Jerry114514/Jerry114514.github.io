@@ -107,7 +107,7 @@ class EffectSync20261223Tests(unittest.TestCase):
             "1428": "轨道炮攻击战略配备可供所有绝地潜兵使用。",
             "1429": "食腐虫生成调整：+2,900%。",
             "1437": "“飞鹰”凝固汽油弹空袭战略配备可供所有绝地潜兵使用。",
-            "1438": "AX/FLAM-75“热狗”（AX/FLAM-75 HOT DOG）战略配备可供所有绝地潜兵使用。",
+            "1438": "AX/FLAM-75“热狗”战略配备可供所有绝地潜兵使用。",
         }
         for effect_id, description in resolved.items():
             self.assertEqual(self.details[effect_id]["description_cn"], description)
@@ -121,7 +121,7 @@ class EffectSync20261223Tests(unittest.TestCase):
         self.assertEqual(self.names["1272"], "增援预算调整")
         self.assertEqual(self.names["1333"], "711元素开采设施")
         self.assertIn("中继塔", self.details["1387"]["description_cn"])
-        self.assertIn("联机效果待确认", self.details["1441"]["description_cn"])
+        self.assertEqual(self.details["1441"]["description_cn"], "“秃鹫”重新武装的冷却调整配置为减少90秒。")
         self.assertIn("90秒", self.details["1441"]["description_cn"])
         self.assertIn("轨道电磁冲击波攻击", self.details["1160"]["description_cn"])
         self.assertIn("掷弹兵防卫墙", self.names["1256"])

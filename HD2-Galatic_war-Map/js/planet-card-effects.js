@@ -115,7 +115,7 @@
 
   /* ------------------------------------------------ 效果描述占位符替换 ----
      galactic_effects 的部分描述带占位符（#V_ONE / #V_TWO / #AMOUNT）。
-     数值表的值随 companion live API 同步，因此分三类处理，绝不猜：
+     数值取自官方目录及站内 API 基线，因此分三类处理，绝不猜：
        · 配备名类：effect 英文名形如 "ARSENAL AUGMENTATION: RS-422 RAILGUN" 时，
          #V_ONE 确定性地等于冒号后的配备名（游戏运行时填的也是它）→ 原文替换，
          可选 lookup(EN)->CN 做中文译名；
@@ -135,13 +135,13 @@
     if (text.indexOf("#") < 0) {
       return { text: text, dynamic: text.includes("[动态值]"), named: false, template: false };
     }
-    let named = false, dynamic = false, template = false;
+    let named = false, dynamic = text.includes("[动态值]"), template = false;
     const arsenal = /^ARSENAL AUGMENTATION:\s*(.+)$/.exec(String(enName || ""));
     const unresolvedWeapons = String(enName || "").trim() === "WEAPONS EXPERIMENTATION"
       || (valuesRow && valuesRow.t === 32);
     const val = (row, slot) => {
       const v = row && row.v;
-      if (!v) return null;
+      if (!v || (row.vt && ![1, 2].includes(row.vt[slot]))) return null;
       const raw = v[slot];
       return Number.isFinite(raw) && raw !== 0 ? Math.abs(raw) : null;
     };
@@ -171,26 +171,75 @@
   }
 
   /* ------------------------------------------------------- 词条 → 徽标 ---- */
-  // 单个 effectId 的展示信息：
-  //   名称：有专用图标的效果用 EFFECT_ICON 的短名（如「超级地球武装部队驻守」），
-  //         否则用 hd2_variables 的中文名（其次 galactic_effects / effect_id_cn）。
-  //   说明：hd2_variables 中文描述优先，其次 galactic_effects 中文，最后英文原文。
-  function infoOf(id, ctx) {
-    // 星图共享表优先；主页专属补充表只补星图里没有的条目
+  // 静态目录提供类型与译名。已发布的 API 基线更新时按 ID 读取参数。
+  function effectCatalog(table, baseline) {
+    const meta = table?._meta || {};
+    const values = { ...table?.effects };
+    const historical = new Set(meta.historical_ids || [1184, 1185]);
+    const updated = Date.parse(baseline?._meta?.updated_at);
+    if (updated >= (Date.parse(meta.retrieved_at) || 0)) {
+      for (const [id, row] of Object.entries(baseline.effects || {})) {
+        if (historical.has(+id) || row?.id !== +id || !Number.isInteger(row.effectType)
+            || ![row.values, row.valueTypes].every(a => Array.isArray(a) && a.length === 2 && a.every(Number.isInteger))) continue;
+        values[id] = { t: row.effectType, vt: row.valueTypes, v: row.values };
+      }
+    }
+    return { values, historical, meta, original: table?.effects || {} };
+  }
+
+  function effectText(id, det, fallback, ctx) {
+    const row = ctx.values?.[id];
+    const base = ctx.original?.[id];
+    let text = det?.template_cn || det?.description_cn || fallback || det?.description || "";
+    // Count 的符号和零值均有意义。未收录说明时只展示计算结果。
+    if (!row && [1219, 1220, 1222, 1255].includes(+id)) return { text: "[动态值]", dynamic: true };
+    if (row?.t === 77 && Number.isFinite(row.v?.[0])) {
+      const count = row.v[0];
+      const sign = count > 0 ? "+" : "";
+      const stats = "每小时回复星球血量 " + sign + count.toLocaleString("en-US")
+        + "；理论抵抗度 " + sign + (count / 10000).toFixed(2) + "%。";
+      return { text: (text || ctx.names?.[id] ? "星球抵抗度调整：" : "") + stats, dynamic: false };
+    }
+    if (base && row && (base.t !== row.t || base.vt.some((v, i) => v !== row.vt[i])
+        || ([4, 16].includes(base.vt[0]) && base.v[0] !== row.v[0]))) {
+      return { text: "[动态值]", dynamic: true };
+    }
+    if (row?.t === 72 && text.includes("生成调整：") && Number.isFinite(row.v?.[1])) {
+      const delta = row.v[1] - 100;
+      return { text: text.replace(/[+-][0-9,]+%/, (delta > 0 ? "+" : "") + delta.toLocaleString("en-US") + "%"), dynamic: false };
+    }
+    // 数值模板带有方向词，参数反号时不可沿用原句。
+    if (base && row && det?.template_cn) {
+      const slot = text.includes("#V_ONE") ? 0 : 1;
+      if (base.v[slot] * row.v[slot] < 0) return { text: "[动态值]", dynamic: true };
+    }
+    // 阴霾复合说明还引用相邻的飞鹰装填和弹药拾取效果。
+    const linked = { 1313: [1314], 1315: [1316, 1317], 1318: [1320, 1319] }[id];
+    if (linked) {
+      const amount = i => fillEffectTemplate("#V_ONE", "", null, ctx.values?.[i]).text;
+      text = text.replace(/重新装弹时间延长\d+%/, () => "重新装弹时间延长" + amount(linked[0]) + "%");
+      if (linked[1]) text = text.replace(/弹药数量减少\d+%/, () => "弹药数量减少" + amount(linked[1]) + "%");
+    }
+    return fillEffectTemplate(text, det?.name, ctx.lookup, row);
+  }
+
+  function infoOf(id, ctx = {}) {
     const icon = EFFECT_ICON[id] || HOME_EXTRA_ICON[id] || null;
     const vars = (ctx && ctx.vars) || {};
     const names = (ctx && ctx.names) || {};
     const details = (ctx && ctx.details) || {};
     const v = vars[id], det = details[id];
-    const cn = (icon && icon.cn) || (v && v.cn) || names[id] || (det && det.name) || ("效果 #" + id);
-    const descRaw = (v && v.desc) || (det && (det.description_cn || det.description)) || "";
-    const descFill = fillEffectTemplate(descRaw, det && det.name, ctx && ctx.lookup, ctx && ctx.values && ctx.values[id]);
+    const cn = names[id] || v?.cn || icon?.cn || det?.name || ("效果 #" + id);
+    const descFill = effectText(id, det, v?.desc, ctx);
     const desc = descFill.text;
-    const cat = (v && v.cat) || "";
+    const type = ctx.historical?.has(+id) ? "—" : ctx.values?.[id]?.t;
+    const typeName = ctx.meta?.type_names_cn?.[type] || "";
+    const cat = v?.cat || typeName;
     return {
       id,
       cn,
       desc,
+      type, typeName, status: ctx.meta?.status_by_id?.[id],
       descDynamic: descFill.dynamic,
       descTemplate: descFill.template,
       cat,
@@ -543,7 +592,7 @@
     regionHint,
     hydrate,
     init,
-    // 供检查脚本读取的纯函数（页面不用）
+    effectCatalog, infoOf,
     fillEffectTemplate,
     _internals: { infoOf, shortLabel, pctText, esc, fillEffectTemplate },
   };

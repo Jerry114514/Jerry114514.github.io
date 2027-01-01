@@ -333,17 +333,16 @@ setting.tasks[].values[5]（装备 ID）
         </table></div>
         <h3>词条权威链</h3>
 <pre>
-hd2_variables.json（行动变量表，91 个 effect id，中文名+描述+分组）
-  → galactic_effects.json（已核实中文/补全说明 + description 英文；含标明验证范围的用途说明）
-  → effect_id_cn.json（中文名兜底，257 条）
+effect_id_cn.json（257 条中文名）与 galactic_effects.json（中英文说明和数值模板）
+  → hd2_variables.json（91 个效果 ID，补充分组与说明）
   → 效果 #原始ID（照实显示，不猜名）
 </pre>
         <p>占位符替换（<code>fillEffectTemplate</code>，共享模块 <code>js/planet-card-effects.js</code>）：</p>
         <ul>
           <li><code>#V_ONE</code> 配备名类（ARSENAL AUGMENTATION）→ 确定性替换为 <code>stratagems_full</code> 站内中文名</li>
-          <li><code>#V_ONE</code> / <code>#V_TWO</code> / <code>#AMOUNT</code> 数值类 → 查 <code>tables/effect_values.json</code>（GalacticWarEffects 322 条）替换实值</li>
+          <li><code>#V_ONE</code> / <code>#V_TWO</code> / <code>#AMOUNT</code> 数值类 → 优先使用较新的 <code>data/api_changes_baseline.json</code>，缺失时查 <code>tables/effect_values.json</code>。类型 77 保留符号，每小时理论抵抗度（%）为 Count ÷ 10,000</li>
           <li>武器试验（effectType=32）的 <code>&lt;i=1&gt;#V_ONE&lt;/i&gt;</code> 在具体战备尚未解析时保留为占位模板，界面明确标注且不会把载荷哈希当作数字</li>
-          <li>槽位为 0 → <code>[动态值]</code> 标注（不猜）</li>
+          <li>普通数值模板槽位为 0 → <code>[动态值]</code> 标注（不猜）</li>
         </ul>
         <h3>词条分组</h3>
         <p>保留分组：<b>变种类</b>（终结族变种 / 特殊个体 / 机器人军团 / …）+ <b>作战限制</b>。其余（深域惧像 / 环境条件 / 设施与场所等）不分组平铺底部。</p>
@@ -572,11 +571,11 @@ id = w + ":" + r
         <ol>
           <li><code>tables/hd2_variables.json</code> — 行动变量对照表（91 个 effect id，含中文名/中文描述/分组/效果 ID 数组）</li>
           <li><code>tables/galactic_effects.json</code> — 251 条（含已核实或补全的 <code>description_cn</code>、可用时的 <code>description</code> 英文 + <code>name</code> 英文名；1272 和 1441 采用用途名，配置值与实战表现分开说明）</li>
-          <li><code>tables/effect_id_cn.json</code> — 257 条中文名兜底</li>
+          <li><code>tables/effect_id_cn.json</code> — 257 条中文名</li>
         </ol>
         <p><b>分组</b>：保留分组：变种类 + 作战限制；其余不分组平铺底部。</p>
         <p><b>占位符替换</b>：见<a href="#sec-planet">星球指挥台 § 词条权威链</a>。</p>
-        <p><b>效果数值表</b>：<code>tables/effect_values.json</code>（322 条现役，来源为 Arrowhead 官方 GalacticWarEffects 目录，已与 Companion 交叉核对；历史条目 <code>#1184/#1185</code> 不补造现役数值）。</p>
+        <p><b>效果数值表</b>：<code>tables/effect_values.json</code>（322 条现役，来源为 Arrowhead 官方 GalacticWarEffects 目录，已与 Companion 交叉核对；历史条目 <code>#1184/#1185</code> 仅保留资料。<code>_meta</code> 提供类型中文名、历史 ID 与各条收录状态）。</p>
       </div>
     </section>
 

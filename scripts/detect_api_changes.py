@@ -65,13 +65,18 @@ COMPANION_HEADERS = {
     "Accept": "application/json",
 }
 
-# GWW's effect_types.json exposes these two human-readable defaults. Keep only
-# the fallback labels needed when our translation table has not caught up yet;
-# the full localized name is always preferred when present locally.
-EFFECT_TYPE_LABELS = {
-    40: "增加作战兵力",
-    71: "增加星图标记",
-}
+# Minimal fallbacks for checkouts predating the shared catalogue.
+DEFAULT_TYPES = {"40": "参战部队投入", "71": "银河地图标记", "—": "历史条目（API 无类型）"}
+
+
+class EffectCatalog(dict):
+    """Display data only. Never merged into monitored definitions."""
+
+    def __init__(self, details: dict, info: dict):
+        super().__init__(details)
+        self.types = {**DEFAULT_TYPES, **info.get("type_names_cn", {})}
+        self.history = {str(i) for i in info.get("historical_ids", [1184, 1185])}
+        self.status = info.get("status_by_id", {})
 
 
 @dataclass
@@ -148,6 +153,25 @@ def _effect_id(value: Any) -> str:
         return text
 
 
+def _canonical_effect(row: dict[str, Any], effect_id: str) -> dict[str, Any]:
+    """Canonicalize numeric wire encodings only. Keep unknown API fields and array order."""
+    result = dict(row)
+    if "galacticEffectId" in result:
+        if _effect_id(result.pop("galacticEffectId")) != effect_id:
+            raise ValueError(f"conflicting GalacticWarEffect identifiers for {effect_id}")
+    result["id"] = int(effect_id) if effect_id.isdecimal() else effect_id
+
+    def numeric(value: Any) -> Any:
+        return int(value) if isinstance(value, str) and re.fullmatch(r"-?\d+", value) else value
+
+    if "effectType" in result:
+        result["effectType"] = numeric(result["effectType"])
+    for key in ("values", "valueTypes"):
+        if isinstance(result.get(key), list):
+            result[key] = [numeric(value) for value in result[key]]
+    return result
+
+
 def normalize_effects(payload: Any) -> dict[str, dict[str, Any]]:
     """Return stable effect definitions keyed by id."""
     if isinstance(payload, dict):
@@ -164,6 +188,7 @@ def normalize_effects(payload: Any) -> dict[str, dict[str, Any]]:
         if not isinstance(row, dict):
             continue
         effect_id = _effect_id(row.get("id", row.get("galacticEffectId")))
+        row = _canonical_effect(row, effect_id)
         if effect_id in out and out[effect_id] != row:
             raise ValueError(f"conflicting duplicate GalacticWarEffect id {effect_id}")
         out[effect_id] = {str(k): v for k, v in sorted(row.items())}
@@ -335,8 +360,8 @@ def diff_snapshots(
         },
     )
     for effect_id in _sort_ids(common_ids):
-        before = previous_effects[effect_id]
-        after = effects[effect_id]
+        before = _canonical_effect(previous_effects[effect_id], effect_id)
+        after = _canonical_effect(effects[effect_id], effect_id)
         if before != after:
             changes.changed_effects.append((effect_id, before, after))
 
@@ -344,7 +369,7 @@ def diff_snapshots(
     # adding a baseline category looks like every effect on every planet is new.
     for planet_id in sorted(set(previous_planets) & set(planet_effects), key=int):
         old = {int(value) for value in previous_planets[planet_id]}
-        new = set(planet_effects[planet_id])
+        new = {int(value) for value in planet_effects[planet_id]}
         added = sorted(new - old)
         removed = sorted(old - new)
         if added:
@@ -354,9 +379,18 @@ def diff_snapshots(
     return changes
 
 
-def _load_effect_meta() -> dict[str, Any]:
-    value = _load_json(EFFECT_META_FILE, {})
-    return value if isinstance(value, dict) else {}
+def _load_effect_meta() -> EffectCatalog:
+    details = _load_json(EFFECT_META_FILE, {})
+    table = _load_json(os.path.join(os.path.dirname(EFFECT_META_FILE), "effect_values.json"), {})
+    if not isinstance(table, dict):
+        table = {}
+    catalog = EffectCatalog(details if isinstance(details, dict) else {}, table.get("_meta", {}))
+    # Reference hashes identify translated equipment. Never use them as live values.
+    for key, row in table.get("effects", {}).items():
+        item = catalog.setdefault(key, {})
+        if isinstance(item, dict) and isinstance(row, dict):
+            item["_reference"] = row
+    return catalog
 
 
 def _load_effect_cn() -> dict[str, str]:
@@ -385,40 +419,108 @@ def _clean_inline(value: Any, limit: int = 180) -> str:
     return text if len(text) <= limit else text[: limit - 1] + "…"
 
 
+def _effect_detail(item: dict[str, Any], effect: dict[str, Any], kind: int) -> str:
+    values = effect.get("values")
+    values = values if isinstance(values, list) else []
+    first, second = (values + [None, None])[:2]
+    if kind == 77:
+        if type(first) is not int:
+            return ""
+        precision = 2 if first % 100 == 0 else 4
+        percent = f"{first / 10000:+.{precision}f}"
+        return f"星球抵抗度调整：每小时回复星球血量 {first:+,}；理论抵抗度 {percent}%/小时。"
+
+    detail = next((text for key in ("template_cn", "description_cn", "description")
+                   if (text := _clean_inline(item.get(key))) and text != "—"), "")
+    ref = item.get("_reference", {})
+    expected = ref.get("v") or []
+    if ref and ref.get("t", kind) != kind:
+        return ""
+    if kind in (32, 36, 72, 83) and expected and first != expected[0]:
+        return ""
+    if kind == 72 and "生成调整：" in detail:
+        if type(second) is not int:
+            return ""
+        return detail.split("生成调整：")[0] + f"生成调整：{second - 100:+,}%。"
+    if not item.get("template_cn") and kind in (21, 23, 36, 56, 73):
+        # On older checkouts, suppress stale pre-rendered numbers after a change.
+        if expected and expected != values and re.search(r"\d+(?=秒|%)", detail):
+            return ""
+
+    def replace(match: re.Match) -> str:
+        use_first = match.group() == "#V_ONE" or (
+            match.group() == "[动态值]" and kind not in (21, 36, 56, 73)
+        )
+        number = first if use_first else second
+        index = 0 if use_first else 1
+        value_types = effect.get("valueTypes") or ref.get("vt") or []
+        if len(value_types) > index and value_types[index] not in (1, 2):
+            return "[动态值]"
+        if use_first and kind in (32, 36, 72, 83):
+            return "[动态值]"
+        if type(number) is not int or not number:
+            return "[动态值]"
+        if len(expected) > index and expected[index] * number < 0:
+            return "[动态值]"
+        return str(abs(number))
+
+    return re.sub(r"#V_ONE|#V_TWO|#AMOUNT|\[动态值\]", replace, detail)
+
+
+# Same ordered links as planet-card-effects.js: Eagle rearm, then ammo pickups.
+_GLOOM_LINKS = {"1313": ("1314",), "1315": ("1316", "1317"), "1318": ("1320", "1319")}
+
+
+def _gloom_detail(effect_id: str, detail: str, effects: dict[str, dict[str, Any]]) -> str:
+    """Resolve compound percentages only from compatible rows in the same snapshot."""
+    slots = (("重新装弹时间延长", 23, [2, 0], 1), ("弹药数量减少", 56, [2, 1], -1))
+    for key, (phrase, kind, types, sign) in zip(_GLOOM_LINKS[effect_id], slots):
+        row = effects.get(key) or {}
+        values = row.get("values")
+        amount = "[动态值]"
+        if (row.get("id", int(key)) == int(key) and row.get("effectType") == kind
+                and row.get("valueTypes") == types and isinstance(values, list)
+                and len(values) == 2 and all(type(n) is int for n in values)
+                and values[0] * sign > 0):
+            amount = str(abs(values[0]))
+        detail = re.sub(phrase + r"\d+%", phrase + amount + "%", detail)
+    return detail
+
+
 def effect_label(
     effect_id: str,
     effect: dict[str, Any] | None,
     meta: dict[str, Any],
     effect_cn: dict[str, str] | None = None,
+    *, effects: dict[str, dict[str, Any]] | None = None,
 ) -> str:
-    """Return the short EffectID name plus its published Chinese detail.
-
-    The 2026-12-23 catalogue deliberately classifies effects such as 1426 as
-    "武器试验" while preserving "飞鹰掠过战略配备可供..." in description_cn.
-    Showing only the short name makes automated reports look generic and loses
-    the actual effect, so combine both when available. Never invent a detail for
-    entries that only have a short classification name (e.g. 1439/1440).
-    """
-    cn = _clean_inline((effect_cn or {}).get(str(effect_id)))
-    item = meta.get(effect_id)
-    if cn:
-        detail = _clean_inline(item.get("description_cn")) if isinstance(item, dict) else ""
-        return f"{cn}：{detail}" if detail and detail != cn else cn
-    if isinstance(item, dict):
-        for key in ("name_cn", "description_cn", "name", "description"):
-            text = _clean_inline(item.get(key))
-            if text:
-                return text
+    """Resolve display metadata without changing the monitored definition."""
     effect = effect or {}
-    try:
-        effect_type = int(effect.get("effectType"))
-    except (TypeError, ValueError):
-        effect_type = None
-    if effect_type in EFFECT_TYPE_LABELS:
-        return EFFECT_TYPE_LABELS[effect_type]
-    if effect_type is not None:
-        return f"银河效果类型 {effect_type}"
-    return "未知银河效果"
+    kind = _int_or_default(effect.get("effectType"), -1)
+    item = meta.get(effect_id)
+    item = item if isinstance(item, dict) else {}
+    types = meta.types if isinstance(meta, EffectCatalog) else DEFAULT_TYPES
+    history = meta.history if isinstance(meta, EffectCatalog) else {"1184", "1185"}
+    status = meta.status.get(effect_id) if isinstance(meta, EffectCatalog) else None
+    fallback = f"效果 #{effect_id}" if "_reference" in item or status else "未知银河效果"
+    name = next((text for value in ((effect_cn or {}).get(effect_id),
+                                    item.get("name_cn"), item.get("name"))
+                 if (text := _clean_inline(value)) and text != "—"), fallback)
+    detail = _effect_detail(item, effect, kind)
+    if effect_id in _GLOOM_LINKS:
+        detail = _gloom_detail(effect_id, detail, effects or {})
+    label = name
+    if detail and detail != name:
+        label = detail if detail.startswith(name + "：") else f"{name}：{detail}"
+    if status in ("待补充", "仅英文"):
+        label += f"（{status}）"
+    elif not status and name == fallback and "_reference" in item:
+        label += "（待补充）"
+    if kind >= 0:
+        return f"{label} · 类型 {kind}（{types.get(str(kind), '未识别类型')}）"
+    if effect_id in history:
+        return f"{label} · {types['—']}"
+    return label
 
 
 def planet_display(
@@ -439,7 +541,7 @@ def _effect_line(
 ) -> str:
     return (
         f"- `{effect_id}` — "
-        f"{effect_label(effect_id, effects.get(effect_id), meta, effect_cn)}"
+        f"{effect_label(effect_id, effects.get(effect_id), meta, effect_cn, effects=effects)}"
     )
 
 
@@ -481,13 +583,18 @@ def render_report(
 ) -> str:
     effect_cn = effect_cn or {}
     planet_cn = planet_cn or {}
+    detail_count = sum(
+        isinstance(item, dict) and any(item.get(k) not in (None, "", "—")
+                                       for k in ("description_cn", "description"))
+        for item in meta.values()
+    )
     lines = [
         "# HD2 API 内容变更",
         "",
         f"- 检测时间（UTC）：{checked_at}",
         f"- 检测时间（UTC+8，北京时间）：{beijing_time(checked_at)}",
         f"- 当前银河效果定义：{len(effects)} 条",
-        f"- 本地 EffectID 对照表：短名 {len(effect_cn)} 条 · 详情 {len(meta)} 条",
+        f"- 本地 EffectID 对照表：短名 {len(effect_cn)} 条 · 详情 {detail_count} 条",
         "",
     ]
     if initial:
@@ -508,10 +615,17 @@ def render_report(
         )
         lines.append("")
 
+    # A removed definition belongs to the previous snapshot, including its links.
+    previous = effects
+    if changes.removed_effect_defs:
+        previous = {**effects, **changes.removed_effect_defs}
+        previous.update((key, before) for key, before, _ in changes.changed_effects)
+        for key in changes.new_effects:
+            previous.pop(key, None)
     if changes.removed_effects:
         lines.extend(["## 移除的银河效果 ❌", ""])
         lines.extend(
-            _effect_line(effect_id, changes.removed_effect_defs, meta, effect_cn)
+            _effect_line(effect_id, previous, meta, effect_cn)
             for effect_id in changes.removed_effects
         )
         lines.append("")
@@ -526,7 +640,7 @@ def render_report(
             )
             lines.append(
                 f"- `{effect_id}` — "
-                f"{effect_label(effect_id, after, meta, effect_cn)}"
+                f"{effect_label(effect_id, after, meta, effect_cn, effects=effects)}"
             )
             for name in fields:
                 left = _clean_inline(json.dumps(before.get(name), ensure_ascii=False))
@@ -589,7 +703,8 @@ def render_report(
         if planet_id in changes.planet_effects_removed:
             lines.extend(["### 移除的星球效果 ❌", ""])
             lines.extend(
-                _effect_line(effect_id, effects, meta, effect_cn)
+                _effect_line(effect_id, previous if effect_id in changes.removed_effect_defs else effects,
+                             meta, effect_cn)
                 for effect_id in map(str, changes.planet_effects_removed[planet_id])
             )
             lines.append("")

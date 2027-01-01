@@ -480,7 +480,7 @@
 
   <script src="./js/forecast.js?v=20261013b"></script>
   <script src="./js/regions.js"></script>
-  <script src="./js/planet-card-effects.js?v=20261026a"></script>
+  <script src="./js/planet-card-effects.js?v=20270101"></script>
   <script src="./js/tactical.js"></script>
   <script src="./js/boot-splash.js?v=20261027b"></script>
   <script src="./js/rate-source.js?v=20261219a"></script>
@@ -669,7 +669,7 @@
   /* ---- 数据状态 ---- */
   let DATA = null, PL_CN = {}, PL_SEC = {}, SEC_CN = {}, WAY = {}, REG_TABLE = {}, REG_ZH = {}, BIOME_IDX = null,
       BIOME_FB = null, EFFECT_CN = {}, EFFECT_DESC = {}, EFFECT_VAR = {}, EFFECT_VAR_ORDER = [], STRAT_CN = {},
-      EFFECT_VALS = {}, HISTORY = null, P = null, STATS = null, PLANET_HIST = null;
+      EFFECT_CATALOG = {}, HISTORY = null, P = null, STATS = null, PLANET_HIST = null;
 
   const jget = async (url, soft) => {
     try {
@@ -705,13 +705,13 @@
     if (!P) { fail("星球序号 " + index + " 不在当前战况数据里。"); return; }
 
     // 并发拉取静态表（任一失败都不阻断主流程）
-    const [sm, way, reg, regZh, bioIdx, bioFb, eff, effDesc, vars, strat, evalues, hist, phist] = await Promise.all([
+    const [sm, way, reg, regZh, bioIdx, bioFb, eff, effDesc, vars, strat, evalues, baseline, hist, phist] = await Promise.all([
       soft("./tables/starmap.json"), soft("./tables/waypoints.json"),
       soft("./tables/planet_regions.json?v=20261007b"), soft("./tables/planet_regions_zh.json?v=20261007b"),
       soft("./assets/biomes/index.json?v=20261219"), soft("./tables/planet_biomes.json?v=20261219"),
       soft("./tables/effect_id_cn.json"), soft("./tables/galactic_effects.json"),
       soft("./tables/hd2_variables.json"), soft("../HD2_Wiki/data/wiki/zh/stratagems_full.json"),
-      soft("./tables/effect_values.json"), soft("./data/history/player_distribution.json"),
+      soft("./tables/effect_values.json"), soft("../data/api_changes_baseline.json"), soft("./data/history/player_distribution.json"),
       soft("https://jerry114514.github.io/hd2-planet-history/history.json"),
     ]);
     WAY = (way && way.waypoints) || {};
@@ -747,9 +747,7 @@
     // 本星球人数/血量历史（hd2-planet-history 仓库，每 5 分钟采样，7 天滚动）：
     // 拿不到不影响页面，趋势图退回全服分布。
     PLANET_HIST = (phist && phist.planets && phist.planets[String(P.index)]) || null;
-    // 效果数值表（tables/effect_values.json，游戏 GalacticEffectSetting 透传）：
-    // #V_ONE/#V_TWO/#AMOUNT 占位符的实值来源（官方 API 只回 id；详见该文件 _meta）。
-    EFFECT_VALS = (evalues && evalues.effects) || {};
+    EFFECT_CATALOG = window.HD2PlanetCardEffects?.effectCatalog(evalues, baseline) || {};
     // 配备名 EN→CN（stratagems_full）：ARSENAL AUGMENTATION 系词条的 #V_ONE 占位符
     // 在游戏运行时填的就是配备名——effect 英文名冒号后即是，属确定性替换（非猜测）；
     // 该映射只用于把替换出的英文名翻成站内中文名。
@@ -1212,56 +1210,33 @@
       ? `<div class="biome"><img src="./assets/biomes/${esc(file)}" alt="${esc(biomeName())}环境图" loading="lazy" decoding="async"
              onerror="this.parentElement.classList.add('noimg');this.remove()"><div class="cap">${esc(biomeName() || "环境")}</div></div>`
       : `<div class="biome noimg">${esc(biomeName() || "未知环境")}（无环境图）</div>`;
-    // 词条权威链（2026-10-26 修正）：hd2_variables（中文名+中文描述+分组，91 id）
-    //   → effect_id_cn（中文名，257 id）→ galactic_effects（英文名/英文描述）
-    //   → 原始 id。多个 id 映射同一词条时取链上第一个命中并去重（如霸王虫 1307/1308）。
-    const seen = {};
-    const fx = [];
-    (P.activeEffects || []).forEach((id) => {
-      const meta = EFFECT_DESC[String(id)] || {};
+    // 先按 ID 解析，再合并同名词条，避免共用第一条的数值。
+    const ctx = {
+      ...EFFECT_CATALOG, names: EFFECT_CN, details: EFFECT_DESC, vars: EFFECT_VAR,
+      lookup: en => STRAT_CN[String(en).toUpperCase()] || "",
+    };
+    const seen = new Map();
+    for (const id of new Set(P.activeEffects || [])) {
+      const meta = EFFECT_DESC[id] || {};
       const v = EFFECT_VAR[id];
-      const cn = (v && v.cn) || EFFECT_CN[String(id)] || "";
-      const row = {
-        id, ids: [String(id)],
-        cn: cn || ("效果 #" + id),
-        known: !!cn,
-        // 中文描述链：hd2_variables（行动变量表）→ galactic_effects.description_cn（2026-10-26
-        // 补：该字段此前被漏读，导致 1363 等词条只剩英文模板）
-        desc: (v && v.desc) || (meta.description_cn || ""),
-        en: (v && v.en) || meta.name || "",
-        enDesc: meta.description || "",                 // 英文描述（galactic_effects，补充用）
-        group: v ? v.group : null,
+      const item = window.HD2PlanetCardEffects?.infoOf(id, ctx) || {
+        cn: EFFECT_CN[id] || v?.cn || ("效果 #" + id),
+        desc: meta.description_cn || v?.desc || meta.description,
       };
-      if (cn && seen[cn]) {
-        // 同名但说明不同的通用效果（如多条武器试验 / 敌方生成调整）合并说明，不丢条目。
-        const prev = seen[cn];
-        if (!prev.ids.includes(String(id))) prev.ids.push(String(id));
-        if (row.desc && prev.desc !== row.desc) {
-          prev.desc = prev.desc ? prev.desc + "\n\n" + row.desc : row.desc;
-        }
-        return;
-      }
-      if (cn) seen[cn] = row;
-      fx.push(row);
-    });
-    // 占位符替换（#V_ONE/#V_TWO/#AMOUNT）：配备名类（ARSENAL AUGMENTATION）确定性替换为
-    // 配备名（优先站内中文名）；数值类替换为 [动态值]——公开数据源均未下发实值，不猜。
-    const fxLook = (en) => STRAT_CN[String(en).toUpperCase()] || "";
-    const fillFx = (text, enName, id) => (window.HD2PlanetCardEffects && window.HD2PlanetCardEffects.fillEffectTemplate)
-      ? window.HD2PlanetCardEffects.fillEffectTemplate(text, enName, fxLook, EFFECT_VALS[String(id)])
-      : { text: text, dynamic: false };
-    const fxCard = (f) => {
-      const zh = fillFx(f.desc, f.en, f.id);
-      const en2 = fillFx(f.enDesc, f.en, f.id);
-      const template = zh.template || en2.template;
-      const note = template
-        ? `<div class="mini" style="margin-top:4px">注：这是尚未解析具体战备的占位模板，不是完整官方文案；战备载荷哈希不会当作数值展示。</div>`
-        : (zh.dynamic || en2.dynamic)
-        ? `<div class="mini" style="margin-top:4px">注：[动态值] 为游戏运行时参数（撤离秒数 / 弹药百分比等），官方接口与公开数据源均未提供具体数值，本站不做猜测。</div>` : "";
-      const descHtml = zh.text ? `<br>${esc(zh.text)}`
-        : (en2.text ? `<br><span class="mini">${esc(en2.text)}</span>` : "<br>（站内表未收录该效果说明）");
-      return `<details class="fx"><summary>⚡ ${esc(f.cn)}</summary>
-          <div class="fxd">效果 ID <b>${esc(f.ids.join("、"))}</b>${f.en ? ` · EN <b>${esc(f.en)}</b>` : ""}${descHtml}${note}</div></details>`;
+      if (!seen.has(item.cn)) seen.set(item.cn, { cn: item.cn, group: v?.group, items: [] });
+      seen.get(item.cn).items.push({ ...item, id, en: meta.name || v?.en });
+    }
+    const fx = Array.from(seen.values());
+    const fxCard = f => {
+      const body = f.items.map(item => {
+        const type = item.typeName ? " · " + (item.type === "—" ? "" : "Type " + item.type + " ") + item.typeName : "";
+        const note = item.descTemplate ? "具体战备尚未解析。" : item.descDynamic ? "当前没有可确认的参数。" : "";
+        return `<div class="fxd">效果 ID <b>${esc(item.id)}</b>${esc(type)}
+          ${item.status ? " · " + esc(item.status) : ""}${item.en ? " · EN " + esc(item.en) : ""}
+          <br>${esc(item.desc || "（站内表未收录该效果说明）").replaceAll("\n", "<br>")}
+          ${note ? '<div class="mini">' + esc(note) + '</div>' : ""}</div>`;
+      }).join("");
+      return `<details class="fx"><summary>⚡ ${esc(f.cn)}</summary>${body}</details>`;
     };
     // 分组（2026-10-26 用户口径）：只给「变种类」与「作战限制」两组保留分组标题；
     // 其余词条（深域惧像/环境条件/设施与场所/DSS战略行动/入侵等级等）不分类，
@@ -1296,12 +1271,8 @@
       <div>
         <div class="k" style="font-size:.72rem;color:var(--mute);margin-bottom:8px">生效效果 / 词条（点开看 ID 与说明）</div>
         <div>${tags}</div>
-        <p class="note" style="margin-top:10px">词条与中文说明优先取 <code>tables/hd2_variables.json</code>（行动变量对照表，
-        自带分组：终结族特殊个体 / 深域惧像 / 作战限制 / 环境条件 / 设施与场所等）；中文名兜底 <code>tables/effect_id_cn.json</code>；
-        英文名与中文/英文说明取 <code>tables/galactic_effects.json</code>（<code>description_cn</code> 为已核实或补全的中文说明；尚未解析具体战备的武器试验保留为占位模板，不冒充完整官方文案）。
-        三级都未收录的 id 照实显示原始编号，不猜测名称。描述中的 <code>#V_ONE/#V_TWO/#AMOUNT</code> 为游戏运行时占位符：
-        配备名类（ARSENAL AUGMENTATION）确定性替换为配备名；数值类优先取 <code>tables/effect_values.json</code>
-        （游戏 GalacticEffectSetting 数值透传，#V_ONE=values[0]、#V_TWO/#AMOUNT=values[1]，显示绝对值），无值时标为 [动态值]。</p>
+        <p class="note" style="margin-top:10px">名称和说明按效果 ID 查询，行动变量表补充分组。数值优先取站内最新 API 记录，缺失时使用效果目录。
+        理论抵抗度为每小时回复量除以 10,000，单位为 %/小时。配置值不代表任务实测结果。</p>
       </div></div>`;
   }
 

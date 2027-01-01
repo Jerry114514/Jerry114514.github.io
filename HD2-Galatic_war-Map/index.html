@@ -500,7 +500,7 @@
   <script src="./js/dss-donations.js?v=20261014b" defer></script>
   <script src="./js/mo-equipment.js?v=20261024a" defer></script>
   <script src="./js/mo-announce.js?v=20261109a" defer></script>
-  <script src="./js/planet-card-effects.js?v=20261021b" defer></script>
+  <script src="./js/planet-card-effects.js?v=20270101" defer></script>
   <!--home:app-->
   <script>
   "use strict";
@@ -702,7 +702,7 @@ let PC_REGIONS = {}, PC_REGIONS_ZH = {};
     // 静态表按 Pages 的缓存期限复用。官方译文和实测清单每轮重新检查。
     const table = url => HD2Source.jsonSoft(url, "default");
     const [starMap, regions, regionsZh, variables, officialTexts, effectMap,
-      effectDetailMap, waypoints, ownershipHistory, recentOk] = await Promise.all([
+      effectDetailMap, effectValues, effectBaseline, waypoints, ownershipHistory, recentOk] = await Promise.all([
       table(CONFIG.STAR_MAP_URL),
       table("./tables/planet_regions.json?v=20261007b"),
       table("./tables/planet_regions_zh.json?v=20261007b"),
@@ -710,6 +710,8 @@ let PC_REGIONS = {}, PC_REGIONS_ZH = {};
       HD2Source.jsonSoft(CONFIG.OFFICIAL_TEXTS_URL),
       table(CONFIG.EFFECT_URL),
       table(CONFIG.EFFECT_DETAIL_URL),
+      table("./tables/effect_values.json"),
+      HD2Source.jsonSoft("../data/api_changes_baseline.json"),
       table(CONFIG.WAYPOINTS_URL),
       data.ownership_history || table("./data/history/ownership_seed.json"),
       window.HD2Recent?.load({ base: "./data/recent", cacheByGeneration: true }).catch(() => false) ?? false,
@@ -773,6 +775,7 @@ let PC_REGIONS = {}, PC_REGIONS_ZH = {};
       variables,
       effectMap: effectMap || {},
       effectDetailMap: effectDetailMap || {},
+      effectValues, effectBaseline,
       player_distribution: data.player_distribution || null,
       recon_stats: data.recon_stats || {},
       war_stats: data.war_stats || {},
@@ -2199,27 +2202,15 @@ let PC_REGIONS = {}, PC_REGIONS_ZH = {};
           const d = effectCnDescMap[id];
           return d && (d.cat === "作战限制" || d.cat === "combat_restriction");
         });
-        const fillDetail = (text, detail) => {
-          const fx = window.HD2PlanetCardEffects;
-          return text && fx && fx.fillEffectTemplate
-            ? fx.fillEffectTemplate(text, detail && detail.name, null, null).text
-            : text;
-        };
-        // 中文描述优先（hd2_variables 对照表），其次 galactic_effects 里的中文译文，最后英文描述降级
-        const cnDets = ids.map(id => {
-          const e = currentEffectDetailMap[id];
-          const v = effectCnDescMap[id];
-          if (v && v.desc) return { cn: v.cn || "", desc: fillDetail(v.desc, e || v) };
-          return e && e.description_cn ? { cn: e.name || "", desc: fillDetail(e.description_cn, e) } : null;
-        }).filter(Boolean);
-        const enDets = ids.map(id => currentEffectDetailMap[id] || {}).filter(d => d && d.description)
-          .map(d => ({ name: d.name || "", description: fillDetail(d.description, d) }));
-        // 中文描述去重（同一效果多 ID 共享描述时只显示一次）
-        const cnDescs = [...new Set(cnDets.map(d => d.desc))];
-        const enDescs = [...new Set(enDets.map(d => `${d.name ? d.name + "\n" : ""}${d.description}`))];
-        const detDesc = cnDescs.join("\n\n") || enDescs.join("\n\n");
+        const descriptions = ids.map(id => {
+          const detail = currentEffectDetailMap[id];
+          return window.HD2PlanetCardEffects?.infoOf(id, {
+            ...currentEffectCatalog, vars: effectCnDescMap, names: currentEffectMap, details: currentEffectDetailMap,
+          }).desc ?? (detail?.description_cn || effectCnDescMap[id]?.desc || detail?.description);
+        });
+        const detDesc = [...new Set(descriptions.filter(Boolean))].join("\n\n");
         const chipCls = isNegative ? "pd-chip pd-chip-eff pd-chip-neg" : "pd-chip pd-chip-eff";
-        return `<div class="${chipCls}" data-eff="${esc(ids.join(","))}" title="${esc(cnDets[0] ? cnDets[0].cn : cn)}">${esc(cn)}${detDesc ? `<span class="pd-eff-arrow">▾</span>` : ""}</div>` +
+        return `<div class="${chipCls}" data-eff="${esc(ids.join(","))}" title="${esc(cn)}">${esc(cn)}${detDesc ? `<span class="pd-eff-arrow">▾</span>` : ""}</div>` +
                (detDesc ? `<div class="pd-eff-desc" style="display:none">${esc(detDesc)}</div>` : "");
       }).join("");
     }
@@ -2781,6 +2772,7 @@ let PC_REGIONS = {}, PC_REGIONS_ZH = {};
           vars: effectCnDescMap,
           names: currentEffectMap,
           details: currentEffectDetailMap,
+          ...currentEffectCatalog,
         })
       : "";
     const bImg = pcBiomeOf(p, name.en);
@@ -3577,6 +3569,7 @@ let PC_REGIONS = {}, PC_REGIONS_ZH = {};
      顶部状态栏
      ============================================================== */
   let currentEffectMap = {};       // 效果 ID -> 中文（星球行动变量）
+let currentEffectCatalog = {};
 let currentEffectDetailMap = {};  // 效果 ID -> 英文名+描述（词条详情）
 let effectCnDescMap = {};        // 效果 ID -> 中文条目（hd2_variables，词条详情中文优先）
   let currentData = null;         // 最新数据（详情卡片用）
@@ -3626,6 +3619,7 @@ let effectCnDescMap = {};        // 效果 ID -> 中文条目（hd2_variables，
       setTimeBase(data);
       currentEffectMap = data.effectMap || {};
       currentEffectDetailMap = data.effectDetailMap || {};
+      currentEffectCatalog = window.HD2PlanetCardEffects?.effectCatalog(data.effectValues, data.effectBaseline) || {};
       buildDssEffectMap(data.variables);  // 词条中文描述映射（全分类）
       renderTopbar(data);
       renderMO(data);

@@ -122,7 +122,8 @@ check("真实 2026-12-28 表能合并同名效果且保留两种秃鹫配备", (
       }
     }
   }
-  const ctx = { vars: actualVars, names: actualNames, details: actualDetails };
+  const table = JSON.parse(fs.readFileSync(site("tables/effect_values.json"), "utf8"));
+  const ctx = { ...FX.effectCatalog(table), vars: actualVars, names: actualNames, details: actualDetails };
   const adjustments = FX.effectBadges([1356, 1358, 1429], ctx);
   assert.equal(adjustments.total, 1);
   assert.equal(adjustments.shown[0].cn, "敌方生成调整");
@@ -139,16 +140,44 @@ check("真实 2026-12-28 表能合并同名效果且保留两种秃鹫配备", (
   assert.equal(buzzard.total, 2);
   const strike = buzzard.shown.find(f => f.cn === "武器试验");
   assert.ok(strike.desc.includes("迷你核打击") && strike.desc.includes("凝固汽油弹火力网"));
-  assert.ok(buzzard.shown.some(f => f.desc.includes("联机效果待确认")));
+  assert.ok(buzzard.shown.some(f => f.desc.includes("配置为减少90秒")));
   assert.doesNotMatch(JSON.stringify(buzzard.shown), /2257364273|1402882285|4294006725|占位模板|#V_ONE/);
 });
 
 check("主页详情面板仍按中文名和中文说明去重", () => {
   const details = segment("const effGroups = {};", "const chipCls");
   assert.ok(details.includes("(effGroups[cn] = effGroups[cn] || []).push(id);"));
-  assert.ok(details.includes("fillDetail(v.desc, e || v)"));
-  assert.ok(details.includes("const cnDescs = [...new Set(cnDets.map(d => d.desc))];"));
-  assert.ok(details.includes("const detDesc = cnDescs.join"));
+  assert.ok(details.includes("infoOf(id,"));
+  assert.ok(details.includes("new Set(descriptions.filter(Boolean))"));
+});
+
+check("共享目录覆盖现役及历史，动态数值保留方向并隔离哈希", () => {
+  const read = key => JSON.parse(fs.readFileSync(site("tables/" + key + ".json"), "utf8"));
+  const table = read("effect_values");
+  const ctx = { ...FX.effectCatalog(table), names: read("effect_id_cn"), details: read("galactic_effects") };
+  const ids = [...Object.keys(ctx.values).map(Number), ...ctx.historical];
+  assert.equal(new Set(ids).size, 324);
+  assert.deepEqual([...ctx.historical], [1184, 1185]);
+  for (const id of ids) {
+    const f = FX.infoOf(id, ctx);
+    assert.ok(f.typeName && f.status && f.cn, String(id));
+    assert.doesNotMatch(f.desc, /#V_ONE|#V_TWO|#AMOUNT/);
+    if (ctx.historical.has(id)) assert.equal(f.type, "—");
+  }
+  for (const [id, expected] of [[1219, "-1.00%"], [1220, "+2.00%"], [1222, "+1.00%"], [1255, "+4.00%"],
+      [1144, "[动态值]"], [113, "2个"], [1182, "缩短90秒"], [114, "减少10%"]]) {
+    assert.ok(FX.infoOf(id, ctx).desc.includes(expected), String(id));
+  }
+  const changed = { _meta: { updated_at: "2027-01-01T00:00:00Z" }, effects: {
+    1220: { id: 1220, effectType: 77, valueTypes: [1, 0], values: [-35000, 0] },
+    1439: { id: 1439, effectType: 32, valueTypes: [4, 1], values: [987654321, 3] },
+    1441: { id: 1441, effectType: 36, valueTypes: [4, 1], values: [4294006725, -75] },
+  }};
+  const next = { ...ctx, ...FX.effectCatalog(table, changed) };
+  assert.match(FX.infoOf(1220, next).desc, /-3.50%/);
+  assert.match(FX.infoOf(1441, next).desc, /减少75秒/);
+  assert.doesNotMatch(FX.infoOf(1439, next).desc, /987654321|迷你核/);
+  assert.equal(table.effects[1220].v[0], 20000);
 });
 
 check("威胁类图标排在无图标效果之前，数据顺序在档内保持", () => {
