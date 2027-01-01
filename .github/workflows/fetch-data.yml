@@ -15,7 +15,7 @@ on:
         type: boolean
         default: false
       force_translate_sync:
-        description: "立即触发一次备用新闻翻译（不等整刻钟；用于故障恢复/验收）"
+        description: "强制同步新闻翻译（跳过内容检测和退避）"
         type: boolean
         default: false
   repository_dispatch:
@@ -37,42 +37,13 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v5
+        with:
+          ref: ${{ github.ref }}
 
       - name: Setup Python
         uses: actions/setup-python@v6
         with:
           python-version: '3.11'
-
-      # 私密翻译仓的原生 cron 在 2026-12-18 实测被 GitHub 降为约 2~3 次/天。
-      # 本仓另有稳定的 5 分钟外部时钟，这里仅在整刻钟转发一次；只认定时/手动事件，
-      # 排除翻译推送触发的 repository_dispatch，避免两个仓库互相触发。
-      - name: 每 15 分钟触发备用新闻翻译仓
-        if: github.event_name == 'workflow_dispatch' || github.event_name == 'schedule'
-        continue-on-error: true
-        env:
-          TRANS_TOKEN: ${{ secrets.HD2_TRANS_TOKEN }}
-          FORCE_TRANSLATE_SYNC: ${{ inputs.force_translate_sync || false }}
-        run: |
-          if [ "$FORCE_TRANSLATE_SYNC" != "true" ] && (( 10#$(date -u +%M) % 15 != 0 )); then
-            exit 0
-          fi
-          if [ -z "${TRANS_TOKEN:-}" ]; then
-            echo "::warning::缺少 secrets.HD2_TRANS_TOKEN，跳过本轮翻译触发"
-            exit 0
-          fi
-          http="$(curl -sS --max-time 30 -o /tmp/translate-news-dispatch.json -w '%{http_code}' \
-            -X POST \
-            -H "Authorization: Bearer $TRANS_TOKEN" \
-            -H 'Accept: application/vnd.github+json' \
-            -H 'X-GitHub-Api-Version: 2022-11-28' \
-            -H 'Content-Type: application/json' \
-            https://api.github.com/repos/Jerry114514/HD2Web-Trans/dispatches \
-            -d '{"event_type":"translate-news"}')"
-          if [ "$http" != "204" ]; then
-            echo "::warning::触发备用新闻翻译失败: HTTP $http — $(head -c 300 /tmp/translate-news-dispatch.json)"
-            exit 0
-          fi
-          echo "已触发 HD2Web-Trans / Translate News（每 15 分钟）"
 
       - name: Run data fetcher
         run: python scripts/fetch_site_data.py
@@ -158,10 +129,25 @@ jobs:
             echo "已创建 HD2 API 内容变更常驻 issue"
           fi
 
+      - name: Refresh matching translated task counts
+        continue-on-error: true
+        run: python scripts/news_probe.py progress
+
+      # Only the public clock and manual runs can initiate a translation.
+      - name: Check published news against official sources
+        id: news
+        if: github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
+        continue-on-error: true
+        timeout-minutes: 1
+        env:
+          FORCE_TRANSLATE_SYNC: ${{ inputs.force_translate_sync || false }}
+        run: python scripts/news_probe.py
+
       - name: Commit and push
         run: |
           git config user.name "Jerry Jiang"
           git config user.email "69064950+Jerry114514@users.noreply.github.com"
+          if [ -f data/news_probe.json ]; then git add -f data/news_probe.json; fi
           git add HD2-Galatic_war-Map/data.json
           git add HD2-Galatic_war-Map/data/translated/report_dispatches_zh.json
           git add HD2-Galatic_war-Map/data/planet_environment.json
@@ -195,6 +181,30 @@ jobs:
           else
             echo "数据无变化，跳过提交"
           fi
+
+      - name: Request translation for outstanding news
+        if: success() && steps.news.outputs.send == 'true'
+        continue-on-error: true
+        env:
+          TRANS_TOKEN: ${{ secrets.HD2_TRANS_TOKEN }}
+        run: |
+          if [ -z "${TRANS_TOKEN:-}" ]; then
+            echo "::warning::缺少 secrets.HD2_TRANS_TOKEN，跳过本轮翻译触发"
+            exit 1
+          fi
+          http="$(curl -sS --max-time 30 -o /tmp/translate-news-dispatch.json -w '%{http_code}' \
+            -X POST \
+            -H "Authorization: Bearer $TRANS_TOKEN" \
+            -H 'Accept: application/vnd.github+json' \
+            -H 'X-GitHub-Api-Version: 2022-11-28' \
+            -H 'Content-Type: application/json' \
+            https://api.github.com/repos/Jerry114514/HD2Web-Trans/dispatches \
+            -d '{"event_type":"translate-news"}')"
+          if [ "$http" != "204" ]; then
+            echo "::warning::触发备用新闻翻译失败: HTTP $http — $(head -c 300 /tmp/translate-news-dispatch.json)"
+            exit 1
+          fi
+          echo "已触发 HD2Web-Trans / Translate News"
 
       # 为什么清在这里、而不是另开一个 cleanup-artifacts.yml：
       # 另一个工作流用的是 GitHub 原生 schedule，实测新增的定时工作流可能长时间不被触发
