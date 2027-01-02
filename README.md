@@ -204,8 +204,6 @@ http://127.0.0.1:8791/HD2-Galatic_war-Map/galaxy-map-v2.html  # 星图
 
 ## 📜 License
 
-本仓**非游戏代码本身**——只整理游戏公开数据与社区翻译。
+未列入清单的原 MIT 站点代码继续使用 MIT。原 CC BY-NC-SA 4.0 覆盖的数据整理、翻译和图片说明继续沿用该许可。游戏原文、译名和素材归相应权利人。
 
-- 数据 / 翻译 / 图片说明：CC BY-NC-SA 4.0（社区共享，需署名、非商用、相同方式共享）
-- 站点代码（HTML / CSS / JS）：MIT
-- 游戏本身版权归 Arrowhead Game Studios 所有
+本仓按文件区分许可。[清单](REUSE.toml)列出的 256 个代码及工作流文件中的项目原创实现和[授权范围说明](LICENSING.md)的原创文字采用 [MITNC-1.1](LICENSES/LicenseRef-MITNC-1.1.txt)（源码可见，非 OSI 开源）。未列文件沿用原有权利状态。历史版本的授权继续有效。
